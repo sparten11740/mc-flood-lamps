@@ -14,7 +14,9 @@ The review build is `0.1.0-alpha.1`. The controls are provisional. This is a loc
 
 All 15 targets compiled. All 15 local jars passed the metadata, packaging and model audit. The 19 successful headless GameTest runs required both an explicit marker from the fixture and a passing game test summary. They ran without Luminel. The tests cover registration, the 16-color palette, applying dye twice, tilt, power, fallback emission, retaining settings through power changes and removing the block entity.
 
-The JVM suite passed 75 checks against the published API and test kit at 1.0.0. All 75 also passed after replacing the API jar on the test classpath with the matching **Luminel 1.4.1** runtime jar. The test kit simulates the renderer. These checks cover direction and lens position on all mounts, dye changes, one leased spot per lamp, overlap, off-screen renewal, expiry, clearing and level changes. The tooling suite passed 37 tests including the generated model selection for 576 states. Lint and resource regeneration were clean.
+The JVM suite passed 75 checks against the published API and test kit at 1.0.0. All 75 also passed after replacing the API jar on the test classpath with the matching **Luminel 1.4.1** runtime jar. The test kit simulates the renderer. These checks cover direction and lens position on all mounts, dye changes, one leased spot per lamp, overlap, off-screen renewal, expiry, clearing and level changes. The tooling suite passed 38 tests, including the generated model selection for 576 states and the required CurseForge dependency for all 15 release targets. Lint and resource regeneration were clean.
+
+A separate headless check paired each packaged jar with the matching 1.4.1 runtime and used the real light registry without the test kit. All 15 pairs passed. With a simulated camera and a backend that accepted the selected lights, the registry reported two overlapping spots, one after switch-off and zero after cleanup. The check covered the shadow request, cone angles, dye and tilt updates, off-screen renewal, lease expiry, reactivation and world changes. No GPU frames were rendered.
 
 ## How to interpret this build
 
