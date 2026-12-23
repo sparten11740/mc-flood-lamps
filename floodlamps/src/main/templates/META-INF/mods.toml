@@ -8,7 +8,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 logoFile="assets/${mod_id}/icon.png"
 description='''
-Aim a dyeable flood lamp and switch it with redstone.
+Aim a dyeable flood lamp and switch it with redstone. Install Luminel on the client for the colored beam.
 '''
 
 # Forge from 47.1, so NeoForge 47.1, which reports itself as Forge 47.1, loads the jar too.
@@ -25,3 +25,10 @@ mandatory=true
 versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="luminel"
+mandatory=false
+versionRange="[${luminel_min_version},2-alpha)"
+ordering="NONE"
+side="CLIENT"

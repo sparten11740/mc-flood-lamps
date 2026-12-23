@@ -3,13 +3,16 @@
   "id": "${mod_id}",
   "version": "${mod_version}",
   "name": "${mod_name}",
-  "description": "Aim a dyeable flood lamp and switch it with redstone.",
+  "description": "Aim a dyeable flood lamp and switch it with redstone. Install Luminel on the client for the colored beam.",
   "license": "${mod_license}",
   "icon": "assets/${mod_id}/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
       "dev.floodlamps.platform.fabric.FabricEntrypoint"
+    ],
+    "client": [
+      "dev.floodlamps.platform.fabric.client.FabricClientEntrypoint"
     ]
   },
   "depends": {
@@ -17,5 +20,14 @@
     "fabric-api": ">=${fabric_api_version}",
     "minecraft": "${minecraft_version_range}",
     "java": ">=${java_version}"
+  },
+  "suggests": {
+    "luminel": ">=${luminel_min_version} <2.0.0-"
+  },
+  "breaks": {
+    "luminel": [
+      "<${luminel_min_version}",
+      ">=2.0.0-"
+    ]
   }
 }

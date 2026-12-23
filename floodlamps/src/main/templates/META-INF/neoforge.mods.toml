@@ -8,7 +8,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 ${icon_key}="assets/${mod_id}/icon.png"
 description='''
-Aim a dyeable flood lamp and switch it with redstone.
+Aim a dyeable flood lamp and switch it with redstone. Install Luminel on the client for the colored beam.
 '''
 
 [[dependencies.${mod_id}]]
@@ -24,3 +24,10 @@ type="required"
 versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="luminel"
+type="optional"
+versionRange="[${luminel_min_version},2-alpha)"
+ordering="NONE"
+side="CLIENT"
