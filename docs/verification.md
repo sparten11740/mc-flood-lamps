@@ -1,0 +1,29 @@
+# Local verification · 23 December 2026
+
+The review build is `0.1.0-alpha.1`. The controls are provisional. This is a local engineering check. No publishing or release workflow ran.
+
+## Coverage
+
+| Minecraft | Java | Jar | Headless fixture test |
+|---|---:|---|---|
+| 1.20.1 | 17 | Fabric and Forge | Passed on both. NeoForge 47.1.106 compatibility is unverified. |
+| 1.21.1 and 1.21.11 | 21 | Fabric and NeoForge for each version | All four passed |
+| 26.1, 26.1.1 and 26.1.2 | 25 | One 26.1.2 jar per loader | All six passed on Fabric and NeoForge |
+| 26.2, 26.3 and 26.4 | 25 | Fabric and NeoForge for each version | All six passed |
+| 26.4.1 | 25 | Fabric | Passed |
+
+All 15 targets compiled. All 15 local jars passed the metadata, packaging and model audit. The 19 successful headless GameTest runs required both an explicit marker from the fixture and a passing game test summary. They ran without Luminel. The tests cover registration, the 16-color palette, applying dye twice, tilt, power, fallback emission, retaining settings through power changes and removing the block entity.
+
+The JVM suite passed 75 checks against the published API and test kit at 1.0.0. All 75 also passed after replacing the API jar on the test classpath with the matching **Luminel 1.4.1** runtime jar. The test kit simulates the renderer. These checks cover direction and lens position on all mounts, dye changes, one leased spot per lamp, overlap, off-screen renewal, expiry, clearing and level changes. The tooling suite passed 37 tests including the generated model selection for 576 states. Lint and resource regeneration were clean.
+
+## How to interpret this build
+
+The environment denied Gradle access to its global lock file. An isolated Gradle home still could not open its lock coordination socket. The fallback used Stonecutter's Stitcher directly, the cached mapped game and loader libraries, JDKs 17, 21 and 25, template expansion, Tiny Remapper for older Fabric targets and AutoRenamingTool for Forge. The reference wrapper matches v1.1.0 byte for byte in Git. These jars are suitable for local review. A normal Gradle build, the full dedicated server boot matrix and CI remain outstanding.
+
+- The 26.1 and 26.1.1 NeoForge tests used isolated copies of the server game libraries labeled for the server side in their development manifests. A separate 26.1 production discovery attempt timed out without the fixture marker. The successful development tests do not establish production boot compatibility.
+- The NeoForge 47.1.106 server discovered an earlier test build, then stopped at its EULA check. No acceptance was recorded. Forge remapping produced inheritance warnings. The reviewer checked the mapped override names, but a packaged server test is still needed.
+- Sandbox restrictions prevent reliable inspection of other sessions' GPU queue processes. No client ran. Actual shadows, colors, overlap, occlusion, camera movement, shader behavior, chunk reload, changes of dimension, two-player sync and live `/luminel owners` results still need the [queued, muted playtest](../CONTRIBUTING.md#client-review). The command parser has tests against the expected diagnostic text.
+
+## Peer review
+
+An independent AI reviewer examined the Java boundaries, loader entry points, generated models, remapped symbols, test harness and final jars. Its findings led to corrections for coplanar bracket faces, platform-specific gzip headers, stale remapped output and exact owner counts. The audit now rejects stale classes and unreferenced block models. The reviewer checked that masks and their assets were gone. Only the optional client beam adapter depends on Luminel.
