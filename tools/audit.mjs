@@ -102,6 +102,9 @@ function auditItem(jar, name, paths, loader, format) {
   };
   const classes = ["FloodLamps", "LampEffect", "Optics", "Optics$Vector", "client/Beam", "client/LampClient",
     "mc/FloodLampBlock", "mc/LampEntity", ...adapters[loader].map((path) => `platform/${path}`)];
+  if (loader === "fabric" && ["1.20.1", "1.21.1"].includes(format)) {
+    classes.push("platform/fabric/client/LegacyLensModel");
+  }
   const sources = new Set(classes.map((path) => path.split("$")[0]));
   for (const path of paths) {
     const type = /^dev\/floodlamps\/(.+)\.class$/.exec(path)?.[1];
@@ -116,17 +119,21 @@ function auditItem(jar, name, paths, loader, format) {
     ...assets.map((path) => `assets/floodlamps/${path}`), loot,
     "LICENSE-APACHE_floodlamps", "LICENSE-MIT_floodlamps"];
   required.filter((entry) => !paths.includes(entry)).forEach((entry) => fault(name, `missing ${entry}`));
+  const used = new Set();
+  function visit(model) {
+    const file = model.replace("floodlamps:", "assets/floodlamps/models/") + ".json";
+    if (used.has(file)) return;
+    used.add(file);
+    if (!paths.includes(file)) return fault(name, `missing model ${file}`);
+    const { parent } = JSON.parse(entryText(jar, file));
+    if (parent?.startsWith("floodlamps:")) visit(parent);
+  }
   const states = entryText(jar, "assets/floodlamps/blockstates/flood_lamp.json");
   if (states) {
-    const used = new Set();
-    for (const { apply } of JSON.parse(states).multipart) {
-      const file = apply.model.replace("floodlamps:", "assets/floodlamps/models/") + ".json";
-      used.add(file);
-      if (!paths.includes(file)) fault(name, `missing model ${file}`);
-    }
-    for (const file of paths.filter((path) => /^assets\/floodlamps\/models\/block\/.*\.json$/.test(path))) {
-      if (!used.has(file)) fault(name, `unreferenced model ${file}`);
-    }
+    for (const { apply } of JSON.parse(states).multipart) visit(apply.model);
+  }
+  for (const file of paths.filter((path) => /^assets\/floodlamps\/models\/block\/.*\.json$/.test(path))) {
+    if (!used.has(file)) fault(name, `unreferenced model ${file}`);
   }
 }
 

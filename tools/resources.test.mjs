@@ -51,3 +51,42 @@ test("every mount, tilt, dye and switch state selects one housing and one lens",
     }
   }
 });
+
+const formats = ["1.20.1", "1.21.1", "1.21.4", "26.1"];
+
+function blockModel(name, format = "common") {
+  return JSON.parse(readFileSync(join(TREE, "src/generated", format,
+    "assets/floodlamps/models/block", name + ".json"), "utf8"));
+}
+
+test("only powered lenses have full brightness, using the target format's emission settings", () => {
+  for (const tilt of [0, 1, 2]) {
+    const off = blockModel(`lens_${tilt}_off`);
+    for (const part of [...off.elements, ...blockModel(`head_${tilt}`).elements]) {
+      assert(!part.light_emission && !part.forge_data && !part.neoforge_data);
+    }
+    for (const file of readdirSync(join(LANG, "../models/block"))) {
+      if (!file.startsWith(`lens_${tilt}_`) || file.endsWith("_off.json")) continue;
+      const lens = blockModel(file.slice(0, -5));
+      assert.equal(lens.parent, `floodlamps:block/lit_${tilt}`);
+      assert.equal(lens.textures.lens, "floodlamps:block/" + file.slice(7, -5));
+    }
+    for (const format of formats) {
+      const lit = blockModel(`lit_${tilt}`, format);
+      assert.equal(lit.ambientocclusion, false);
+      assert.equal(lit.elements.length, off.elements.length);
+      for (const [i, part] of lit.elements.entries()) {
+        const { shade, light_emission, shade_direction_override, forge_data, neoforge_data, ...shape } = part;
+        assert.deepEqual(shape, off.elements[i]);
+        assert.equal(shade, false);
+        const light = { block_light: 15, sky_light: 15, ambient_occlusion: false };
+        assert.deepEqual(forge_data, format === "1.20.1" ? light : undefined);
+        assert.deepEqual(neoforge_data, format === "1.21.1" ? light : undefined);
+        if (!forge_data && !neoforge_data) {
+          assert.equal(light_emission, 15);
+          assert.equal(shade_direction_override, "up");
+        }
+      }
+    }
+  }
+});

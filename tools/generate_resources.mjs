@@ -14,6 +14,7 @@ if (dyes.length !== 16) throw new Error("Check the fixture palette");
 const assets = `assets/${mod}`;
 const common = join(root, "generated/common", assets);
 const rotations = { north: {}, east: { y: 90 }, south: { y: 180 }, west: { y: 270 }, up: { x: 270 }, down: { x: 90 } };
+const formats = { "1.20.1": 3465, "1.21.1": 3955, "1.21.4": 4189, "26.1": 4189 };
 const multipart = [];
 
 function write(folder, name, data) {
@@ -46,6 +47,12 @@ function png(size, color) {
 
 function brightness(rgb, factor) {
   return [16, 8, 0].reduce((n, bit) => n * 256 + Math.min(255, Math.round(((rgb >> bit) & 255) * factor)), 0);
+}
+
+/** Keep the lens bright even when a dark dye colors the glass. */
+function highlight(rgb, strength) {
+  return [16, 8, 0].reduce((n, bit) =>
+    n * 256 + Math.round(((rgb >> bit) & 255) * (1 - strength) + 255 * strength), 0);
 }
 
 /** A ribbed lamp head, amber pivots, and a wide mounting shoe. The lens sits at z=4.5, just behind the light. */
@@ -87,8 +94,12 @@ for (const [name, rgb] of [["frame", 0x273342], ["metal", 0x516374], ["brass", 0
 }
 const lenses = [...dyes, ["off", 0x35485B]];
 for (const [name, rgb] of lenses) {
-  write(common, `textures/block/${name}.png`, png(16, (x, y) =>
-    brightness(rgb, x % 4 === 0 || y % 4 === 0 ? .68 : x % 4 === 2 && y % 4 === 2 ? 1.4 : 1)));
+  write(common, `textures/block/${name}.png`, png(16, (x, y) => {
+    const core = x % 4 === 2 && y % 4 === 2;
+    if (name === "off") return brightness(rgb, x % 4 === 0 || y % 4 === 0 ? .68 : core ? 1.4 : 1);
+    if (core) return highlight(rgb, .8);
+    return x % 4 === 0 || y % 4 === 0 ? brightness(rgb, .7) : highlight(rgb, .18);
+  }));
 }
 write(common, "icon.png", png(64, (x, y) => {
   const dx = Math.abs(x - 31.5), dy = Math.abs(y - 28.5);
@@ -100,14 +111,28 @@ write(common, "icon.png", png(64, (x, y) => {
   return 0x111C2E;
 }));
 
+/** Only the powered glass gets maximum vertex light. Each dye inherits the same geometry for this tilt. */
+function poweredLens(name, elements) {
+  for (const format of Object.keys(formats)) {
+    const key = { "1.20.1": "forge_data", "1.21.1": "neoforge_data" }[format];
+    const emission = key ? { [key]: { block_light: 15, sky_light: 15, ambient_occlusion: false } }
+      : { light_emission: 15, shade_direction_override: "up" };
+    const glass = elements.map((element) => ({ ...element, shade: false, ...emission }));
+    write(join(root, "generated", format, assets), `models/block/${name}.json`,
+      { parent: "minecraft:block/block", ambientocclusion: false, elements: glass });
+  }
+}
+
 for (const [index, angle] of [0, -45, 45].entries()) {
   const tilt = String(index);
   part(`head_${tilt}`, { tilt }, model(housing(angle)));
-  for (const [color] of lenses) {
-    const condition = color === "off" ? { lit: "false" } : { lit: "true", color };
-    const lens = box([3, 4.5, 4.5], [13, 11.5, 4.65], "lens", angle);
-    if (color !== "off") Object.assign(lens, { light_emission: 15, shade: false, shade_direction_override: "up" });
-    part(`lens_${tilt}_${color}`, { tilt, ...condition }, model([lens], color));
+  const glass = [box([3, 4.5, 4.5], [13, 11.5, 4.65], "lens", angle)];
+  poweredLens(`lit_${tilt}`, glass);
+  part(`lens_${tilt}_off`, { tilt, lit: "false" }, model(glass));
+  for (const [color] of dyes) {
+    part(`lens_${tilt}_${color}`, { tilt, lit: "true", color }, {
+      parent: `${mod}:block/lit_${tilt}`, textures: { particle: `${mod}:block/frame`, lens: `${mod}:block/${color}` },
+    });
   }
 }
 write(common, "blockstates/flood_lamp.json", { multipart });
@@ -128,7 +153,7 @@ function emptySite(version) {
   return compressed;
 }
 
-for (const [format, version] of Object.entries({ "1.20.1": 3465, "1.21.1": 3955, "1.21.4": 4189, "26.1": 4189 })) {
+for (const [format, version] of Object.entries(formats)) {
   const out = join(root, "generated", format);
   const suffix = format === "1.20.1" ? "s" : "";
   write(out, `data/${mod}/loot_table${suffix}/blocks/flood_lamp.json`, { type: "minecraft:block",
