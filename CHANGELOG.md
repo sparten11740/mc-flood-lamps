@@ -4,3 +4,5 @@
 
 - Added a mountable, redstone-controlled flood lamp with three tilt positions and 16 dye colors.
 - Added optional Luminel surface lighting and local block light at the fixture.
+- Added a round flood lamp with a circular reflector and the same controls.
+- Made the powered glass glow independently of the housing on both lamps.

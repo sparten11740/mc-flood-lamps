@@ -3,10 +3,10 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { crc32, deflateSync, gzipSync } from "node:zlib";
+import { fixtures } from "./lamp_shapes.mjs";
 import { TREE, treeProperties } from "./nodes.mjs";
 
 const { mod_id: mod } = treeProperties();
-const id = `${mod}:flood_lamp`;
 const root = join(TREE, "src");
 const optics = readFileSync(join(root, "main/java/dev/floodlamps/Optics.java"), "utf8");
 const dyes = [...optics.matchAll(/Map.entry\("(\w+)", (0x\w+)\)/g)].map(([, dye, rgb]) => [dye, Number(rgb)]);
@@ -15,7 +15,6 @@ const assets = `assets/${mod}`;
 const common = join(root, "generated/common", assets);
 const rotations = { north: {}, east: { y: 90 }, south: { y: 180 }, west: { y: 270 }, up: { x: 270 }, down: { x: 90 } };
 const formats = { "1.20.1": 3465, "1.21.1": 3955, "1.21.4": 4189, "26.1": 4189 };
-const multipart = [];
 
 function write(folder, name, data) {
   const file = join(folder, name);
@@ -55,31 +54,12 @@ function highlight(rgb, strength) {
     n * 256 + Math.round(((rgb >> bit) & 255) * (1 - strength) + 255 * strength), 0);
 }
 
-/** A ribbed lamp head, amber pivots, and a wide mounting shoe. The lens sits at z=4.5, just behind the light. */
-function box(from, to, texture, angle = 0) {
-  const sides = Object.keys(rotations);
-  const faces = Object.fromEntries(sides.map((side) => [side, { texture: "#" + texture, uv: [0, 0, 16, 16] }]));
-  const rotation = { origin: [8, 8, 8], axis: "x", angle };
-  return { from, to, ...(angle ? { rotation } : {}), faces };
-}
-
-function housing(angle) {
-  const parts = [box([3, 5, 14], [13, 11, 16], "frame"), box([5, 6, 12], [11, 10, 14], "metal"),
-    box([2, 7, 11], [14, 9, 13], "metal"), box([2, 3.5, 5], [14, 12.5, 10], "frame", angle),
-    box([2.5, 4, 4.65], [13.5, 12, 5], "metal", angle)];
-  for (const x of [1, 14]) {
-    parts.push(box([x, 7, 7], [x + 1, 9, 13], "metal"), box([x - .1, 6.9, 6.9], [x + 1.1, 9.1, 9.1], "brass"));
-  }
-  for (let x = 3; x < 14; x += 2) parts.push(box([x, 4, 10], [x + .75, 12, 11], "metal", angle));
-  return parts;
-}
-
 function model(elements, lens = "off") {
   return { parent: "minecraft:block/block", textures: { particle: `${mod}:block/frame`, frame: `${mod}:block/frame`,
     metal: `${mod}:block/metal`, brass: `${mod}:block/brass`, lens: `${mod}:block/${lens}` }, elements };
 }
 
-function part(name, when, contents) {
+function part(multipart, name, when, contents) {
   write(common, `models/block/${name}.json`, contents);
   for (const [facing, rotate] of Object.entries(rotations)) {
     multipart.push({ when: { facing, ...when }, apply: { model: `${mod}:block/${name}`, ...rotate } });
@@ -99,6 +79,16 @@ for (const [name, rgb] of lenses) {
     if (name === "off") return brightness(rgb, x % 4 === 0 || y % 4 === 0 ? .68 : core ? 1.4 : 1);
     if (core) return highlight(rgb, .8);
     return x % 4 === 0 || y % 4 === 0 ? brightness(rgb, .7) : highlight(rgb, .18);
+  }));
+  write(common, `textures/block/round_${name}.png`, png(16, (x, y) => {
+    const radius = Math.hypot(x - 7.5, y - 7.5);
+    const glint = x + y >= 7 && x + y <= 8 && x < 7;
+    if (name === "off") {
+      if (glint) return 0x829BAE;
+      return brightness(rgb, radius < 2 ? 1.6 : radius > 7 ? .52 : Math.floor(radius) % 2 ? .82 : 1);
+    }
+    const ridge = Math.floor(radius) % 2 ? .09 : 0;
+    return highlight(rgb, Math.min(.95, .09 + .84 * (1 - radius / 8) ** 2 + ridge + (glint ? .4 : 0)));
   }));
 }
 write(common, "icon.png", png(64, (x, y) => {
@@ -123,23 +113,31 @@ function poweredLens(name, elements) {
   }
 }
 
-for (const [index, angle] of [0, -45, 45].entries()) {
-  const tilt = String(index);
-  part(`head_${tilt}`, { tilt }, model(housing(angle)));
-  const glass = [box([3, 4.5, 4.5], [13, 11.5, 4.65], "lens", angle)];
-  poweredLens(`lit_${tilt}`, glass);
-  part(`lens_${tilt}_off`, { tilt, lit: "false" }, model(glass));
-  for (const [color] of dyes) {
-    part(`lens_${tilt}_${color}`, { tilt, lit: "true", color }, {
-      parent: `${mod}:block/lit_${tilt}`, textures: { particle: `${mod}:block/frame`, lens: `${mod}:block/${color}` },
-    });
+for (const { id, prefix, housing, lens } of fixtures) {
+  const multipart = [];
+  for (const [index, angle] of [0, -45, 45].entries()) {
+    const tilt = String(index);
+    const key = prefix + tilt;
+    part(multipart, `head_${key}`, { tilt }, model(housing(angle)));
+    const glass = lens(angle);
+    poweredLens(`lit_${key}`, glass);
+    part(multipart, `lens_${key}_off`, { tilt, lit: "false" }, model(glass, prefix + "off"));
+    for (const [color] of dyes) {
+      part(multipart, `lens_${key}_${color}`, { tilt, lit: "true", color }, {
+        parent: `${mod}:block/lit_${key}`,
+        textures: { particle: `${mod}:block/frame`, lens: `${mod}:block/${prefix}${color}` },
+      });
+    }
   }
+  write(common, `blockstates/${id}.json`, { multipart });
+  write(common, `models/item/${id}.json`, model([...housing(0), ...lens(0)], prefix + "white"));
 }
-write(common, "blockstates/flood_lamp.json", { multipart });
-write(common, "models/item/flood_lamp.json", model([...housing(0),
-  box([3, 4.5, 4.5], [13, 11.5, 4.65], "lens")], "white"));
-for (const [lang, label] of [["en_us", "Flood Lamp"], ["de_de", "Flutlicht"]]) {
-  write(common, `lang/${lang}.json`, { [`block.${mod}.flood_lamp`]: label, [`item.${mod}.flood_lamp`]: label });
+for (const lang of ["en_us", "de_de"]) {
+  const labels = {};
+  for (const fixture of fixtures) {
+    for (const type of ["block", "item"]) labels[`${type}.${mod}.${fixture.id}`] = fixture[lang];
+  }
+  write(common, `lang/${lang}.json`, labels);
 }
 
 /** Minimal 6 × 6 × 6 GameTest structure, with no blocks or entities. */
@@ -156,11 +154,13 @@ function emptySite(version) {
 for (const [format, version] of Object.entries(formats)) {
   const out = join(root, "generated", format);
   const suffix = format === "1.20.1" ? "s" : "";
-  write(out, `data/${mod}/loot_table${suffix}/blocks/flood_lamp.json`, { type: "minecraft:block",
-    pools: [{ rolls: 1, entries: [{ type: "minecraft:item", name: id }] }] });
-  if (format === "1.21.4" || format === "26.1") {
-    write(out, `${assets}/items/flood_lamp.json`,
-      { model: { type: "minecraft:model", model: `${mod}:item/flood_lamp` } });
+  for (const { id } of fixtures) {
+    write(out, `data/${mod}/loot_table${suffix}/blocks/${id}.json`, { type: "minecraft:block",
+      pools: [{ rolls: 1, entries: [{ type: "minecraft:item", name: `${mod}:${id}` }] }] });
+    if (format === "1.21.4" || format === "26.1") {
+      write(out, `${assets}/items/${id}.json`,
+        { model: { type: "minecraft:model", model: `${mod}:item/${id}` } });
+    }
   }
   write(join(root, "gametest/generated", format), `data/${mod}/structure${suffix}/empty.nbt`, emptySite(version));
 }

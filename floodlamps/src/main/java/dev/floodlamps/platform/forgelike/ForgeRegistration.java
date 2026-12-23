@@ -29,23 +29,27 @@ public final class ForgeRegistration {
         DeferredRegister<Item> items = DeferredRegister.create(Registries.ITEM, FloodLamps.MOD_ID);
         DeferredRegister<BlockEntityType<?>> entities =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, FloodLamps.MOD_ID);
-        var block = blocks.register(FloodLamps.LAMP, () -> new FloodLampBlock());
-        var item = items.register(FloodLamps.LAMP, () -> FloodLampBlock.item(block.get()));
-        LampEntity.register(loader, entities.register(FloodLamps.LAMP, () -> type(block.get())));
+        var block = blocks.register(FloodLamps.LAMP, () -> new FloodLampBlock(FloodLamps.LAMP));
+        var round = blocks.register(FloodLamps.ROUND_LAMP, () -> new FloodLampBlock(FloodLamps.ROUND_LAMP));
+        var item = items.register(FloodLamps.LAMP, () -> FloodLampBlock.item(FloodLamps.LAMP, block.get()));
+        var roundItem = items.register(FloodLamps.ROUND_LAMP,
+            () -> FloodLampBlock.item(FloodLamps.ROUND_LAMP, round.get()));
+        LampEntity.register(loader, entities.register(FloodLamps.LAMP, () -> type(block.get(), round.get())));
         blocks.register(bus);
         items.register(bus);
         entities.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
                 event.accept(item.get());
+                event.accept(roundItem.get());
             }
         });
     }
 
-    private static BlockEntityType<LampEntity> type(Block block) {
+    private static BlockEntityType<LampEntity> type(Block block, Block round) {
         //? if >=1.21.2 {
-        /*return new BlockEntityType<>(LampEntity::new, Set.of(block));
+        /*return new BlockEntityType<>(LampEntity::new, Set.of(block, round));
         *///?} else
-        return new BlockEntityType<>(LampEntity::new, Set.of(block), null);
+        return new BlockEntityType<>(LampEntity::new, Set.of(block, round), null);
     }
 }

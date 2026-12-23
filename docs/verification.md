@@ -1,8 +1,14 @@
-# Local verification · 23 December 2026
+# Local verification · 24 December 2026
 
 The review build is `0.1.0-alpha.1`. The controls are provisional. This is a local engineering check. No publishing or release workflow ran.
 
-## Coverage
+## Both fixture shapes · 24 December
+
+All 15 build targets compiled and passed the jar audit, including both item IDs, loot data, textures, parent models and the version-specific Fabric adapter. All 15 headless development GameTest runs passed without Luminel, with both fixtures exercised before the completion marker. Forge logged mapping errors in unrelated vanilla block transforms during the local development run. The same 75 unit checks passed against each of the 1.0.0 API and the matching 1.4.1 runtime with a simulated renderer. The 42 tooling tests cover all 1,152 state combinations, lens emission in four data formats and continuity of the round reflector.
+
+These checks used the isolated build approach described below. The shared 26.1.2 jars were tested on 26.1.2 only for this change. The additional 26.1 and 26.1.1 runs and the registry checks below apply to the earlier rectangular build. The current powered textures and model geometry were previewed offline. In-game brightness, renderer compatibility and visual overlap still need a queued client.
+
+## Earlier rectangular build · 23 December
 
 | Minecraft | Java | Jar | Headless fixture test |
 |---|---:|---|---|

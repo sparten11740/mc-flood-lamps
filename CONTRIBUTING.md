@@ -10,7 +10,7 @@ Use Node 24 and the Gradle wrapper, which needs a JDK to start. Stonecutter chec
 
 ## Architecture
 
-Keep `Optics`, `LampEffect` and the shared constants free of Minecraft, loader and renderer types. The model generator reads the same dye palette as the lamp. `mc/FloodLampBlock` updates vanilla block states on the server. `mc/LampEntity` builds a new snapshot when those settings change and sends it to the installed effect each powered tick. The loader adapters select the client entry point, which checks for Luminel before loading `client/Beam`. Only that class calls its API. `BoundariesTest` checks these dependencies on every target.
+Keep `Optics`, `LampEffect` and the shared constants free of Minecraft, loader and renderer types. The model generator reads the same dye palette as the lamp. The two shapes in `tools/lamp_shapes.mjs` share a pivot and lens plane. The generated parents set emission on powered lenses. On Fabric 1.20.1 and 1.21.1, `LegacyLensModel` applies an emissive material to those lens quads while the chunk mesh is built. `mc/FloodLampBlock` updates vanilla block states on the server. `mc/LampEntity` builds a new snapshot when those settings change and sends it to the installed effect each powered tick. The loader adapters select the client entry point, which checks for Luminel before loading `client/Beam`. Only that class calls its API. `BoundariesTest` checks these dependencies on every target.
 
 Use Conventional Commits and keep each change focused. Include tests and regenerated resources with the behavior they cover.
 
@@ -26,7 +26,7 @@ On the shared workstation, always run through the GPU queue. The harness writes 
 ../luminel/build/transparency/turn.sh "${GPU_QUEUE_LABEL:?Set the assigned queue label}" node tools/playtest.mjs --node 26.4.1-fabric
 ```
 
-The harness uses Blockpilot in a fresh flat world. It checks local block light and, with Luminel, `/luminel owners`. Look at the screenshots for the cyan spot, red overlap, pillar shadow and housing. Repeat on older loaders and check for model warnings. One powered lamp should have one placed and drawn light after shadows settle. Look at the lit surface with the source behind you. Switch off, remove the lamp and leave the chunk. After returning, only powered fixtures should reappear.
+The harness uses Blockpilot in a fresh flat world. It checks local block light and, with Luminel, `/luminel owners`. Look at the screenshots for the cyan panel, red round lamp, overlap, pillar shadow and shaded housings. Repeat on older loaders and check for model warnings. One powered lamp should have one placed and drawn light after shadows settle. Look at the lit surface with the source behind you. Switch off, remove the lamp and leave the chunk. After returning, only powered fixtures should reappear.
 
 For multiplayer, use a separate muted client on another machine and a server with Flood Lamps and no Luminel. Join after placement and verify the same settings on both clients. Change tilt and dye from each side. Verify the second client sees the updates. Rejoin without Luminel on one client to compare the fallback. Change dimensions and check for stale lights. Verify a pillar blocks the beam, that a plain spot still works with a different supported renderer and that counts remain stable while fixtures overlap.
 

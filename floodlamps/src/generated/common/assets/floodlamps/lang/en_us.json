@@ -1,4 +1,6 @@
 {
   "block.floodlamps.flood_lamp": "Flood Lamp",
-  "item.floodlamps.flood_lamp": "Flood Lamp"
+  "item.floodlamps.flood_lamp": "Flood Lamp",
+  "block.floodlamps.round_flood_lamp": "Round Flood Lamp",
+  "item.floodlamps.round_flood_lamp": "Round Flood Lamp"
 }

@@ -110,13 +110,16 @@ function auditItem(jar, name, paths, loader, format) {
     const type = /^dev\/floodlamps\/(.+)\.class$/.exec(path)?.[1];
     if (type && !sources.has(type.split("$")[0])) fault(name, `unexpected class ${type}`);
   }
-  const assets = ["icon.png", "blockstates/flood_lamp.json", "models/item/flood_lamp.json",
-    "textures/block/frame.png", "lang/en_us.json", "lang/de_de.json"];
-  const modern = ["1.21.4", "26.1"].includes(format);
-  if (modern) assets.push("items/flood_lamp.json");
-  const loot = `data/floodlamps/loot_table${format === "1.20.1" ? "s" : ""}/blocks/flood_lamp.json`;
+  const fixtures = ["flood_lamp", "round_flood_lamp"];
+  const assets = ["icon.png", "textures/block/frame.png", "lang/en_us.json", "lang/de_de.json"];
+  const loot = [];
+  for (const id of fixtures) {
+    assets.push(`blockstates/${id}.json`, `models/item/${id}.json`);
+    if (["1.21.4", "26.1"].includes(format)) assets.push(`items/${id}.json`);
+    loot.push(`data/floodlamps/loot_table${format === "1.20.1" ? "s" : ""}/blocks/${id}.json`);
+  }
   const required = [...classes.map((path) => `dev/floodlamps/${path}.class`),
-    ...assets.map((path) => `assets/floodlamps/${path}`), loot,
+    ...assets.map((path) => `assets/floodlamps/${path}`), ...loot,
     "LICENSE-APACHE_floodlamps", "LICENSE-MIT_floodlamps"];
   required.filter((entry) => !paths.includes(entry)).forEach((entry) => fault(name, `missing ${entry}`));
   const used = new Set();
@@ -125,12 +128,19 @@ function auditItem(jar, name, paths, loader, format) {
     if (used.has(file)) return;
     used.add(file);
     if (!paths.includes(file)) return fault(name, `missing model ${file}`);
-    const { parent } = JSON.parse(entryText(jar, file));
+    const { parent, textures } = JSON.parse(entryText(jar, file));
+    for (const texture of Object.values(textures ?? {})) {
+      if (!texture.startsWith("floodlamps:")) continue;
+      const png = texture.replace("floodlamps:", "assets/floodlamps/textures/") + ".png";
+      if (!paths.includes(png)) fault(name, `missing texture ${png}`);
+    }
     if (parent?.startsWith("floodlamps:")) visit(parent);
   }
-  const states = entryText(jar, "assets/floodlamps/blockstates/flood_lamp.json");
-  if (states) {
-    for (const { apply } of JSON.parse(states).multipart) visit(apply.model);
+  for (const id of fixtures) {
+    const states = entryText(jar, `assets/floodlamps/blockstates/${id}.json`);
+    if (states) {
+      for (const { apply } of JSON.parse(states).multipart) visit(apply.model);
+    }
   }
   for (const file of paths.filter((path) => /^assets\/floodlamps\/models\/block\/.*\.json$/.test(path))) {
     if (!used.has(file)) fault(name, `unreferenced model ${file}`);

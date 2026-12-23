@@ -44,21 +44,21 @@ public final class FloodLampBlock extends Block implements EntityBlock {
     public static final IntegerProperty TILT = IntegerProperty.create("tilt", 0, 2);
     private static final VoxelShape HEAD = Block.box(1, 1, 1, 15, 15, 15);
 
-    public static ResourceLocation id() {
+    public static ResourceLocation id(String name) {
         //? if >=1.21 {
-        return ResourceLocation.fromNamespaceAndPath(FloodLamps.MOD_ID, FloodLamps.LAMP);
+        return ResourceLocation.fromNamespaceAndPath(FloodLamps.MOD_ID, name);
         //?} else
-        /*return new ResourceLocation(FloodLamps.MOD_ID, FloodLamps.LAMP);*/
+        /*return new ResourceLocation(FloodLamps.MOD_ID, name);*/
     }
 
-    public static Item item(Block block) {
+    public static Item item(String name, Block block) {
         Item.Properties item = new Item.Properties();
         //? if >=1.21.2
-        /*item.setId(ResourceKey.create(Registries.ITEM, id())).useBlockDescriptionPrefix();*/
+        /*item.setId(ResourceKey.create(Registries.ITEM, id(name))).useBlockDescriptionPrefix();*/
         return new BlockItem(block, item);
     }
 
-    private static Properties propertiesForLamp() {
+    private static Properties propertiesForLamp(String name) {
         Properties lamp = Properties.of().strength(1.5F).noOcclusion()
             //? if >=26.4 {
             /*.sound(BlockSoundSets.METAL)
@@ -66,12 +66,12 @@ public final class FloodLampBlock extends Block implements EntityBlock {
             .sound(SoundType.METAL)
             .lightLevel(state -> state.getValue(LIT) ? FloodLamps.LOCAL_LIGHT : 0);
         //? if >=1.21.2
-        /*lamp.setId(ResourceKey.create(Registries.BLOCK, id()));*/
+        /*lamp.setId(ResourceKey.create(Registries.BLOCK, id(name)));*/
         return lamp;
     }
 
-    public FloodLampBlock() {
-        super(propertiesForLamp());
+    public FloodLampBlock(String name) {
+        super(propertiesForLamp(name));
         registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.FACING, Direction.NORTH)
             .setValue(TILT, 0).setValue(LIT, false).setValue(COLOR, DyeColor.WHITE));
     }

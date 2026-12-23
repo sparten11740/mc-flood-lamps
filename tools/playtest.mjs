@@ -63,8 +63,8 @@ function set(x, z, block) {
   play(`server setblock ${x} -55 ${z} ${block}; wait 5t`);
 }
 
-function lamp(x, color) {
-  set(x, 0, `floodlamps:flood_lamp[facing=south,color=${color}]`);
+function lamp(x, color, id = "flood_lamp") {
+  set(x, 0, `floodlamps:${id}[facing=south,color=${color}]`);
   set(x, -1, "redstone_block");
 }
 
@@ -96,14 +96,21 @@ try {
   set(0, -1, "air");
   checkLight(0);
   set(0, -1, "redstone_block");
-  lamp(4, "red");
+  lamp(4, "red", "round_flood_lamp");
   checkLight(2);
   picture("Overlap");
   play("server fill -1 -60 7 0 -51 7 stone");
   play("camera at 6,-54,5 look 0,-55,12 fov=65");
   picture("Pillar occlusion");
   play("camera at -5,-52,5 look 0,-55,0 fov=50");
-  picture("Mount and lens");
+  picture("Rectangular lamp on");
+  play("camera at 3.5,-54.5,2 look 4.5,-54.5,0.5 fov=35");
+  picture("Round lamp on");
+  set(4, -1, "air");
+  checkLight(1);
+  picture("Round lamp off");
+  set(4, -1, "redstone_block");
+  checkLight(2);
   play("camera reset");
   set(4, 0, "air");
   checkLight(1);

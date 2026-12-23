@@ -27,12 +27,22 @@ public final class FloodLampsTests {
     }
 
     public static void all(GameTestHelper helper, ServerPlayer player) {
+        exercise(helper, player, FloodLamps.LAMP);
+        exercise(helper, player, FloodLamps.ROUND_LAMP);
+        markPlayed();
+        helper.succeed();
+    }
+
+    private static void exercise(GameTestHelper helper, ServerPlayer player, String name) {
         var world = helper.getLevel();
         var pos = helper.absolutePos(new BlockPos(2, 2, 2));
         //? if >=1.21.2 {
-        /*var block = BuiltInRegistries.BLOCK.getValue(FloodLampBlock.id());
+        /*var block = BuiltInRegistries.BLOCK.getValue(FloodLampBlock.id(name));
         *///?} else
-        var block = BuiltInRegistries.BLOCK.get(FloodLampBlock.id());
+        var block = BuiltInRegistries.BLOCK.get(FloodLampBlock.id(name));
+        if (!(block instanceof FloodLampBlock) || block.asItem() == Items.AIR) {
+            throw new IllegalStateException("Missing block or item for " + name);
+        }
         var state = block.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.WEST)
             .setValue(FloodLampBlock.COLOR, DyeColor.CYAN).setValue(FloodLampBlock.TILT, 1);
         world.setBlockAndUpdate(pos, block.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.WEST));
@@ -76,8 +86,6 @@ public final class FloodLampsTests {
         if (!lamp.isRemoved() || world.getBlockEntity(pos) != null) {
             throw new IllegalStateException("Removed lamp still present");
         }
-        markPlayed();
-        helper.succeed();
     }
 
     private static void markPlayed() {

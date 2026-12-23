@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "floodlamps:item/round_flood_lamp"
+  }
+}
