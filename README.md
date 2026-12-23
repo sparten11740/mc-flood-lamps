@@ -4,7 +4,7 @@ A local prototype for lighting a yard, a quarry or a large interior. A bracket h
 
 ## Try a lamp
 
-Install Flood Lamps on the server and each client, plus Fabric API on Fabric. Add the matching **Luminel 1.4.1** jar on the client for directional lighting. Find the fixture in Functional Blocks or use `/give @s floodlamps:flood_lamp`. There is no survival recipe yet.
+Install Flood Lamps on the server and each client, plus Fabric API on Fabric. CurseForge releases require **Luminel** for directional lighting. For manual testing, add the matching **Luminel 1.4.1** jar on the client. Dedicated servers can run without it. Find the fixture in Functional Blocks or use `/give @s floodlamps:flood_lamp`. There is no survival recipe yet.
 
 1. Place it on a wall, floor or ceiling. It points out from the clicked face.
 2. Power it with redstone. Try a white wall 8–12 blocks away at night.

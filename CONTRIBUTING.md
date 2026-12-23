@@ -32,6 +32,8 @@ For multiplayer, use a separate muted client on another machine and a server wit
 
 ## Release workflow
 
+Every CurseForge upload declares `luminel:required`. Fabric uploads also require Fabric API. Keep the loader dependency optional and client-only so dedicated servers can start without the renderer. The local block light remains available to clients without an active renderer.
+
 The manual build runs the checks and dedicated server boots. A matching version tag builds the release described in [CHANGELOG.md](CHANGELOG.md). Alphas stay on GitHub. Non-alpha releases target CurseForge and optionally Modrinth for the two 26.1.x jars. Configure the `release` environment with `CURSEFORGE_PROJECT_ID` and `CURSEFORGE_TOKEN` before a non-alpha release. To enable the Modrinth uploads add `MODRINTH_PROJECT_ID` and `MODRINTH_TOKEN`. Project IDs are variables and tokens are secrets.
 
 ## Supported versions

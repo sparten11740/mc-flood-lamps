@@ -132,7 +132,7 @@ jobs:
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag "${prerelease[@]}" \
             --title "Flood Lamps $VERSION" --notes-file dist/release-notes.md dist/*.jar
 
-  # Alphas stay on GitHub. Players need Luminel for the beam.
+  # Alphas stay on GitHub. CurseForge requires the client renderer for every loader.
   curseforge:
     needs: build
     if: needs.build.outputs.release-type != 'alpha'
@@ -177,5 +177,5 @@ jobs:
           release-type: ${{ needs.build.outputs.release-type }}
           changelog-file: dist/release-notes.md
           dependencies: |
-            ${{ matrix.loader == 'fabric' && 'fabric-api:required' || '' }}
             luminel:required
+            ${{ matrix.loader == 'fabric' && 'fabric-api:required' || '' }}
