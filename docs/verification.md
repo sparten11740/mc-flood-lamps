@@ -2,7 +2,15 @@
 
 The review build is `0.1.0-alpha.1`. The controls are provisional. This is a local engineering check. No publishing or release workflow ran.
 
-## Both fixture shapes · 24 December
+## Aim Mode · 24 December
+
+All 15 targets compiled with the isolated toolchain below. All 15 jars passed the asset, class and metadata audit. The 44 tooling tests include separate mount, moving head and lens selection for both shapes and a geometric check for backplate clearance. Each target passed eight JVM tests against the published API and the same eight against its 1.4.1 runtime, for 240 results in total. The tests use the renderer test kit.
+
+All 15 development GameTest launches passed with both fixtures and no lighting runtime. The tests checked fractional angles, unsolicited, malformed, repeated and out-of-range edits, save and reload, preview isolation, dye, redstone and removal. The local Forge launcher initially inherited an unrelated mixin argument. Removing it from the test harness allowed the fixture to pass. The existing mapping warnings remained.
+
+The build covers the 26.1 family on 26.1.2 only. The full packaged server matrix, player-to-player synchronization and loader-specific mouse behavior require separate playtests.
+
+## Earlier build with both fixture shapes · 24 December
 
 All 15 build targets compiled and passed the jar audit, including both item IDs, loot data, textures, parent models and the version-specific Fabric adapter. All 15 headless development GameTest runs passed without Luminel, with both fixtures exercised before the completion marker. Forge logged mapping errors in unrelated vanilla block transforms during the local development run. The same 75 unit checks passed against each of the 1.0.0 API and the matching 1.4.1 runtime with a simulated renderer. The 42 tooling tests cover all 1,152 state combinations, lens emission in four data formats and continuity of the round reflector.
 
@@ -30,7 +38,7 @@ The environment denied Gradle access to its global lock file. An isolated Gradle
 
 - The 26.1 and 26.1.1 NeoForge tests used isolated copies of the server game libraries labeled for the server side in their development manifests. A separate 26.1 production discovery attempt timed out without the fixture marker. The successful development tests do not establish production boot compatibility.
 - The NeoForge 47.1.106 server discovered an earlier test build, then stopped at its EULA check. No acceptance was recorded. Forge remapping produced inheritance warnings. The reviewer checked the mapped override names, but a packaged server test is still needed.
-- Sandbox restrictions prevent reliable inspection of other sessions' GPU queue processes. No client ran. Actual shadows, colors, overlap, occlusion, camera movement, shader behavior, chunk reload, changes of dimension, two-player sync and live `/luminel owners` results still need the [queued, muted playtest](../CONTRIBUTING.md#client-review). The command parser has tests against the expected diagnostic text.
+- No client ran during the original headless pass. Actual shadows, colors, overlap, occlusion, camera movement, shader behavior, chunk reload, changes of dimension, two-player sync and live `/luminel owners` results still need the [queued, muted playtest](../CONTRIBUTING.md#client-review). The command parser has tests against the expected diagnostic text.
 
 ## Peer review
 

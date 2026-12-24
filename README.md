@@ -13,11 +13,13 @@ Install Flood Lamps on the server and each client, plus Fabric API on Fabric. Cu
 
 1. Place it on a wall, floor or ceiling. It points out from the clicked face.
 2. Power it with redstone. The lens glows while the housing stays shaded. Try a white wall 8–12 blocks away at night.
-3. Use an empty hand to cycle between straight and the two 45° tilts. Use dye to recolor the lens and spot. White dye restores the warm white.
+3. Right-click with an empty hand to enter **Aim Mode**. Move the mouse to pan and tilt. Scroll forward to narrow the beam or back to widen it. The wheel indicator and light circle show the direction and width.
+4. Right-click again to save, or press **Esc** to discard the preview. Moving out of reach, losing window focus or another player changing the aim also cancels it.
+5. Right-click with dye to recolor the lens and spot. White dye restores the warm white. A new color costs one dye in survival.
 
-These controls are provisional. Floor and ceiling mounts tilt north and south. A new color costs one dye in survival.
+The beam starts at 84° across and adjusts from 12° to 110°. Wall mounts pan and tilt up to 78° each way. Floor and ceiling mounts can swivel all the way around. The camera looks over the fixture when there is room, or from the lens against a solid mounting surface. Only the player aiming sees the preview. Saving updates the lamp for everyone.
 
-With Luminel’s built-in renderer, one soft-edged spot lights surfaces up to 32 blocks away. Solid obstructions cast shadows. Shader packs can change the effect or omit shadows. Without the renderer, the powered fixture still emits ordinary level-8 block light. Only that local game light can affect light-dependent spawning. The projected area gives no spawn protection. There is no visible cone in air. The lens glow uses the full brightness of the texture. A halo depends on the renderer. Older Fabric clients without a Fabric rendering backend still show the powered texture at ordinary brightness.
+With Luminel’s built-in renderer, one soft-edged spot lights surfaces up to 32 blocks away. Solid obstructions cast shadows. Shader packs can change the effect or omit shadows. Without the renderer, the powered fixture still emits ordinary level-8 block light. Only that local game light can affect light-dependent spawning. The projected area gives no spawn protection. There is no visible cone in air. The powered lens draws at full brightness. A halo depends on the renderer.
 
 Projected patterns are deferred. The [mask proposal](docs/luminel-mask.md) documents a possible future integration.
 

@@ -2,7 +2,8 @@
 
 ## 0.1.0-alpha.1 (unreleased)
 
-- Added a mountable, redstone-controlled flood lamp with three tilt positions and 16 dye colors.
+- Added a mountable, redstone-controlled flood lamp with 16 dye colors.
 - Added optional Luminel surface lighting and local block light at the fixture.
 - Added a round flood lamp with a circular reflector and the same controls.
 - Made the powered glass glow independently of the housing on both lamps.
+- Added Aim Mode with continuous mouse aiming, wheel-controlled beam width and a live preview on both fixtures.
