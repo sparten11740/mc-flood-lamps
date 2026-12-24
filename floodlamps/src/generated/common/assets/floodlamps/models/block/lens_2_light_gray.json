@@ -1,7 +1,0 @@
-{
-  "parent": "floodlamps:block/lit_2",
-  "textures": {
-    "particle": "floodlamps:block/frame",
-    "lens": "floodlamps:block/light_gray"
-  }
-}

@@ -6,13 +6,14 @@ function box(from, to, texture, angle = 0) {
   return { from, to, ...(angle ? { rotation } : {}), faces };
 }
 
-function mount() {
-  const parts = [box([3, 5, 14], [13, 11, 16], "frame"), box([5, 6, 12], [11, 10, 14], "metal"),
-    box([2, 7, 11], [14, 9, 13], "metal")];
-  for (const x of [1, 14]) {
-    parts.push(box([x, 7, 7], [x + 1, 9, 13], "metal"), box([x - .1, 6.9, 6.9], [x + 1.1, 9.1, 9.1], "brass"));
-  }
-  return parts;
+// A short ball joint stays behind the pivot, leaving room for both axes to move.
+export function mount() {
+  return [box([3, 5, 15.875], [13, 11, 16], "frame"), box([7, 7, 9.75], [9, 9, 15.875], "metal"),
+    box([6.125, 6.125, 8.25], [9.875, 9.875, 10.85], "brass")];
+}
+
+function pivots() {
+  return [box([1.2, 7, 7], [2, 9, 9], "brass"), box([14, 7, 7], [14.8, 9, 9], "brass")];
 }
 
 function panel(angle) {
@@ -51,12 +52,12 @@ function drum(angle) {
 export const fixtures = [
   {
     id: "flood_lamp", prefix: "", en_us: "Flood Lamp", de_de: "Flutlicht",
-    housing: (angle) => [...mount(), ...panel(angle)],
+    housing: (angle) => [...pivots(), ...panel(angle)],
     lens: (angle) => [box([3, 4.5, 4.5], [13, 11.5, 4.65], "lens", angle)],
   },
   {
     id: "round_flood_lamp", prefix: "round_", en_us: "Round Flood Lamp", de_de: "Rundes Flutlicht",
-    housing: (angle) => [...mount(), ...drum(angle)],
+    housing: (angle) => [...pivots(), ...drum(angle)],
     lens: (angle) => disk(5, 4.5, 4.65, "lens", angle),
   },
 ];

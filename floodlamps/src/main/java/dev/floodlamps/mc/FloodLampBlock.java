@@ -44,6 +44,8 @@ public final class FloodLampBlock extends Block implements EntityBlock {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final EnumProperty<DyeColor> COLOR = EnumProperty.create("color", DyeColor.class);
     public static final IntegerProperty TILT = IntegerProperty.create("tilt", 0, 2);
+    // Only the base is placed. The renderer requests two unplaced states for its moving parts.
+    public static final IntegerProperty PART = IntegerProperty.create("part", 0, 2);
     private static final VoxelShape HEAD = Block.box(1, 1, 1, 15, 15, 15);
 
     public static ResourceLocation id(String name) {
@@ -75,12 +77,12 @@ public final class FloodLampBlock extends Block implements EntityBlock {
     public FloodLampBlock(String name) {
         super(propertiesForLamp(name));
         registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.FACING, Direction.NORTH)
-            .setValue(TILT, 0).setValue(LIT, false).setValue(COLOR, DyeColor.WHITE));
+            .setValue(PART, 0).setValue(TILT, 0).setValue(LIT, false).setValue(COLOR, DyeColor.WHITE));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.FACING, TILT, COLOR, LIT);
+        builder.add(BlockStateProperties.FACING, TILT, COLOR, LIT, PART);
     }
 
     @Override
@@ -109,7 +111,7 @@ public final class FloodLampBlock extends Block implements EntityBlock {
         return optics(pos, state, Aim.original(state.getValue(TILT)));
     }
 
-    static Optics optics(BlockPos pos, BlockState state, Aim aim) {
+    public static Optics optics(BlockPos pos, BlockState state, Aim aim) {
         Direction face = state.getValue(BlockStateProperties.FACING);
         var normal = new Optics.Vector(face.getStepX(), face.getStepY(), face.getStepZ());
         var center = new Optics.Vector(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5);

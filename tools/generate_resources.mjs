@@ -3,7 +3,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { crc32, deflateSync, gzipSync } from "node:zlib";
-import { fixtures } from "./lamp_shapes.mjs";
+import { fixtures, mount } from "./lamp_shapes.mjs";
 import { TREE, treeProperties } from "./nodes.mjs";
 
 const { mod_id: mod } = treeProperties();
@@ -115,22 +115,19 @@ function poweredLens(name, elements) {
 
 for (const { id, prefix, housing, lens } of fixtures) {
   const multipart = [];
-  for (const [index, angle] of [0, -45, 45].entries()) {
-    const tilt = String(index);
-    const key = prefix + tilt;
-    part(multipart, `head_${key}`, { tilt }, model(housing(angle)));
-    const glass = lens(angle);
-    poweredLens(`lit_${key}`, glass);
-    part(multipart, `lens_${key}_off`, { tilt, lit: "false" }, model(glass, prefix + "off"));
-    for (const [color] of dyes) {
-      part(multipart, `lens_${key}_${color}`, { tilt, lit: "true", color }, {
-        parent: `${mod}:block/lit_${key}`,
-        textures: { particle: `${mod}:block/frame`, lens: `${mod}:block/${prefix}${color}` },
-      });
-    }
+  part(multipart, `base_${prefix}mount`, { part: "0" }, model(mount()));
+  part(multipart, `head_${prefix}0`, { part: "1" }, model(housing(0)));
+  const glass = lens(0);
+  poweredLens(`lit_${prefix}0`, glass);
+  part(multipart, `lens_${prefix}0_off`, { part: "2", lit: "false" }, model(glass, prefix + "off"));
+  for (const [color] of dyes) {
+    part(multipart, `lens_${prefix}0_${color}`, { part: "2", lit: "true", color }, {
+      parent: `${mod}:block/lit_${prefix}0`,
+      textures: { particle: `${mod}:block/frame`, lens: `${mod}:block/${prefix}${color}` },
+    });
   }
   write(common, `blockstates/${id}.json`, { multipart });
-  write(common, `models/item/${id}.json`, model([...housing(0), ...lens(0)], prefix + "white"));
+  write(common, `models/item/${id}.json`, model([...mount(), ...housing(0), ...lens(0)], prefix + "white"));
 }
 for (const lang of ["en_us", "de_de"]) {
   const labels = {

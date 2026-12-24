@@ -3,7 +3,66 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0"
+        "part": "0"
+      },
+      "apply": {
+        "model": "floodlamps:block/base_mount"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "0"
+      },
+      "apply": {
+        "model": "floodlamps:block/base_mount",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "0"
+      },
+      "apply": {
+        "model": "floodlamps:block/base_mount",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "0"
+      },
+      "apply": {
+        "model": "floodlamps:block/base_mount",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "part": "0"
+      },
+      "apply": {
+        "model": "floodlamps:block/base_mount",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "part": "0"
+      },
+      "apply": {
+        "model": "floodlamps:block/base_mount",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "1"
       },
       "apply": {
         "model": "floodlamps:block/head_0"
@@ -12,7 +71,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0"
+        "part": "1"
       },
       "apply": {
         "model": "floodlamps:block/head_0",
@@ -22,7 +81,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0"
+        "part": "1"
       },
       "apply": {
         "model": "floodlamps:block/head_0",
@@ -32,7 +91,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0"
+        "part": "1"
       },
       "apply": {
         "model": "floodlamps:block/head_0",
@@ -42,7 +101,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0"
+        "part": "1"
       },
       "apply": {
         "model": "floodlamps:block/head_0",
@@ -52,7 +111,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0"
+        "part": "1"
       },
       "apply": {
         "model": "floodlamps:block/head_0",
@@ -62,7 +121,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "false"
       },
       "apply": {
@@ -72,7 +131,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "false"
       },
       "apply": {
@@ -83,7 +142,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "false"
       },
       "apply": {
@@ -94,7 +153,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "false"
       },
       "apply": {
@@ -105,7 +164,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "false"
       },
       "apply": {
@@ -116,7 +175,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "false"
       },
       "apply": {
@@ -127,7 +186,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "white"
       },
@@ -138,7 +197,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "white"
       },
@@ -150,7 +209,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "white"
       },
@@ -162,7 +221,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "white"
       },
@@ -174,7 +233,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "white"
       },
@@ -186,7 +245,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "white"
       },
@@ -198,7 +257,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "orange"
       },
@@ -209,7 +268,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "orange"
       },
@@ -221,7 +280,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "orange"
       },
@@ -233,7 +292,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "orange"
       },
@@ -245,7 +304,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "orange"
       },
@@ -257,7 +316,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "orange"
       },
@@ -269,7 +328,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "magenta"
       },
@@ -280,7 +339,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "magenta"
       },
@@ -292,7 +351,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "magenta"
       },
@@ -304,7 +363,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "magenta"
       },
@@ -316,7 +375,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "magenta"
       },
@@ -328,7 +387,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "magenta"
       },
@@ -340,7 +399,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "light_blue"
       },
@@ -351,7 +410,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "light_blue"
       },
@@ -363,7 +422,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "light_blue"
       },
@@ -375,7 +434,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "light_blue"
       },
@@ -387,7 +446,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "light_blue"
       },
@@ -399,7 +458,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "light_blue"
       },
@@ -411,7 +470,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "yellow"
       },
@@ -422,7 +481,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "yellow"
       },
@@ -434,7 +493,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "yellow"
       },
@@ -446,7 +505,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "yellow"
       },
@@ -458,7 +517,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "yellow"
       },
@@ -470,7 +529,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "yellow"
       },
@@ -482,7 +541,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "lime"
       },
@@ -493,7 +552,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "lime"
       },
@@ -505,7 +564,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "lime"
       },
@@ -517,7 +576,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "lime"
       },
@@ -529,7 +588,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "lime"
       },
@@ -541,7 +600,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "lime"
       },
@@ -553,7 +612,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "pink"
       },
@@ -564,7 +623,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "pink"
       },
@@ -576,7 +635,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "pink"
       },
@@ -588,7 +647,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "pink"
       },
@@ -600,7 +659,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "pink"
       },
@@ -612,7 +671,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "pink"
       },
@@ -624,7 +683,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "gray"
       },
@@ -635,7 +694,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "gray"
       },
@@ -647,7 +706,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "gray"
       },
@@ -659,7 +718,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "gray"
       },
@@ -671,7 +730,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "gray"
       },
@@ -683,7 +742,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "gray"
       },
@@ -695,7 +754,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "light_gray"
       },
@@ -706,7 +765,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "light_gray"
       },
@@ -718,7 +777,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "light_gray"
       },
@@ -730,7 +789,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "light_gray"
       },
@@ -742,7 +801,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "light_gray"
       },
@@ -754,7 +813,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "light_gray"
       },
@@ -766,7 +825,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "cyan"
       },
@@ -777,7 +836,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "cyan"
       },
@@ -789,7 +848,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "cyan"
       },
@@ -801,7 +860,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "cyan"
       },
@@ -813,7 +872,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "cyan"
       },
@@ -825,7 +884,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "cyan"
       },
@@ -837,7 +896,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "purple"
       },
@@ -848,7 +907,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "purple"
       },
@@ -860,7 +919,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "purple"
       },
@@ -872,7 +931,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "purple"
       },
@@ -884,7 +943,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "purple"
       },
@@ -896,7 +955,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "purple"
       },
@@ -908,7 +967,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "blue"
       },
@@ -919,7 +978,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "blue"
       },
@@ -931,7 +990,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "blue"
       },
@@ -943,7 +1002,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "blue"
       },
@@ -955,7 +1014,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "blue"
       },
@@ -967,7 +1026,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "blue"
       },
@@ -979,7 +1038,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "brown"
       },
@@ -990,7 +1049,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "brown"
       },
@@ -1002,7 +1061,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "brown"
       },
@@ -1014,7 +1073,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "brown"
       },
@@ -1026,7 +1085,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "brown"
       },
@@ -1038,7 +1097,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "brown"
       },
@@ -1050,7 +1109,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "green"
       },
@@ -1061,7 +1120,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "green"
       },
@@ -1073,7 +1132,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "green"
       },
@@ -1085,7 +1144,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "green"
       },
@@ -1097,7 +1156,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "green"
       },
@@ -1109,7 +1168,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "green"
       },
@@ -1121,7 +1180,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "red"
       },
@@ -1132,7 +1191,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "red"
       },
@@ -1144,7 +1203,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "red"
       },
@@ -1156,7 +1215,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "red"
       },
@@ -1168,7 +1227,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "red"
       },
@@ -1180,7 +1239,7 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "red"
       },
@@ -1192,7 +1251,7 @@
     {
       "when": {
         "facing": "north",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "black"
       },
@@ -1203,7 +1262,7 @@
     {
       "when": {
         "facing": "east",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "black"
       },
@@ -1215,7 +1274,7 @@
     {
       "when": {
         "facing": "south",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "black"
       },
@@ -1227,7 +1286,7 @@
     {
       "when": {
         "facing": "west",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "black"
       },
@@ -1239,7 +1298,7 @@
     {
       "when": {
         "facing": "up",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "black"
       },
@@ -1251,2532 +1310,12 @@
     {
       "when": {
         "facing": "down",
-        "tilt": "0",
+        "part": "2",
         "lit": "true",
         "color": "black"
       },
       "apply": {
         "model": "floodlamps:block/lens_0_black",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1"
-      },
-      "apply": {
-        "model": "floodlamps:block/head_1"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1"
-      },
-      "apply": {
-        "model": "floodlamps:block/head_1",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1"
-      },
-      "apply": {
-        "model": "floodlamps:block/head_1",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1"
-      },
-      "apply": {
-        "model": "floodlamps:block/head_1",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1"
-      },
-      "apply": {
-        "model": "floodlamps:block/head_1",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1"
-      },
-      "apply": {
-        "model": "floodlamps:block/head_1",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_off"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_off",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_off",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_off",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_off",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_off",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "white"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_white"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "white"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_white",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "white"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_white",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "white"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_white",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "white"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_white",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "white"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_white",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "orange"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_orange"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "orange"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_orange",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "orange"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_orange",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "orange"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_orange",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "orange"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_orange",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "orange"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_orange",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "magenta"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_magenta"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "magenta"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_magenta",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "magenta"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_magenta",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "magenta"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_magenta",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "magenta"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_magenta",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "magenta"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_magenta",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "light_blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_light_blue"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "light_blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_light_blue",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "light_blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_light_blue",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "light_blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_light_blue",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "light_blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_light_blue",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "light_blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_light_blue",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "yellow"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_yellow"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "yellow"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_yellow",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "yellow"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_yellow",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "yellow"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_yellow",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "yellow"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_yellow",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "yellow"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_yellow",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "lime"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_lime"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "lime"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_lime",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "lime"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_lime",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "lime"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_lime",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "lime"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_lime",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "lime"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_lime",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "pink"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_pink"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "pink"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_pink",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "pink"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_pink",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "pink"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_pink",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "pink"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_pink",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "pink"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_pink",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_gray"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_gray",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_gray",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_gray",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_gray",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_gray",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "light_gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_light_gray"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "light_gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_light_gray",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "light_gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_light_gray",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "light_gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_light_gray",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "light_gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_light_gray",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "light_gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_light_gray",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "cyan"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_cyan"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "cyan"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_cyan",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "cyan"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_cyan",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "cyan"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_cyan",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "cyan"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_cyan",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "cyan"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_cyan",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "purple"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_purple"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "purple"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_purple",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "purple"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_purple",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "purple"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_purple",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "purple"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_purple",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "purple"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_purple",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_blue"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_blue",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_blue",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_blue",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_blue",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_blue",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "brown"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_brown"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "brown"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_brown",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "brown"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_brown",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "brown"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_brown",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "brown"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_brown",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "brown"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_brown",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "green"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_green"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "green"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_green",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "green"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_green",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "green"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_green",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "green"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_green",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "green"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_green",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "red"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_red"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "red"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_red",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "red"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_red",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "red"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_red",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "red"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_red",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "red"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_red",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "1",
-        "lit": "true",
-        "color": "black"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_black"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "1",
-        "lit": "true",
-        "color": "black"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_black",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "1",
-        "lit": "true",
-        "color": "black"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_black",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "1",
-        "lit": "true",
-        "color": "black"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_black",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "1",
-        "lit": "true",
-        "color": "black"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_black",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "1",
-        "lit": "true",
-        "color": "black"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_1_black",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2"
-      },
-      "apply": {
-        "model": "floodlamps:block/head_2"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2"
-      },
-      "apply": {
-        "model": "floodlamps:block/head_2",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2"
-      },
-      "apply": {
-        "model": "floodlamps:block/head_2",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2"
-      },
-      "apply": {
-        "model": "floodlamps:block/head_2",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2"
-      },
-      "apply": {
-        "model": "floodlamps:block/head_2",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2"
-      },
-      "apply": {
-        "model": "floodlamps:block/head_2",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_off"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_off",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_off",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_off",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_off",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "false"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_off",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "white"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_white"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "white"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_white",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "white"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_white",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "white"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_white",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "white"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_white",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "white"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_white",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "orange"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_orange"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "orange"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_orange",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "orange"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_orange",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "orange"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_orange",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "orange"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_orange",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "orange"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_orange",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "magenta"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_magenta"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "magenta"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_magenta",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "magenta"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_magenta",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "magenta"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_magenta",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "magenta"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_magenta",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "magenta"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_magenta",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "light_blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_light_blue"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "light_blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_light_blue",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "light_blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_light_blue",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "light_blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_light_blue",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "light_blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_light_blue",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "light_blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_light_blue",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "yellow"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_yellow"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "yellow"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_yellow",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "yellow"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_yellow",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "yellow"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_yellow",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "yellow"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_yellow",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "yellow"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_yellow",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "lime"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_lime"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "lime"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_lime",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "lime"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_lime",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "lime"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_lime",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "lime"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_lime",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "lime"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_lime",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "pink"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_pink"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "pink"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_pink",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "pink"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_pink",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "pink"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_pink",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "pink"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_pink",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "pink"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_pink",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_gray"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_gray",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_gray",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_gray",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_gray",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_gray",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "light_gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_light_gray"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "light_gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_light_gray",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "light_gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_light_gray",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "light_gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_light_gray",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "light_gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_light_gray",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "light_gray"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_light_gray",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "cyan"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_cyan"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "cyan"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_cyan",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "cyan"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_cyan",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "cyan"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_cyan",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "cyan"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_cyan",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "cyan"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_cyan",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "purple"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_purple"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "purple"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_purple",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "purple"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_purple",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "purple"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_purple",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "purple"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_purple",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "purple"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_purple",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_blue"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_blue",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_blue",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_blue",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_blue",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "blue"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_blue",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "brown"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_brown"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "brown"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_brown",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "brown"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_brown",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "brown"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_brown",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "brown"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_brown",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "brown"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_brown",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "green"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_green"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "green"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_green",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "green"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_green",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "green"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_green",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "green"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_green",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "green"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_green",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "red"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_red"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "red"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_red",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "red"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_red",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "red"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_red",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "red"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_red",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "red"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_red",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "tilt": "2",
-        "lit": "true",
-        "color": "black"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_black"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "tilt": "2",
-        "lit": "true",
-        "color": "black"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_black",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "tilt": "2",
-        "lit": "true",
-        "color": "black"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_black",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "tilt": "2",
-        "lit": "true",
-        "color": "black"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_black",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "up",
-        "tilt": "2",
-        "lit": "true",
-        "color": "black"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_black",
-        "x": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "down",
-        "tilt": "2",
-        "lit": "true",
-        "color": "black"
-      },
-      "apply": {
-        "model": "floodlamps:block/lens_2_black",
         "x": 90
       }
     }

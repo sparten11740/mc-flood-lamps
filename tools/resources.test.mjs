@@ -36,7 +36,7 @@ test("English names every key the code asks for", () => {
 
 const fixtures = [["flood_lamp", ""], ["round_flood_lamp", "round_"]];
 for (const [id, prefix] of fixtures) {
-  test(`${id} selects one housing and one lens for every combination of mount, tilt, dye and power`, () => {
+  test(`${id} separates the base, housing and lens for every combination of mount, tilt, dye and power`, () => {
     const assets = join(LANG, "..");
     const parts = JSON.parse(readFileSync(join(assets, `blockstates/${id}.json`))).multipart;
     const colors = new Set(parts.filter(({ when }) => when.color).map(({ when }) => when.color));
@@ -49,10 +49,13 @@ for (const [id, prefix] of fixtures) {
       for (const tilt of ["0", "1", "2"]) {
         for (const color of colors) {
           for (const lit of ["true", "false"]) {
-            const names = expected({ facing, tilt, color, lit });
-            const key = prefix + tilt;
-            assert.deepEqual(names, [`head_${key}`, `lens_${key}_${lit === "true" ? color : "off"}`]);
-            names.forEach((name) => assert(models.has(name), name));
+            const values = { facing, tilt, color, lit };
+            const lens = `lens_${prefix}0_${lit === "true" ? color : "off"}`;
+            const names = [`base_${prefix}mount`, `head_${prefix}0`, lens];
+            names.forEach((name, index) => {
+              assert.deepEqual(expected({ ...values, part: String(index) }), [name]);
+              assert(models.has(name), name);
+            });
           }
         }
       }
@@ -69,33 +72,31 @@ function blockModel(name, format = "common") {
 
 for (const [id, prefix] of fixtures) {
   test(`only powered ${id} lenses have full brightness in each format`, () => {
-    for (const tilt of [0, 1, 2]) {
-      const off = blockModel(`lens_${prefix}${tilt}_off`);
-      for (const part of [...off.elements, ...blockModel(`head_${prefix}${tilt}`).elements]) {
-        assert(!part.light_emission && !part.forge_data && !part.neoforge_data);
-      }
-      for (const file of readdirSync(join(LANG, "../models/block"))) {
-        if (!file.startsWith(`lens_${prefix}${tilt}_`) || file.endsWith("_off.json")) continue;
-        const lens = blockModel(file.slice(0, -5));
-        assert.equal(lens.parent, `floodlamps:block/lit_${prefix}${tilt}`);
-        const color = file.slice(`lens_${prefix}${tilt}_`.length, -5);
-        assert.equal(lens.textures.lens, `floodlamps:block/${prefix}${color}`);
-      }
-      for (const format of formats) {
-        const lit = blockModel(`lit_${prefix}${tilt}`, format);
-        assert.equal(lit.ambientocclusion, false);
-        assert.equal(lit.elements.length, off.elements.length);
-        for (const [i, part] of lit.elements.entries()) {
-          const { shade, light_emission, shade_direction_override, forge_data, neoforge_data, ...shape } = part;
-          assert.deepEqual(shape, off.elements[i]);
-          assert.equal(shade, false);
-          const light = { block_light: 15, sky_light: 15, ambient_occlusion: false };
-          assert.deepEqual(forge_data, format === "1.20.1" ? light : undefined);
-          assert.deepEqual(neoforge_data, format === "1.21.1" ? light : undefined);
-          if (!forge_data && !neoforge_data) {
-            assert.equal(light_emission, 15);
-            assert.equal(shade_direction_override, "up");
-          }
+    const off = blockModel(`lens_${prefix}0_off`);
+    for (const part of [...off.elements, ...blockModel(`head_${prefix}0`).elements]) {
+      assert(!part.light_emission && !part.forge_data && !part.neoforge_data);
+    }
+    for (const file of readdirSync(join(LANG, "../models/block"))) {
+      if (!file.startsWith(`lens_${prefix}0_`) || file.endsWith("_off.json")) continue;
+      const lens = blockModel(file.slice(0, -5));
+      assert.equal(lens.parent, `floodlamps:block/lit_${prefix}0`);
+      const color = file.slice(`lens_${prefix}0_`.length, -5);
+      assert.equal(lens.textures.lens, `floodlamps:block/${prefix}${color}`);
+    }
+    for (const format of formats) {
+      const lit = blockModel(`lit_${prefix}0`, format);
+      assert.equal(lit.ambientocclusion, false);
+      assert.equal(lit.elements.length, off.elements.length);
+      for (const [i, part] of lit.elements.entries()) {
+        const { shade, light_emission, shade_direction_override, forge_data, neoforge_data, ...shape } = part;
+        assert.deepEqual(shape, off.elements[i]);
+        assert.equal(shade, false);
+        const light = { block_light: 15, sky_light: 15, ambient_occlusion: false };
+        assert.deepEqual(forge_data, format === "1.20.1" ? light : undefined);
+        assert.deepEqual(neoforge_data, format === "1.21.1" ? light : undefined);
+        if (!forge_data && !neoforge_data) {
+          assert.equal(light_emission, 15);
+          assert.equal(shade_direction_override, "up");
         }
       }
     }
@@ -103,21 +104,33 @@ for (const [id, prefix] of fixtures) {
 }
 
 test("the round lens tiles one continuous disk in front of the pivot", () => {
-  for (const [tilt, angle] of [0, -45, 45].entries()) {
-    const { elements } = blockModel(`lens_round_${tilt}_off`);
-    let edge = 13;
-    for (const { from, to, rotation, faces } of elements) {
-      assert.equal(rotation?.angle ?? 0, angle);
-      if (rotation) assert.deepEqual(rotation.origin, [8, 8, 8]);
-      assert.equal(to[1], edge);
-      assert.equal(from[2], 4.5);
-      assert.equal(from[0] + to[0], 16);
-      const uv = [from[0], 16 - to[1], to[0], 16 - from[1]].map((v) => (v - 3) * 1.6);
-      assert.deepEqual(faces.north.uv, uv);
-      const radius = Math.hypot(to[0] - 8, (to[1] + from[1]) / 2 - 8);
-      assert(Math.abs(radius - 5) < .35);
-      edge = from[1];
-    }
-    assert.equal(edge, 3);
+  const { elements } = blockModel("lens_round_0_off");
+  let edge = 13;
+  for (const { from, to, rotation, faces } of elements) {
+    assert.equal(rotation?.angle ?? 0, 0);
+    if (rotation) assert.deepEqual(rotation.origin, [8, 8, 8]);
+    assert.equal(to[1], edge);
+    assert.equal(from[2], 4.5);
+    assert.equal(from[0] + to[0], 16);
+    const uv = [from[0], 16 - to[1], to[0], 16 - from[1]].map((v) => (v - 3) * 1.6);
+    assert.deepEqual(faces.north.uv, uv);
+    const radius = Math.hypot(to[0] - 8, (to[1] + from[1]) / 2 - 8);
+    assert(Math.abs(radius - 5) < .35);
+    edge = from[1];
   }
+  assert.equal(edge, 3);
 });
+
+for (const [id, prefix] of fixtures) {
+  test(`${id} clears the backplate through the allowed range of motion`, () => {
+    const [plate] = blockModel(`base_${prefix}mount`).elements;
+    const clearance = plate.from[2] - 8;
+    const head = blockModel(`head_${prefix}0`), glass = blockModel(`lens_${prefix}0_off`);
+    for (const { from, to } of [...head.elements, ...glass.elements]) {
+      const extents = from.map((value, axis) => Math.max(Math.abs(value - 8), Math.abs(to[axis] - 8)));
+      // The lamp always points out from the mount. Only positive local Z can reach behind the pivot.
+      extents[2] = Math.max(0, to[2] - 8);
+      assert(Math.hypot(...extents) < clearance, `${id} part at ${from} reaches the mounting plate`);
+    }
+  });
+}

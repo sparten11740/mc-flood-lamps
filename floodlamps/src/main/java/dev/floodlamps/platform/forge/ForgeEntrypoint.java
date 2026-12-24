@@ -2,6 +2,8 @@ package dev.floodlamps.platform.forge;
 
 import dev.floodlamps.FloodLamps;
 import dev.floodlamps.mc.AimMessage;
+import dev.floodlamps.mc.LampEntity;
+import dev.floodlamps.mc.client.FixtureRenderer;
 import dev.floodlamps.client.LampClient;
 import dev.floodlamps.platform.forgelike.ForgeRegistration;
 import dev.floodlamps.mc.FloodLampBlock;
@@ -28,6 +30,7 @@ public final class ForgeEntrypoint {
         ForgeRegistration.init("Forge", bus);
         if (FMLEnvironment.dist.isClient()) {
             bus.addListener(Client::setup);
+            bus.addListener(Client::register);
         }
     }
 
@@ -43,6 +46,10 @@ public final class ForgeEntrypoint {
 
     /** Delay loading client classes until distribution selection. */
     private static final class Client {
+        static void register(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+            event.registerBlockEntityRenderer(LampEntity.type(), FixtureRenderer::new);
+        }
+
         static void setup(FMLClientSetupEvent event) {
             event.enqueueWork(() -> LampClient.start(ModList.get().isLoaded("luminel"), CHANNEL::sendToServer));
         }

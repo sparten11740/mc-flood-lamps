@@ -2,6 +2,8 @@ package dev.floodlamps.platform.fabric.client;
 
 import dev.floodlamps.client.LampClient;
 import dev.floodlamps.mc.AimMessage;
+import dev.floodlamps.mc.LampEntity;
+import dev.floodlamps.mc.client.FixtureRenderer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
@@ -10,8 +12,14 @@ import net.fabricmc.loader.api.FabricLoader;
 public final class FabricClientEntrypoint implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        //? if <1.21.2
-        LegacyLensModel.register();
+        //? if >=26.4 {
+        /*net.minecraft.core.Registry.register(
+            net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+            dev.floodlamps.mc.FloodLampBlock.id(dev.floodlamps.FloodLamps.LAMP), FixtureRenderer.provider());
+        *///?} else {
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers
+            .register(LampEntity.type(), FixtureRenderer::new);
+        //?}
         LampClient.start(FabricLoader.getInstance().isModLoaded("luminel"), FabricClientEntrypoint::send);
     }
 
