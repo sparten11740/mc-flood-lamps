@@ -38,6 +38,21 @@ public abstract class ControlScreen extends Screen {
         return false;
     }
 
+    // The background pass in recent screen wrappers applies blur before the controls are drawn.
+    //? if >=26.4 {
+    /*@Override
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+    }
+    *///?} else if >=26.1 {
+    /*@Override
+    public void extractBackground(GuiGraphicsExtractor graphics, int x, int y, float ticks) {
+    }
+    *///?} else if >=1.21 {
+    @Override
+    public void renderBackground(GuiGraphics graphics, int x, int y, float ticks) {
+    }
+    //?}
+
     private void capture(boolean active) {
         var window = minecraft.getWindow();
         double x = window.getScreenWidth() / 2.0;

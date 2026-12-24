@@ -46,8 +46,7 @@ final class AimScreen extends ControlScreen {
         var player = minecraft.player;
         return age < AimMessage.TIMEOUT && minecraft.level == lamp.getLevel() && player != null && player.isAlive()
             && minecraft.isWindowActive() && !lamp.isRemoved() && camera.attached() && lamp.aim().equals(original)
-            && player.getMainHandItem().isEmpty() && player.getEyePosition().distanceToSqr(
-                net.minecraft.world.phys.Vec3.atCenterOf(lamp.getBlockPos())) <= 36;
+            && player.getMainHandItem().isEmpty() && AimMessage.withinReach(player, lamp.getBlockPos());
     }
 
     @Override

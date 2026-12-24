@@ -7,6 +7,7 @@ import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 //? if >=1.21 {
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -58,7 +59,7 @@ public record AimMessage(BlockPos pos, Aim aim)
         if (lamp == null || lamp.isRemoved() || lamp.getLevel() != world || !lamp.getBlockPos().equals(pos)
             || !player.isAlive() || player.isSpectator() || !player.mayBuild() || !player.getMainHandItem().isEmpty()
             || world.getGameTime() > edit.expires() || !aim.valid(lamp.vertical()) || !edit.before().equals(lamp.aim())
-            || !withinReach(player) || !world.hasChunkAt(pos) || world.getBlockEntity(pos) != lamp
+            || !withinReach(player, pos) || !world.hasChunkAt(pos) || world.getBlockEntity(pos) != lamp
             || !world.mayInteract(player, pos)) {
             return false;
         }
@@ -69,7 +70,7 @@ public record AimMessage(BlockPos pos, Aim aim)
         return true;
     }
 
-    private boolean withinReach(ServerPlayer player) {
+    public static boolean withinReach(Player player, BlockPos pos) {
         //? if >=1.21.11 {
         /*return player.isWithinBlockInteractionRange(pos, 0);
         *///?} else if >=1.21 {
