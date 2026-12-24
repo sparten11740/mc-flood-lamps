@@ -26,7 +26,9 @@ final class Beam implements LampEffect {
         if (last != lamp) {
             var lens = lamp.lens();
             var axis = lamp.axis();
-            spot = SpotLight.at(lens.x(), lens.y(), lens.z()).aim(axis.x(), axis.y(), axis.z()).cone(24, 42)
+            float outer = lamp.width() / 2;
+            spot = SpotLight.at(lens.x(), lens.y(), lens.z()).aim(axis.x(), axis.y(), axis.z())
+                .cone(outer * 4 / 7, outer)
                 .color(lamp.color()).standsInFor(FloodLamps.LOCAL_LIGHT).reach(Optics.REACH).countsAs(5);
             last = lamp;
         }

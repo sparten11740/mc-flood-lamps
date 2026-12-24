@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import dev.floodlamps.Aim;
 import dev.floodlamps.FloodLamps;
 import dev.floodlamps.Optics;
 import dev.luminel.api.LightGroup;
@@ -71,6 +72,17 @@ final class BeamTest {
         engine.leaveLevel().enterLevel(new Object());
         blue.tick(Optics.aim(center, north, 0, "blue"));
         assertTrue(engine.lights(owner).isEmpty());
+    }
+
+    @Test
+    void adjustingWidthUpdatesTheSameLeaseInHalfAngles() {
+        Beam lamp = beam("yellow");
+        lamp.tick(Optics.aim(center, north, new Aim(0, 0, 35.5F), "yellow"));
+        assertEquals(1, engine.lights(owner).size());
+        var spot = assertInstanceOf(SpotLight.class, engine.lights(owner).get(0));
+        assertEquals(17.75F, spot.outerAngle());
+        assertEquals(17.75F * 4 / 7, spot.innerAngle());
+        lamp.clear();
     }
 
     @Test
