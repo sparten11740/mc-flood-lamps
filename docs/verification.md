@@ -6,9 +6,20 @@ The review build is `0.1.0-alpha.1`. The controls are provisional. This is a loc
 
 All 15 targets compiled with the isolated toolchain below. All 15 jars passed the asset, class and metadata audit. The 44 tooling tests include separate mount, moving head and lens selection for both shapes and a geometric check for backplate clearance. Each target passed eight JVM tests against the published API and the same eight against its 1.4.1 runtime, for 240 results in total. The tests use the renderer test kit.
 
-All 15 development GameTest launches passed with both fixtures and no lighting runtime. The tests checked fractional angles, unsolicited, malformed, repeated and out-of-range edits, save and reload, preview isolation, dye, redstone and removal. The local Forge launcher initially inherited an unrelated mixin argument. Removing it from the test harness allowed the fixture to pass. The existing mapping warnings remained.
+All 19 development GameTest launches passed with both fixtures and no lighting runtime. These include the 15 build targets and four additional runs using the same 26.1.2 classes on 26.1 and 26.1.1 with Fabric and NeoForge. The tests checked fractional angles, unsolicited, malformed, repeated and out-of-range edits, save and reload, preview isolation, dye, redstone and removal. The local Forge launcher initially inherited an unrelated mixin argument. Removing it from the test harness allowed the fixture to pass. The existing mapping warnings remained.
 
-The build covers the 26.1 family on 26.1.2 only. The full packaged server matrix, player-to-player synchronization and loader-specific mouse behavior require separate playtests.
+A separate check compared the model rotation with the beam direction and local up vector at 94,710 poses across all six mounts. At 32 blocks, the largest difference was less than 0.0001 block.
+
+### In-game check on Minecraft 1.21.1
+
+Two muted runs used NeoForge 21.1.248 and Luminel 1.4.1. A temporary client driver in a disposable flat world opened the controls through block interaction and called the input handlers. The final run captured 17 frames at 2880 × 1800 with the vanilla HUD hidden.
+
+- On the round wall lamp, the 45° preview left the saved 84° beam unchanged. The Escape handler restored the player camera and original settings. Right-click confirmation saved 16.75° pan, −6.5° tilt and 57.5° width on the client and integrated server. The HUD rounds the width to 58°.
+- A solid wall put the camera at the lens. With clearance behind the mount, the view included the back of the lamp. The player's character can appear in the beam.
+- On the upward-facing rectangular lamp, the red end of the ceiling stripe stayed to the left as tilt crossed vertical at −7°, 0° and +7°. After turning the mount and widening the beam, the client and the saved server region both recorded 33.25° pan, 11.75° tilt and 51.5° width.
+- All 16 powered captures reported one placed light, one drawn and none refused. Switching off cleared the owner list. Restoring power restored the direction and width. The mean absolute channel difference between the two lit wall views was 0.013 out of 255.
+
+The full packaged server matrix, NeoForge 47.1 on 1.20.1, player-to-player synchronization and physical mouse behavior on each loader require separate playtests.
 
 ## Earlier build with both fixture shapes · 24 December
 
@@ -38,8 +49,10 @@ The environment denied Gradle access to its global lock file. An isolated Gradle
 
 - The 26.1 and 26.1.1 NeoForge tests used isolated copies of the server game libraries labeled for the server side in their development manifests. A separate 26.1 production discovery attempt timed out without the fixture marker. The successful development tests do not establish production boot compatibility.
 - The NeoForge 47.1.106 server discovered an earlier test build, then stopped at its EULA check. No acceptance was recorded. Forge remapping produced inheritance warnings. The reviewer checked the mapped override names, but a packaged server test is still needed.
-- No client ran during the original headless pass. Actual shadows, colors, overlap, occlusion, camera movement, shader behavior, chunk reload, changes of dimension, two-player sync and live `/luminel owners` results still need the [queued, muted playtest](../CONTRIBUTING.md#client-review). The command parser has tests against the expected diagnostic text.
+- No client ran during the original headless pass. The [queued, muted playtest](../CONTRIBUTING.md#client-review) covers additional cases such as overlap, occlusion, shader behavior, chunk reload, changes of dimension and two-player sync.
 
 ## Peer review
 
 An independent AI reviewer examined the Java boundaries, loader entry points, generated models, remapped symbols, test harness and final jars. Its findings led to corrections for coplanar bracket faces, platform-specific gzip headers, stale remapped output and exact owner counts. The audit now rejects stale classes and unreferenced block models. The reviewer checked that masks and their assets were gone. Only the optional client beam adapter depends on Luminel.
+
+For Aim Mode, review covered mouse capture, the temporary camera, interaction distance and moving geometry. Changes included aligning the camera with the illuminated surface, checking reach on both sides and increasing clearance between the housing and backplate.
