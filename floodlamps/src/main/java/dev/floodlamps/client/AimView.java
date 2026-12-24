@@ -51,22 +51,19 @@ final class AimView {
         Vec3 forward = Vec3.directionFromRotation(pitch, yaw);
         Vec3 up = Vec3.directionFromRotation(pitch - 90, yaw);
         Vec3 center = Vec3.atCenterOf(lamp.getBlockPos());
-        Vec3 offset = forward.scale(-1.65).add(up.scale(.65)).add(forward.cross(up).scale(.68));
+        // Keep the lens view through vertical. A look-at camera has no stable heading at the pole.
+        // On walls taper the shoulder offset at steep angles so even a close target stays ahead.
+        Vec3 shoulder = up.scale(.65).add(forward.cross(up).scale(.68));
+        Vec3 offset = forward.scale(-1.65).add(shoulder.scale(Math.cos(Math.toRadians(pitch))));
         Vec3 position = center.add(forward.scale(.4));
-        if (clear(center, offset)) {
+        if (vertical == 0 && clear(center, offset)) {
             // Converge the reticle on the illuminated surface instead of aiming parallel to the lens.
             position = center.add(offset);
             var ray = new ClipContext(center.add(forward.scale(.88)), center.add(forward.scale(32)),
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, game.player);
             Vec3 sight = game.level.clip(ray).getLocation().subtract(position);
-            float heading = (float) Math.toDegrees(Math.atan2(-sight.x, sight.z));
-            float elevation = (float) Math.toDegrees(Math.atan2(-sight.y, sight.horizontalDistance()));
-            if (Math.cos(Math.toRadians(heading - yaw)) < 0) {
-                heading += 180;
-                elevation = Math.copySign(180, pitch) - elevation;
-            }
-            yaw = heading;
-            pitch = elevation;
+            yaw = (float) Math.toDegrees(Math.atan2(-sight.x, sight.z));
+            pitch = (float) Math.toDegrees(Math.atan2(-sight.y, sight.horizontalDistance()));
         }
         eye.setPos(position.x, position.y - eye.getEyeHeight(), position.z);
         eye.setYRot(yaw);
