@@ -1,0 +1,159 @@
+package dev.floodlamps.mc.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+//? if >=1.21.11
+/*import net.minecraft.client.input.MouseButtonEvent;*/
+//? if >=26.1 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+*///?} else
+import net.minecraft.client.gui.GuiGraphics;
+
+/** Keep the game ticking while routing mouse gestures exclusively to the fixture. */
+public abstract class ControlScreen extends Screen {
+    private boolean captured;
+    //? if >=26.3 {
+    /*private final java.nio.FloatBuffer dx = org.lwjgl.BufferUtils.createFloatBuffer(1);
+    private final java.nio.FloatBuffer dy = org.lwjgl.BufferUtils.createFloatBuffer(1);
+    *///?} else {
+    private double lastX;
+    private double lastY;
+    //?}
+
+    protected ControlScreen() {
+        super(Component.translatable("message.floodlamps.aim"));
+    }
+
+    protected final void show(Minecraft game) {
+        //? if >=26.2 {
+        /*game.gui.setScreen(this);
+        *///?} else
+        game.setScreen(this);
+    }
+
+    @Override
+    public final boolean isPauseScreen() {
+        return false;
+    }
+
+    private void capture(boolean active) {
+        var window = minecraft.getWindow();
+        double x = window.getScreenWidth() / 2.0;
+        double y = window.getScreenHeight() / 2.0;
+        //? if >=26.3 {
+        /*if (active) {
+            InputConstants.grabMouse(window, x, y);
+            org.lwjgl.sdl.SDLMouse.SDL_GetRelativeMouseState(dx, dy);
+        } else {
+            InputConstants.releaseMouse(window, x, y);
+        }
+        *///?} else {
+        // GLFW_CURSOR_DISABLED / GLFW_CURSOR_NORMAL. Leave vanilla's player-look state untouched.
+        //? if >=1.21.11 {
+        /*InputConstants.grabOrReleaseMouse(window, active ? 0x34003 : 0x34001, x, y);
+        *///?} else
+        InputConstants.grabOrReleaseMouse(window.getWindow(), active ? 0x34003 : 0x34001, x, y);
+        lastX = x;
+        lastY = y;
+        //?}
+        captured = active;
+    }
+
+    @Override
+    protected void init() {
+        capture(true);
+    }
+
+    @Override
+    public void removed() {
+        if (captured) {
+            capture(false);
+        }
+        super.removed();
+    }
+
+    protected abstract void turn(double horizontal, double vertical);
+    protected abstract void scroll(double distance);
+    protected abstract void confirm();
+    protected abstract void drawControls();
+
+    private void poll() {
+        if (!captured || !minecraft.isWindowActive()) {
+            return;
+        }
+        var options = minecraft.options;
+        double k = options.sensitivity().get() * .6 + .2;
+        double scale = k * k * k * 1.2;
+        //? if >=26.3 {
+        /*org.lwjgl.sdl.SDLMouse.SDL_GetRelativeMouseState(dx, dy);
+        double x = dx.get(0), y = dy.get(0);
+        *///?} else {
+        double x = minecraft.mouseHandler.xpos() - lastX;
+        double y = minecraft.mouseHandler.ypos() - lastY;
+        lastX += x;
+        lastY += y;
+        //?}
+        if (x != 0 || y != 0) {
+            //? if >=1.21.11 {
+            /*turn(x * scale * (options.invertMouseX().get() ? -1 : 1),
+                y * scale * (options.invertMouseY().get() ? 1 : -1));
+            *///?} else
+            turn(x * scale, y * scale * (options.invertYMouse().get() ? 1 : -1));
+        }
+    }
+
+    @Override
+    //? if >=1.21.11 {
+    /*public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
+        int button = event.button();
+    *///?} else {
+    public boolean mouseClicked(double x, double y, int button) {
+    //?}
+        if (button == 1) {
+            poll();
+            confirm();
+        }
+        return true;
+    }
+
+    @Override
+    //? if >=1.21 {
+    public boolean mouseScrolled(double x, double y, double horizontal, double delta) {
+    //?} else
+    /*public boolean mouseScrolled(double x, double y, double delta) {*/
+        scroll(delta);
+        return true;
+    }
+
+    //? if >=26.1 {
+    /*private GuiGraphicsExtractor current;
+    *///?} else
+    private GuiGraphics current;
+
+    @Override
+    //? if >=26.4 {
+    /*public void extractRenderState(GuiGraphicsExtractor graphics) {
+    *///?} else if >=26.1 {
+    /*public void extractRenderState(GuiGraphicsExtractor graphics, int x, int y, float ticks) {
+    *///?} else {
+    public void render(GuiGraphics graphics, int x, int y, float ticks) {
+    //?}
+        poll();
+        current = graphics;
+        drawControls();
+        current = null;
+    }
+
+    protected final void rect(int x, int y, int w, int h, int color) {
+        current.fill(x, y, x + w, y + h, color);
+    }
+
+    protected final void label(Component text, int x, int y, int color) {
+        //? if >=26.1 {
+        /*current.text(font, text, x, y, color);
+        *///?} else
+        current.drawString(font, text, x, y, color);
+    }
+}

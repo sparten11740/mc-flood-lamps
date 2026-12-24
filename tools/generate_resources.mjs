@@ -133,7 +133,10 @@ for (const { id, prefix, housing, lens } of fixtures) {
   write(common, `models/item/${id}.json`, model([...housing(0), ...lens(0)], prefix + "white"));
 }
 for (const lang of ["en_us", "de_de"]) {
-  const labels = {};
+  const labels = {
+    "message.floodlamps.aim": lang === "en_us" ? "Aim lamp" : "Lampe ausrichten",
+    "message.floodlamps.set": lang === "en_us" ? "Right-click set   Esc cancel" : "Rechtsklick setzen   Esc zurück",
+  };
   for (const fixture of fixtures) {
     for (const type of ["block", "item"]) labels[`${type}.${mod}.${fixture.id}`] = fixture[lang];
   }

@@ -1,5 +1,6 @@
 package dev.floodlamps.mc;
 
+import dev.floodlamps.Aim;
 import dev.floodlamps.FloodLamps;
 import dev.floodlamps.Optics;
 import net.minecraft.core.BlockPos;
@@ -7,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -104,14 +106,17 @@ public final class FloodLampBlock extends Block implements EntityBlock {
     }
 
     public static Optics optics(BlockPos pos, BlockState state) {
+        return optics(pos, state, Aim.original(state.getValue(TILT)));
+    }
+
+    static Optics optics(BlockPos pos, BlockState state, Aim aim) {
         Direction face = state.getValue(BlockStateProperties.FACING);
         var normal = new Optics.Vector(face.getStepX(), face.getStepY(), face.getStepZ());
         var center = new Optics.Vector(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5);
-        return Optics.aim(center, normal, state.getValue(TILT),
-            state.getValue(COLOR).getSerializedName());
+        return Optics.aim(center, normal, aim, state.getValue(COLOR).getSerializedName());
     }
 
-    /** The server decides every change. Vanilla block updates include the full state for tracking players. */
+    /** Only an empty main hand opens an edit. Dyes and ordinary item use stay independent. */
     public static boolean adjust(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
         //? if >=26.1 {
         /*DyeColor dye = stack.get(net.minecraft.core.component.DataComponents.DYE);
@@ -120,8 +125,14 @@ public final class FloodLampBlock extends Block implements EntityBlock {
         BlockState next;
         if (dye != null) {
             next = state.setValue(COLOR, dye);
-        } else if (stack.isEmpty()) {
-            next = state.cycle(TILT);
+        } else if (stack.isEmpty() && player.getMainHandItem().isEmpty() && player.mayBuild()
+            && level.getBlockEntity(pos) instanceof LampEntity lamp) {
+            if (level.isClientSide()) {
+                lamp.openEditor();
+            } else if (player instanceof ServerPlayer server) {
+                AimMessage.begin(server, lamp);
+            }
+            return true;
         } else {
             return false;
         }

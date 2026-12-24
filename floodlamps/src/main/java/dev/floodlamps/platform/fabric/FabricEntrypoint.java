@@ -1,6 +1,7 @@
 package dev.floodlamps.platform.fabric;
 
 import dev.floodlamps.FloodLamps;
+import dev.floodlamps.mc.AimMessage;
 import dev.floodlamps.mc.FloodLampBlock;
 import dev.floodlamps.mc.LampEntity;
 import net.fabricmc.api.ModInitializer;
@@ -17,6 +18,21 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 public final class FabricEntrypoint implements ModInitializer {
     @Override
     public void onInitialize() {
+        //? if >=1.21 {
+        //? if >=26.1 {
+        /*net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay()
+        *///?} else
+        net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playC2S()
+            .register(AimMessage.TYPE, AimMessage.CODEC);
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(AimMessage.TYPE,
+            (message, context) -> message.apply(context.player()));
+        //?} else {
+        /*net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(FloodLampBlock.id("aim"),
+            (server, player, handler, buffer, sender) -> {
+                AimMessage message = AimMessage.read(buffer);
+                server.execute(() -> message.apply(player));
+            });
+        *///?}
         var lamp = register(FloodLamps.LAMP);
         var round = register(FloodLamps.ROUND_LAMP);
         var type = FabricBlockEntityTypeBuilder.create(LampEntity::new, lamp, round).build();
