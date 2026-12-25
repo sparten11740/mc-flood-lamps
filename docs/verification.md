@@ -21,6 +21,12 @@ In each development server below, two computers ran Lua programs against the rec
 
 On Minecraft 1.21.1 the tested CC build for Fabric requires Fabric API 0.116.12 or newer. The first run with 0.116.7 stopped during dependency resolution. The successful run used 0.116.19 with extra heap for development remapping. The newer NeoForge test worlds needed the startup script in the server's actual world directory.
 
+### Live handoff
+
+The muted 1.21.1 NeoForge client ran CC 1.120.2, Blockpilot 1.12.0 and Luminel 1.4.1 together. Lua set the round lamp to blue with 21.5° pan, 7.25° tilt and 39.25° aperture. The command-line query returned the same values. A single command changed the beam to cyan at 12.5°, −6.25° and 43.5°. A query using a relative position confirmed that an invalid 130° edit had changed neither the pan nor the power. A distant unloaded target returned `no_lamp`.
+
+Changing only pan, aperture and color moved and narrowed the spot while keeping the tilt. Releasing script power restored redstone control. Clearing the filter exposed the original white dye. The client matched the server, with one drawn light and zero refused in all five lit captures. Removing redstone left no light in the sixth capture. This integrated-server check does not cover a remote multiplayer client.
+
 ## Automatic saving · 25 December
 
 The 15 local jars passed the audit, 240 JVM checks and 44 tooling tests. All 19 headless configurations passed, including checks that a submitted pose stays visible without changing saved data and that an authoritative update or removal clears it. After fixing mouse centering on odd window sizes, all targets rebuilt with the same headless classes. Only the client input adapter changed.
