@@ -14,10 +14,9 @@ final class AirBeam {
     // Early 1.6 builds included masks before they could draw a beam in air.
     private static boolean hasBeamApi() {
         try {
-            LightStatus.class.getMethod("haze");
-            SpotLight.class.getMethod("haze", float.class);
-            SpotLight.class.getMethod("lens", float.class);
-            return true;
+            return LightStatus.class.getMethod("haze").getReturnType() == boolean.class
+                && SpotLight.class.getMethod("haze", float.class).getReturnType() == SpotLight.class
+                && SpotLight.class.getMethod("lens", float.class).getReturnType() == SpotLight.class;
         } catch (NoSuchMethodException missing) {
             return false;
         }
