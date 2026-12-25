@@ -51,7 +51,8 @@ public final class ForgeEntrypoint {
         }
 
         static void setup(FMLClientSetupEvent event) {
-            event.enqueueWork(() -> LampClient.start(ModList.get().isLoaded("luminel"), CHANNEL::sendToServer));
+            event.enqueueWork(() -> LampClient.start(ModList.get().isLoaded("luminel"),
+                ModList.get().isLoaded("blockpilot"), CHANNEL::sendToServer));
         }
     }
 }

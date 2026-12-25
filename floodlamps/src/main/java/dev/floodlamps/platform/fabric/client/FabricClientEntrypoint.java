@@ -20,7 +20,8 @@ public final class FabricClientEntrypoint implements ClientModInitializer {
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers
             .register(LampEntity.type(), FixtureRenderer::new);
         //?}
-        LampClient.start(FabricLoader.getInstance().isModLoaded("luminel"), FabricClientEntrypoint::send);
+        var loader = FabricLoader.getInstance();
+        LampClient.start(loader.isModLoaded("luminel"), loader.isModLoaded("blockpilot"), FabricClientEntrypoint::send);
     }
 
     private static void send(AimMessage message) {

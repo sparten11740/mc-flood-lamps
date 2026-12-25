@@ -45,7 +45,8 @@ public final class NeoForgeEntrypoint {
         //?}
 
         static void setup(FMLClientSetupEvent event) {
-            event.enqueueWork(() -> LampClient.start(ModList.get().isLoaded("luminel"), Client::send));
+            event.enqueueWork(() -> LampClient.start(ModList.get().isLoaded("luminel"),
+                ModList.get().isLoaded("blockpilot"), Client::send));
         }
 
         static void send(AimMessage message) {

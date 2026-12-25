@@ -1,3 +1,21 @@
+// API only for the optional command adapter. The runtime below remains opt-in.
+repositories {
+    exclusiveContent {
+        forRepository {
+            ivy {
+                name = "Blockpilot API"
+                url = uri("https://github.com/sparten11740/mc-blockpilot/releases/download")
+                patternLayout { artifact("v1.10.0/[module]-[revision].[ext]") }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeModule("dev.blockpilot", "blockpilot-api") }
+    }
+}
+dependencies {
+    add("compileOnly", "dev.blockpilot:blockpilot-api:2.2.0")
+}
+
 // Blockpilot in development runs, for the smoke and play tests (tools/playtest.mjs): ./gradlew runClient
 // -Pfloodlamps.blockpilot=<version> puts Blockpilot's release jar for this node, from its GitHub releases, on the
 // client's runtime classpath only, outside the published jar. Blockpilot releases jars for every node
@@ -23,7 +41,7 @@ if (blockpilotVersion != null) {
                     metadataSources { artifact() }
                 }
             }
-            filter { includeGroup("dev.blockpilot") }
+            filter { includeModule("dev.blockpilot", "blockpilot") }
         }
     }
 }

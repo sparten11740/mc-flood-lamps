@@ -10,7 +10,15 @@ public final class LampClient {
     private LampClient() {
     }
 
-    public static void start(boolean installed, Consumer<AimMessage> send) {
+    public static void start(boolean installed, boolean commands, Consumer<AimMessage> send) {
+        if (commands) {
+            try {
+                LampCommands.register();
+            } catch (LinkageError incompatible) {
+                org.slf4j.LoggerFactory.getLogger(dev.floodlamps.FloodLamps.MOD_ID)
+                    .warn("Skipping lamp commands on an incompatible scripting API", incompatible);
+            }
+        }
         LampEntity.installEditor(lamp -> AimScreen.open(lamp, send));
         if (installed && Beam.available()) {
             LampEntity.install(world -> world == Minecraft.getInstance().level ? new Beam(world) : null);
