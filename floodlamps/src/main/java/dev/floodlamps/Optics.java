@@ -4,7 +4,8 @@ import java.util.Map;
 
 /** Color, lens and aim in world coordinates. The model generator reads the same palette. */
 public record Optics(Vector lens, Vector axis, int color, Vector up, float width, Stencil stencil) {
-    public static final int REACH = 32;
+    public static final int STANDARD_REACH = 32;
+    public static final int FAR_REACH = 96;
     private static final Map<String, Integer> COLORS = Map.ofEntries(
         Map.entry("white", 0xFFF6DE), Map.entry("orange", 0xFF8128),
         Map.entry("magenta", 0xF05DFF), Map.entry("light_blue", 0x6BCFFF),
@@ -33,6 +34,12 @@ public record Optics(Vector lens, Vector axis, int color, Vector up, float width
         public Vector times(double scale) {
             return new Vector(x * scale, y * scale, z * scale);
         }
+    }
+
+    /** Keep the original strength of five at 84°. Double the focusing gain at 12° without a spike near zero. */
+    public float strength() {
+        float gain = 1 + (Aim.DEFAULT_WIDTH - width) / (Aim.DEFAULT_WIDTH - Aim.MIN_WIDTH);
+        return 2 + 3 * gain * gain;
     }
 
     /** The model pivots around the block center. Its local up is south on floors and north on ceilings. */
