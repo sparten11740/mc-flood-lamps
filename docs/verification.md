@@ -2,6 +2,22 @@
 
 The review build is `0.1.0-alpha.1`. The controls are provisional. This is a local engineering check. No publishing or release workflow ran.
 
+## Mask picker preview · 25 December
+
+The local `feature/mask-picker` branch adds a stencil to the saved lamp and the aim packet. Install the same preview on both ends. The standard branch retains its original packet and lighting API.
+
+All 15 preview jars passed the audit using the isolated toolchain below. Sixteen JVM tests per target ran with each of the 1.0.0 API, 1.4.1 mod and local 1.6.0 RC2 mod on the classpath, for 720 results with the test kit. All 44 tooling tests passed. The two fixture tests passed in all 19 headless configurations without the renderer or scripting mods. The final layout and reticle changes affected only the client and layout tests.
+
+The muted Minecraft 1.21.1 client used NeoForge 21.1.248 and a round wall lamp. A disposable driver called the screen input handlers, counted outgoing edits and read back the lamp from the integrated server.
+
+- With Luminel 1.6 RC2, hovering over Bat, Star and Heart changed the projected shape locally. Moving to a gap restored the prior choice. The picker ignored wheel input and a click before the first hover. Holding Escape through a repeat returned to aiming without saving.
+- Selecting Bat sent nothing until Escape left Aim Mode. The lamp saved Bat at 84° width, retained it at 8.5° pan, −3.25° tilt and 54° width, then cleared it with None. Each edit sent once and matched on both sides. The powered lens showed a crisp bat and the projected edges were soft.
+- With Luminel 1.4.1, the HUD omitted Masks and right-click left the player in Aim Mode. One edit saved 7.5° pan, −4° tilt and 76° width on both sides.
+
+The first picker covered the tips of the taller shapes at 2880 × 1800. After moving the hints to either side, all three silhouettes cleared the menu and the reticle stayed visible against the light and the bat. In the ten final RC2 captures the renderer drew one lamp with zero refused. All six captures with a mask reported it shown.
+
+These runs cover the integrated server and scripted input. Physical mouse handling, other clients and remote multiplayer still need playtesting.
+
 ## Optional scripting · 25 December
 
 All 15 targets compiled and passed the jar audit with the isolated toolchain below. The audit checks both optional metadata declarations and rejects bundled dependencies. The 19 headless configurations passed without either scripting mod or the renderer. The fixture checks include partial updates, invalid requests, conflicting manual edits, pending aim during tint changes, physical dye, script power alongside redstone, saved data, copied lamps and removal.

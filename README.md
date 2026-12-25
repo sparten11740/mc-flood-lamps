@@ -25,6 +25,15 @@ With Luminel’s built-in renderer, one soft-edged spot lights surfaces up to 32
 
 [Script either lamp](docs/scripting.md) with an attached CC computer or with Blockpilot in a local cheats-enabled world. Both integrations are optional. A single update can change pan, tilt, aperture, color and power.
 
-Projected patterns are deferred. The [mask proposal](docs/luminel-mask.md) documents a possible future integration.
+## Try a mask in the local preview
+
+The `feature/mask-picker` branch adds masks to both fixtures. Use the same preview build on the server and each client. The preview and `main` share a version number but use different aim messages. On the client, use a matching Luminel 1.6 build with mask and lens drawing support. Power the lamp to see your changes.
+
+1. In **Aim Mode**, look for the mouse icon with the right button highlighted. Right-click to open **Masks**.
+2. Hover over **Bat**, **Star** or **Heart** to preview the pattern in your lamp’s color. **None** restores a plain beam. The mouse wheel and aim stay fixed while you browse.
+3. Left-click to select and return to aiming, or press **Esc** for **Back** to discard the hover. The glowing lens shows a sharp silhouette and the projection has soft edges.
+4. In Aim Mode, press **Esc** for **Done**. This saves the selected mask, aim and width together.
+
+Clients without the required rendering support hide the Masks hint and preserve the saved choice when aiming. Older Luminel clients show an ordinary spot. Without a renderer, the fixture keeps its local block light.
 
 See [local verification](docs/verification.md) and [contributing and playtesting](CONTRIBUTING.md).
