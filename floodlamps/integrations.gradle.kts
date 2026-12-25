@@ -13,14 +13,8 @@ dependencies {
 
 // Only the client needs the renderer. Keep the API out of the shipped jar.
 val luminelVersion = parent!!.property("luminel_api_version").toString()
-// This local preview compiles the isolated stencil adapter against a matching 1.6 API jar.
-val maskApi = providers.gradleProperty("floodlamps.maskApi").orNull
 dependencies {
-    if (maskApi != null) {
-        add("compileOnly", files(rootProject.file(maskApi)))
-    } else {
-        add("compileOnly", "dev.luminel:luminel-api:1.6.0")
-    }
+    add("compileOnly", "dev.luminel:luminel-api:$luminelVersion")
     add("testImplementation", "dev.luminel:luminel-api-testkit:$luminelVersion")
 }
 

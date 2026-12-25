@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { loaderOf, nodeProperties, nodes, supportedReleases } from "./nodes.mjs";
+import { loaderOf, nodeProperties, nodes, supportedReleases, treeProperties } from "./nodes.mjs";
 
 test("the 26.1.2 jars use the matching runtime for every advertised game version", () => {
   for (const [loader, key, runtimes] of [
@@ -39,5 +39,15 @@ test("every supported loader and game combination belongs to exactly one artifac
 test("Builds for 26.4 and 26.4.1 exclude the Luminel versions that crash there", () => {
   for (const node of ["26.4-fabric", "26.4-neoforge", "26.4.1-fabric"]) {
     assert.equal(nodeProperties(node).luminel_min_version, "1.2.6");
+  }
+});
+
+test("the lighting API can advance while older clients keep their beam", () => {
+  const tree = treeProperties();
+  assert.equal(tree.luminel_api_version, "1.6.0");
+  assert.equal(tree.luminel_min_version, "1.0.0");
+  for (const node of nodes()) {
+    const minimum = nodeProperties(node).luminel_min_version ?? tree.luminel_min_version;
+    assert.ok(["1.0.0", "1.2.2", "1.2.5", "1.2.6"].includes(minimum));
   }
 });

@@ -4,7 +4,7 @@ A local prototype for lighting a yard, a quarry or a large interior. Choose a re
 
 ## Try a lamp
 
-Install Flood Lamps on the server and each client, plus Fabric API on Fabric. CurseForge releases require **Luminel** for directional lighting. For manual testing, add the matching **Luminel 1.4.1** jar on the client. Dedicated servers can run without it. Find **Flood Lamp** and **Round Flood Lamp** in Functional Blocks. There is no survival recipe yet.
+Install Flood Lamps on the server and each client, plus Fabric API on Fabric. CurseForge releases require **Luminel** for directional lighting. For manual testing, add the matching **Luminel 1.6.0** jar on the client. Dedicated servers can run without it. Find **Flood Lamp** and **Round Flood Lamp** in Functional Blocks. There is no survival recipe yet.
 
 ```mcfunction
 /give @s floodlamps:flood_lamp
@@ -25,9 +25,9 @@ With Luminel’s built-in renderer, one soft-edged spot lights surfaces up to 32
 
 [Script either lamp](docs/scripting.md) with an attached CC computer or with Blockpilot in a local cheats-enabled world. Both integrations are optional. A single update can change pan, tilt, aperture, color and power.
 
-## Try a mask in the local preview
+## Try a mask
 
-The `feature/mask-picker` branch adds masks to both fixtures. Use the same preview build on the server and each client. The preview and `main` share a version number but use different aim messages. On the client, use a matching Luminel 1.6 build with mask and lens drawing support. Power the lamp to see your changes.
+Both lamp shapes support masks. On the client, use a matching Luminel 1.6 build with mask and lens drawing support. Power the lamp to see your changes.
 
 1. In **Aim Mode**, look for the mouse icon with the right button highlighted. Right-click to open **Masks**.
 2. Hover over **Bat**, **Star** or **Heart** to preview the pattern in your lamp’s color. **None** restores a plain beam. The mouse wheel and aim stay fixed while you browse.

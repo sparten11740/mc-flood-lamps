@@ -10,7 +10,7 @@ Use Node 24 and the Gradle wrapper, which needs a JDK to start. Stonecutter chec
 
 ## Architecture
 
-Keep `Aim`, `Optics`, `LampEffect` and the shared constants free of Minecraft, loader and renderer types. Angles in `Aim` are degrees. Width spans the whole outer cone. `client/Beam` converts width to half-angles and keeps one level-bound, ten-tick lease. The preview isolates Luminel 1.6 calls in `client/SpotStencil` and `client/LensFace`. Check the API version before loading those classes, then check the active renderer’s capabilities before offering masks.
+Keep `Aim`, `Optics`, `LampEffect` and the shared constants free of Minecraft, loader and renderer types. Angles in `Aim` are degrees. Width spans the whole outer cone. `client/Beam` converts width to half-angles and keeps one level-bound, ten-tick lease. The client isolates Luminel 1.6 calls in `client/SpotStencil` and `client/LensFace`. Check the API version before loading those classes, then check the active renderer’s capabilities before offering masks.
 
 The fixtures share a pivot, lens plane and palette. The generated multipart definition has three parts. The world holds the base (0). The client renderer rotates the head (1) and glass (2) about the pivot, applying full brightness only to powered glass. The legacy tilt state supplies the starting angle for lamps without a saved orientation.
 
@@ -22,15 +22,7 @@ Use Conventional Commits and keep each change focused. Include tests and regener
 
 ## Client review
 
-On `main`, use the real **1.4.1** mod jar for the matching loader and game. The compile-only API and test kit on that branch remain at 1.0.0.
-
-The **local mask preview** on `feature/mask-picker` compiles against the 1.6.0 API. Supply a local API jar when building before publication. Keep the 1.0.0 test kit for compatibility checks. Never bundle either library.
-
-```sh
-./gradlew build -Pfloodlamps.maskApi=/absolute/path/to/luminel-api-1.6.0.jar
-```
-
-Pair the preview with a matching 1.6 client mod for the picker. Repeat with 1.4.1 for fallback behavior. Keep the preview jars separate from `main` and install the same branch on both ends. The aim packet changed even though the two builds have the same mod version. Keep this branch local.
+Compile against the Luminel **1.6.0** API and use the matching test kit from Maven Central. Keep both out of distribution jars. The optional runtime minimum is independent of the compile version. Test the matching 1.6.0 client mod, repeat with 1.4.1 for compatibility and run once without Luminel. Install the same Flood Lamps build on client and server because the mask picker extends the aim packet.
 
 The client entry point checks for Luminel and installs the effect factory. The block state holds facing, physical dye and effective power. The block entity synchronizes confirmed angles, script power and the optional tint.
 
@@ -38,15 +30,11 @@ Both [scripting adapters](docs/scripting.md) compile against external jars. Keep
 
 On the shared workstation, always run through the GPU queue. The harness writes `soundCategory_master:0.0` to the node's `run/options.txt` before launch. Set `GPU_QUEUE_LABEL` to the workstation’s assigned queue label and `LUMINEL_JARS` to the directory holding the runtime jars.
 
-The playtest harness starts a fresh Gradle process. When using the local preview API, pass the path again in the same shell before running the harness.
+Test with a matching client jar, then check both fallbacks.
 
 ```sh
-export GRADLE_OPTS="${GRADLE_OPTS:-} '-Dorg.gradle.project.floodlamps.maskApi=/absolute/path/to/luminel-api-1.6.0.jar'"
-```
-
-For the preview, first run with the matching 1.6 client jar. Then check both fallbacks below.
-
-```sh
+../luminel/build/transparency/turn.sh "${GPU_QUEUE_LABEL:?Set the assigned queue label}" node tools/playtest.mjs --node 26.4.1-fabric \
+  --mods "$LUMINEL_JARS/luminel-1.6.0+26.4.1-fabric.jar"
 ../luminel/build/transparency/turn.sh "${GPU_QUEUE_LABEL:?Set the assigned queue label}" node tools/playtest.mjs --node 26.4.1-fabric \
   --mods "$LUMINEL_JARS/luminel-1.4.1+26.4.1-fabric.jar"
 ../luminel/build/transparency/turn.sh "${GPU_QUEUE_LABEL:?Set the assigned queue label}" node tools/playtest.mjs --node 26.4.1-fabric

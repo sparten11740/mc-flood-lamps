@@ -74,8 +74,8 @@ function auditShared(name, loader, properties, text) {
 function auditLuminel(name, loader, properties, text) {
   const fabric = loader === "fabric";
   const metadata = fabric ? JSON.parse(text) : null;
-  const minimum = properties.luminel_min_version ?? treeProperties().luminel_api_version;
-  if (minimum && (fabric
+  const minimum = properties.luminel_min_version ?? treeProperties().luminel_min_version;
+  if (!minimum || (fabric
     ? metadata.suggests?.luminel !== `>=${minimum} <2.0.0-` || !metadata.breaks?.luminel?.includes(`<${minimum}`)
     : dependencyRange(text, "luminel") !== `[${minimum},2-alpha)`)) {
     fault(name, `expected Luminel 1.x from ${minimum} on Minecraft ${properties.minecraft_version}`);

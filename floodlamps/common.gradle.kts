@@ -70,9 +70,8 @@ repositories {
     mavenCentral()
 }
 
-// The oldest Luminel the metadata accepts: the node's own where it names one, as
-// Luminel came to its Minecraft later, else the API version.
-val luminelMinVersion = (findProperty("luminel_min_version") ?: parent!!.property("luminel_api_version")).toString()
+// Nodes that first supported Luminel later override the tree's runtime floor.
+val luminelMinVersion = property("luminel_min_version").toString()
 // The mod's own properties, which every loader's metadata template takes beside its loader's own.
 extra["modMetadata"] = mapOf(
     "mod_id" to modId,
