@@ -138,6 +138,13 @@ for (const lang of ["en_us", "de_de"]) {
     "message.floodlamps.aim": lang === "en_us" ? "Aim lamp" : "Lampe ausrichten",
     "message.floodlamps.move": lang === "en_us" ? "Aim" : "Zielen",
     "message.floodlamps.exit": lang === "en_us" ? "Done" : "Fertig",
+    "message.floodlamps.masks": lang === "en_us" ? "Masks" : "Masken",
+    "message.floodlamps.back": lang === "en_us" ? "Back" : "Zurück",
+    "message.floodlamps.select": lang === "en_us" ? "Select" : "Auswählen",
+    "message.floodlamps.none": lang === "en_us" ? "None" : "Keine",
+    "message.floodlamps.flight": lang === "en_us" ? "Bat" : "Fledermaus",
+    "message.floodlamps.star": lang === "en_us" ? "Star" : "Stern",
+    "message.floodlamps.heart": lang === "en_us" ? "Heart" : "Herz",
   };
   for (const fixture of fixtures) {
     for (const type of ["block", "item"]) labels[`${type}.${mod}.${fixture.id}`] = fixture[lang];

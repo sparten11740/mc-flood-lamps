@@ -16,12 +16,16 @@ import net.minecraft.client.gui.GuiGraphics;
 /** Keep the game ticking while routing mouse gestures exclusively to the fixture. */
 public abstract class ControlScreen extends Screen {
     private boolean captured;
+    private boolean backHeld;
     //? if >=26.3 {
     /*private final java.nio.FloatBuffer dx = org.lwjgl.BufferUtils.createFloatBuffer(1);
     private final java.nio.FloatBuffer dy = org.lwjgl.BufferUtils.createFloatBuffer(1);
     *///?} else {
     private double lastX;
     private double lastY;
+    private double releaseX;
+    private double releaseY;
+    private boolean warping;
     //?}
 
     protected ControlScreen() {
@@ -68,6 +72,10 @@ public abstract class ControlScreen extends Screen {
             InputConstants.releaseMouse(window, x, y);
         }
         *///?} else {
+        // The handler can still report the last tile position while the cursor is being centered.
+        releaseX = minecraft.mouseHandler.xpos();
+        releaseY = minecraft.mouseHandler.ypos();
+        warping = active && (releaseX != x || releaseY != y);
         // GLFW_CURSOR_DISABLED / GLFW_CURSOR_NORMAL. Leave vanilla's player-look state untouched.
         //? if >=1.21.11 {
         /*InputConstants.grabOrReleaseMouse(window, active ? 0x34003 : 0x34001, x, y);
@@ -81,7 +89,7 @@ public abstract class ControlScreen extends Screen {
 
     @Override
     protected void init() {
-        if (!captured) {
+        if (!captured && !browsing()) {
             capture(true);
         }
     }
@@ -98,6 +106,16 @@ public abstract class ControlScreen extends Screen {
     protected abstract void scroll(double distance);
     protected abstract void saveOnExit();
     protected abstract void drawControls();
+    protected abstract boolean browsing();
+    protected abstract boolean openPicker();
+    protected abstract void hover(double x, double y);
+    protected abstract boolean choose(double x, double y);
+    protected abstract void cancelPicker();
+
+    protected final void backToAim() {
+        cancelPicker();
+        capture(true);
+    }
 
     private void poll() {
         if (!captured || !minecraft.isWindowActive()) {
@@ -110,6 +128,10 @@ public abstract class ControlScreen extends Screen {
         /*org.lwjgl.sdl.SDLMouse.SDL_GetRelativeMouseState(dx, dy);
         double x = dx.get(0), y = dy.get(0);
         *///?} else {
+        if (warping && minecraft.mouseHandler.xpos() == releaseX && minecraft.mouseHandler.ypos() == releaseY) {
+            return;
+        }
+        warping = false;
         double x = minecraft.mouseHandler.xpos() - lastX;
         double y = minecraft.mouseHandler.ypos() - lastY;
         lastX += x;
@@ -137,7 +159,13 @@ public abstract class ControlScreen extends Screen {
             return super.keyPressed(key, scanCode, modifiers);
         }
     //?}
-        if (captured) {
+        if (backHeld) {
+            return true;
+        }
+        if (browsing()) {
+            backHeld = true;
+            backToAim();
+        } else if (captured) {
             poll();
             saveOnExit();
             onClose();
@@ -147,10 +175,45 @@ public abstract class ControlScreen extends Screen {
 
     @Override
     //? if >=1.21.11 {
+    /*public boolean keyReleased(KeyEvent event) {
+        if (!event.isEscape()) {
+            return super.keyReleased(event);
+        }
+    *///?} else {
+    public boolean keyReleased(int key, int scanCode, int modifiers) {
+        if (key != InputConstants.KEY_ESCAPE) {
+            return super.keyReleased(key, scanCode, modifiers);
+        }
+    //?}
+        backHeld = false;
+        return true;
+    }
+
+    @Override
+    public void mouseMoved(double x, double y) {
+        if (browsing()) {
+            hover(x, y);
+        }
+    }
+
+    @Override
+    //? if >=1.21.11 {
     /*public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
+        int button = event.button();
+        double x = event.x(), y = event.y();
     *///?} else {
     public boolean mouseClicked(double x, double y, int button) {
     //?}
+        if (browsing()) {
+            if (button == InputConstants.MOUSE_BUTTON_LEFT && choose(x, y)) {
+                capture(true);
+            }
+        } else if (captured && button == InputConstants.MOUSE_BUTTON_RIGHT) {
+            poll();
+            if (openPicker()) {
+                capture(false);
+            }
+        }
         return true;
     }
 
@@ -159,7 +222,9 @@ public abstract class ControlScreen extends Screen {
     public boolean mouseScrolled(double x, double y, double horizontal, double delta) {
     //?} else
     /*public boolean mouseScrolled(double x, double y, double delta) {*/
-        scroll(delta);
+        if (captured) {
+            scroll(delta);
+        }
         return true;
     }
 

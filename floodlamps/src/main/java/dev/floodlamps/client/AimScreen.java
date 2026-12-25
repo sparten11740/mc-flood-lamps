@@ -14,6 +14,7 @@ final class AimScreen extends AimHud {
     private Aim current;
     private AimView camera;
     private int age;
+    private MaskPicker picker;
 
     static void open(LampEntity lamp, Consumer<AimMessage> send) {
         var game = Minecraft.getInstance();
@@ -34,6 +35,9 @@ final class AimScreen extends AimHud {
         super.init();
         if (camera == null) {
             camera = new AimView(minecraft, lamp);
+        } else if (browsing()) {
+            lamp.preview(current);
+            picker = layout(current);
         }
     }
 
@@ -49,6 +53,8 @@ final class AimScreen extends AimHud {
         age++;
         if (!valid()) {
             onClose();
+        } else if (browsing() && !LampClient.supportsMasks()) {
+            backToAim();
         }
     }
 
@@ -64,6 +70,46 @@ final class AimScreen extends AimHud {
         spin(distance);
         current = current.widen(-distance * 2);
         lamp.preview(current);
+    }
+
+    @Override
+    protected boolean browsing() {
+        return picker != null;
+    }
+
+    @Override
+    protected boolean openPicker() {
+        if (!valid() || !LampClient.supportsMasks()) {
+            return false;
+        }
+        picker = layout(current);
+        return true;
+    }
+
+    @Override
+    protected void hover(double x, double y) {
+        Aim preview = picker.hover(x, y);
+        if (preview != null) {
+            lamp.preview(preview);
+        }
+    }
+
+    @Override
+    protected boolean choose(double x, double y) {
+        var choice = picker.hit(x, y);
+        if (choice == null || !valid() || !LampClient.supportsMasks()) {
+            return false;
+        }
+        current = current.withStencil(choice);
+        lamp.preview(current);
+        picker = null;
+        return true;
+    }
+
+    @Override
+    protected void cancelPicker() {
+        lamp.preview(current);
+        picker = null;
     }
 
     @Override
@@ -86,6 +132,10 @@ final class AimScreen extends AimHud {
 
     @Override
     protected void drawControls() {
-        drawHints(current);
+        if (browsing()) {
+            drawPicker(picker);
+        } else {
+            drawHints(current, LampClient.supportsMasks());
+        }
     }
 }
