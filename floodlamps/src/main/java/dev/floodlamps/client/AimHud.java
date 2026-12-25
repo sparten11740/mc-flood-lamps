@@ -100,17 +100,17 @@ abstract class AimHud extends ControlScreen {
     }
 
     protected final void exitKey(int x, int y, Component caption) {
-        keycap(x, y);
+        keycap(x, y, exitKeys);
         label(caption, x + font.width(exitKeys) + 13, y + 4, INK);
     }
 
-    private void keycap(int x, int y) {
-        int w = font.width(exitKeys) + 8;
+    private void keycap(int x, int y, Component keys) {
+        int w = font.width(keys) + 8;
         rect(x + 1, y, w - 2, 16, INK);
         rect(x, y + 1, w, 14, INK);
         rect(x + 1, y + 1, w - 2, 12, DARK);
         rect(x + 1, y + 14, w - 2, 2, 0xFF90A2B3);
-        label(exitKeys, x + 4, y + 3, 0xFFFFD98A);
+        label(keys, x + 4, y + 3, 0xFFFFD98A);
     }
 
     private void mouse(int x, int y) {
@@ -137,8 +137,8 @@ abstract class AimHud extends ControlScreen {
         for (var caption : NAMES.values()) {
             longest = Math.max(longest, font.width(caption));
         }
-        int hint = Math.max(font.width(exitKeys) + 8, Math.max(font.width(SELECT), font.width(BACK)));
-        return new MaskPicker(current, width, height, longest, hint);
+        int hint = Math.max(font.width(ESC) + 8, Math.max(font.width(SELECT), font.width(BACK)));
+        return new MaskPicker(current, width, height, longest, hint, font.width(exitKeys) + 8);
     }
 
     protected final void drawPicker(MaskPicker picker) {
@@ -154,7 +154,8 @@ abstract class AimHud extends ControlScreen {
             int back = left + picker.span + picker.side / 2 + 3;
             button(select - 6, top + 4, false);
             label(SELECT, select - font.width(SELECT) / 2, top + 24, INK);
-            keycap(back - (font.width(exitKeys) + 8) / 2, top + 5);
+            Component keys = picker.shortHint ? ESC : exitKeys;
+            keycap(back - (font.width(keys) + 8) / 2, top + 5, keys);
             label(BACK, back - font.width(BACK) / 2, top + 24, INK);
             return;
         }
