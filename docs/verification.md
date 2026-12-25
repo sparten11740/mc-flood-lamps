@@ -1,8 +1,21 @@
-# Local verification · 24 December 2026
+# Local verification · 25 December 2026
 
 The review build is `0.1.0-alpha.1`. The controls are provisional. This is a local engineering check. No publishing or release workflow ran.
 
-## Aim Mode · 24 December
+## Automatic saving · 25 December
+
+The 15 local jars passed the audit, 240 JVM checks and 44 tooling tests. All 19 headless configurations passed, including checks that a submitted pose stays visible without changing saved data and that an authoritative update or removal clears it. After fixing mouse centering on odd window sizes, all targets rebuilt with the same headless classes. Only the client input adapter changed.
+
+The muted Minecraft 1.21.1 client used NeoForge 21.1.248 and Luminel 1.4.1. The disposable test driver called the game input handlers and counted outgoing aim requests. It delayed one request and dropped another before transport.
+
+- Right-click during aiming left the controls open and sent nothing. Escape sent one edit and restored the player camera. The round wall lamp held its new pose through an 18-tick delay. The client and integrated server agreed on 16.75° pan, −6.5° tilt and 57.5° width after delivery.
+- Reopening and leaving without changes sent nothing. An unrelated screen closure discarded its preview. A dropped request timed out while the lamp was off. The retained settings survived relighting and reopening.
+- Losing window focus interrupted the first panel check. In a fresh focused run, the rectangular floor lamp saved 33.25° pan, 11.75° tilt and 51.5° width with one request. Reopening showed the same values. Removing the lamp during a subsequent edit restored the player camera without sending another request.
+- Across the 11 captures from the two runs, the renderer reported one light drawn for each powered lamp and no lights when unpowered.
+
+Physical mouse feel and two-player synchronization still need a separate playtest.
+
+## Earlier Aim Mode controls · 24 December
 
 All 15 targets compiled with the isolated toolchain below. All 15 jars passed the asset, class and metadata audit. The 44 tooling tests include separate mount, moving head and lens selection for both shapes and a geometric check for backplate clearance. Each target passed eight JVM tests against the published API and the same eight against its 1.4.1 runtime, for 240 results in total. The tests use the renderer test kit.
 
