@@ -23,6 +23,8 @@ The camera looks out from the lens. On a wall with room behind the fixture, it l
 
 With Luminel’s built-in renderer, one soft-edged spot lights surfaces up to 32 blocks away. Solid obstructions cast shadows. Shader packs can change the effect or omit shadows. Without the renderer, the powered fixture still emits ordinary level-8 block light. Only that local game light can affect light-dependent spawning. The projected area gives no spawn protection. There is no visible cone in air. The powered lens draws at full brightness. A halo depends on the renderer.
 
+[Script either lamp](docs/scripting.md) with an attached CC computer or with Blockpilot in a local cheats-enabled world. Both integrations are optional. A single update can change pan, tilt, aperture, color and power.
+
 Projected patterns are deferred. The [mask proposal](docs/luminel-mask.md) documents a possible future integration.
 
 See [local verification](docs/verification.md) and [contributing and playtesting](CONTRIBUTING.md).

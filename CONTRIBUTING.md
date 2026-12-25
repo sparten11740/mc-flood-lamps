@@ -22,7 +22,9 @@ Use Conventional Commits and keep each change focused. Include tests and regener
 
 ## Client review
 
-Use the real **1.4.1** mod jar for the matching loader and game. The compile-only API and test kit remain at 1.0.0. Never bundle the API. The client entry point checks for Luminel and installs the effect factory. The server keeps facing, dye and power in the block state and confirmed angles in the block entity.
+Use the real **1.4.1** mod jar for the matching loader and game. The compile-only API and test kit remain at 1.0.0. Never bundle the API. The client entry point checks for Luminel and installs the effect factory. The block state holds facing, physical dye and effective power. The block entity synchronizes confirmed angles, script power and the optional tint.
+
+Both [scripting adapters](docs/scripting.md) compile against external jars. Keep the two loader checks independent. Only the peripheral adapter imports the Lua API, and only the client command adapter imports the Blockpilot API. Keep both out of distribution jars. Test an attached computer on each lamp shape, then test the client commands with and without a computer installed. Check that the ordinary headless fixture passes with neither adapter active.
 
 On the shared workstation, always run through the GPU queue. The harness writes `soundCategory_master:0.0` to the node's `run/options.txt` before launch. Set `GPU_QUEUE_LABEL` to the workstation’s assigned queue label and `LUMINEL_JARS` to the directory holding the runtime jars.
 

@@ -2,6 +2,25 @@
 
 The review build is `0.1.0-alpha.1`. The controls are provisional. This is a local engineering check. No publishing or release workflow ran.
 
+## Optional scripting · 25 December
+
+All 15 targets compiled and passed the jar audit with the isolated toolchain below. The audit checks both optional metadata declarations and rejects bundled dependencies. The 19 headless configurations passed without either scripting mod or the renderer. The fixture checks include partial updates, invalid requests, conflicting manual edits, pending aim during tint changes, physical dye, script power alongside redstone, saved data, copied lamps and removal.
+
+Eleven JVM tests per target passed against each of the two lighting classpaths, for 330 results. The 44 tooling tests passed. The command registration test checks that both commands run on the integrated server thread. A separate check with Blockpilot 1.12.0 parsed absolute and relative positions, rejected an invalid power option and confirmed that play-only mode refuses both commands even with the namespace allowed.
+
+In each development server below, two computers ran Lua programs against the rectangular and round lamps. All 24 programs found their peripherals, changed and read settings, rejected invalid edits without partial writes, released power and restored the physical dye. These tests used no lighting runtime or command adapter.
+
+| Minecraft | Loader and CC version |
+| --- | --- |
+| 1.20.1 | Fabric and Forge 1.121.0 |
+| 1.21.1 | Fabric 1.121.0 with Fabric API 0.116.19, NeoForge 1.120.2 |
+| 1.21.11 | Fabric and NeoForge 1.117.1 |
+| 26.1.2 | Fabric and NeoForge 1.120.0 |
+| 26.2 | Fabric and NeoForge 1.120.2 |
+| 26.3 | Fabric and NeoForge 1.121.0 |
+
+On Minecraft 1.21.1 the tested CC build for Fabric requires Fabric API 0.116.12 or newer. The first run with 0.116.7 stopped during dependency resolution. The successful run used 0.116.19 with extra heap for development remapping. The newer NeoForge test worlds needed the startup script in the server's actual world directory.
+
 ## Automatic saving · 25 December
 
 The 15 local jars passed the audit, 240 JVM checks and 44 tooling tests. All 19 headless configurations passed, including checks that a submitted pose stays visible without changing saved data and that an authoritative update or removal clears it. After fixing mouse centering on odd window sizes, all targets rebuilt with the same headless classes. Only the client input adapter changed.
