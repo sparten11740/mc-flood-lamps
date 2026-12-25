@@ -2,6 +2,7 @@ package dev.floodlamps.gametest;
 
 import dev.floodlamps.Aim;
 import dev.floodlamps.FloodLamps;
+import dev.floodlamps.Stencil;
 import dev.floodlamps.mc.AimMessage;
 import dev.floodlamps.mc.FloodLampBlock;
 import dev.floodlamps.mc.LampControls;
@@ -132,10 +133,15 @@ public final class FloodLampsTests {
             throw new IllegalStateException("Remote edit accepted");
         }
         player.setPos(pos.getX() + .5, pos.getY(), pos.getZ() + 1.5);
+        FloodLampBlock.adjust(ItemStack.EMPTY, state, world, pos, player);
+        var masked = requested.withStencil(Stencil.BAT);
+        if (!new AimMessage(pos, masked).apply(player) || !lamp.aim().equals(masked)) {
+            throw new IllegalStateException("A mask-only edit did not reach the lamp");
+        }
         scripts(player, lamp, stack);
         lamp.awaitUpdate(Aim.original(1));
         world.removeBlock(pos, false);
-        if (!lamp.isRemoved() || world.getBlockEntity(pos) != null || !lamp.displayAim().equals(requested)) {
+        if (!lamp.isRemoved() || world.getBlockEntity(pos) != null || !lamp.displayAim().equals(masked)) {
             throw new IllegalStateException("Removed lamp still present");
         }
         reject(lamp, Map.of("power", true));
@@ -163,7 +169,8 @@ public final class FloodLampsTests {
         var actual = LampControls.set(lamp, Map.of("power", true, "color", "red", "pan", 30.5));
         if (new AimMessage(pos, original).apply(player) || !Boolean.TRUE.equals(actual.get("lit"))
             || !"cyan".equals(actual.get("dye")) || !"red".equals(actual.get("color"))
-            || lamp.aim().pan() != 30.5F || lamp.aim().tilt() != original.tilt()) {
+            || lamp.aim().stencil() != Stencil.BAT || lamp.aim().pan() != 30.5F
+            || lamp.aim().tilt() != original.tilt()) {
             throw new IllegalStateException("Scripted state was overwritten or incomplete");
         }
         var state = lamp.getBlockState();

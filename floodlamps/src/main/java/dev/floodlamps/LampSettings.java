@@ -25,7 +25,7 @@ public record LampSettings(Aim aim, boolean power, String tint) {
         float turn = vertical ? 180 : Aim.MAX_TILT;
         var next = new Aim(degrees(fields, "pan", aim.pan(), -turn, turn),
             degrees(fields, "tilt", aim.tilt(), -Aim.MAX_TILT, Aim.MAX_TILT),
-            degrees(fields, "aperture", aim.width(), Aim.MIN_WIDTH, Aim.MAX_WIDTH));
+            degrees(fields, "aperture", aim.width(), Aim.MIN_WIDTH, Aim.MAX_WIDTH), aim.stencil());
         Object input = fields.containsKey("power") ? fields.get("power") : power;
         if (!(input instanceof Boolean on)) {
             throw new IllegalArgumentException("Expected power to be true or false");

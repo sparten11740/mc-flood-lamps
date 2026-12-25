@@ -100,7 +100,7 @@ function auditItem(jar, name, paths, loader, format) {
     forge: ["forge/ForgeEntrypoint", "forge/ForgeEntrypoint$Client", "forgelike/ForgeRegistration"],
   };
   const classes = ["FloodLamps", "LampEffect", "Optics", "Optics$Vector", "client/Beam", "client/LampClient",
-    "LampSettings", "mc/LampControls", "Aim", "mc/AimMessage", "mc/AimStorage",
+    "LampSettings", "Stencil", "mc/LampControls", "Aim", "mc/AimMessage", "mc/AimStorage",
     "client/LampCommands", "mc/client/ControlScreen", "client/AimScreen", "client/AimHud", "client/AimView",
     "mc/client/FixtureRenderer", "mc/FloodLampBlock", "mc/LampEntity", "mc/compat/LampPeripheral",
     ...adapters[loader].map((path) => `platform/${path}`)];

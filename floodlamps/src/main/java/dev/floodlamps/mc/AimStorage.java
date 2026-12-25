@@ -1,6 +1,7 @@
 package dev.floodlamps.mc;
 
 import dev.floodlamps.Aim;
+import dev.floodlamps.Stencil;
 import dev.floodlamps.LampSettings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -87,6 +88,7 @@ abstract class AimStorage extends BlockEntity {
             tag.putFloat("Pan", saved.aim().pan());
             tag.putFloat("Tilt", saved.aim().tilt());
             tag.putFloat("Width", saved.aim().width());
+            tag.putString("Stencil", saved.aim().stencil().id());
             tag.putBoolean("ScriptPower", saved.power());
             tag.putString("Tint", saved.tint());
         }
@@ -96,7 +98,8 @@ abstract class AimStorage extends BlockEntity {
     //? if >=1.21.11 {
     /*protected void loadAdditional(ValueInput tag) {
         super.loadAdditional(tag);
-        restore(new Aim(tag.getFloatOr("Pan", 0), tag.getFloatOr("Tilt", 0), tag.getFloatOr("Width", 0)),
+        restore(new Aim(tag.getFloatOr("Pan", 0), tag.getFloatOr("Tilt", 0), tag.getFloatOr("Width", 0),
+            Stencil.load(tag.getStringOr("Stencil", ""))),
             tag.getBooleanOr("ScriptPower", false), tag.getStringOr("Tint", ""));
     *///?} else {
     //? if >=1.21 {
@@ -106,7 +109,8 @@ abstract class AimStorage extends BlockEntity {
     /*public void load(CompoundTag tag) {
         super.load(tag);
     *///?}
-        restore(new Aim(tag.getFloat("Pan"), tag.getFloat("Tilt"), tag.getFloat("Width")),
+        restore(new Aim(tag.getFloat("Pan"), tag.getFloat("Tilt"), tag.getFloat("Width"),
+            Stencil.load(tag.getString("Stencil"))),
             tag.getBoolean("ScriptPower"), tag.getString("Tint"));
     //?}
     }

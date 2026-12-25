@@ -1,7 +1,19 @@
 package dev.floodlamps;
 
 /** Degrees relative to the mount. Width is the full outer angle across the spot. */
-public record Aim(float pan, float tilt, float width) {
+public record Aim(float pan, float tilt, float width, Stencil stencil) {
+    public Aim(float pan, float tilt, float width) {
+        this(pan, tilt, width, Stencil.NONE);
+    }
+
+    public Aim {
+        java.util.Objects.requireNonNull(stencil);
+    }
+
+    public Aim withStencil(Stencil value) {
+        return new Aim(pan, tilt, width, value);
+    }
+
     public static final float MAX_TILT = 78;
     public static final float MIN_WIDTH = 12;
     public static final float MAX_WIDTH = 110;
@@ -25,11 +37,11 @@ public record Aim(float pan, float tilt, float width) {
     public Aim move(double right, double up, boolean vertical) {
         double heading = pan + right;
         float turn = vertical ? (float) Math.IEEEremainder(heading, 360) : limit(heading);
-        return new Aim(turn, limit(tilt + up), width);
+        return new Aim(turn, limit(tilt + up), width, stencil);
     }
 
     public Aim widen(double degrees) {
-        return new Aim(pan, tilt, (float) Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, width + degrees)));
+        return new Aim(pan, tilt, (float) Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, width + degrees)), stencil);
     }
 
     private static float limit(double degrees) {

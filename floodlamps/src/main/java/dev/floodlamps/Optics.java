@@ -3,7 +3,7 @@ package dev.floodlamps;
 import java.util.Map;
 
 /** Color, lens and aim in world coordinates. The model generator reads the same palette. */
-public record Optics(Vector lens, Vector axis, int color, Vector up, float width) {
+public record Optics(Vector lens, Vector axis, int color, Vector up, float width, Stencil stencil) {
     public static final int REACH = 32;
     private static final Map<String, Integer> COLORS = Map.ofEntries(
         Map.entry("white", 0xFFF6DE), Map.entry("orange", 0xFF8128),
@@ -47,6 +47,6 @@ public record Optics(Vector lens, Vector axis, int color, Vector up, float width
         Vector vertical = normal.y == 0 ? new Vector(0, 1, 0) : new Vector(0, 0, normal.y).turn(yaw);
         Vector axis = forward.times(Math.cos(pitch)).along(vertical, Math.sin(pitch));
         Vector up = vertical.times(Math.cos(pitch)).along(forward, -Math.sin(pitch));
-        return new Optics(center.along(axis, 4.0 / 16), axis, COLORS.get(dye), up, aim.width());
+        return new Optics(center.along(axis, 4.0 / 16), axis, COLORS.get(dye), up, aim.width(), aim.stencil());
     }
 }

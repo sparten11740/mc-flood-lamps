@@ -18,7 +18,7 @@ public final class NeoForgeEntrypoint {
     public NeoForgeEntrypoint(IEventBus bus, Dist dist) {
         ForgeRegistration.init("NeoForge", bus);
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) ->
-            event.registrar("1").playToServer(AimMessage.TYPE, AimMessage.CODEC, (message, context) ->
+            event.registrar("2").playToServer(AimMessage.TYPE, AimMessage.CODEC, (message, context) ->
                 context.enqueueWork(() -> message.apply((net.minecraft.server.level.ServerPlayer) context.player()))));
         if (dist.isClient()) {
             bus.addListener(Client::setup);

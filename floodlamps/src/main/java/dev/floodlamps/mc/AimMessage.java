@@ -1,6 +1,7 @@
 package dev.floodlamps.mc;
 
 import dev.floodlamps.Aim;
+import dev.floodlamps.Stencil;
 import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -38,7 +39,7 @@ public record AimMessage(BlockPos pos, Aim aim)
 
     public static AimMessage read(FriendlyByteBuf buffer) {
         return new AimMessage(buffer.readBlockPos(),
-            new Aim(buffer.readFloat(), buffer.readFloat(), buffer.readFloat()));
+            new Aim(buffer.readFloat(), buffer.readFloat(), buffer.readFloat(), Stencil.named(buffer.readUtf(16))));
     }
 
     public void write(FriendlyByteBuf buffer) {
@@ -46,6 +47,7 @@ public record AimMessage(BlockPos pos, Aim aim)
         buffer.writeFloat(aim.pan());
         buffer.writeFloat(aim.tilt());
         buffer.writeFloat(aim.width());
+        buffer.writeUtf(aim.stencil().id(), 16);
     }
 
     static void begin(ServerPlayer player, LampEntity lamp) {

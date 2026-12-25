@@ -21,7 +21,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 @Mod(FloodLamps.MOD_ID)
 public final class ForgeEntrypoint {
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-        FloodLampBlock.id("aim"), () -> "1", "1"::equals, "1"::equals);
+        FloodLampBlock.id("aim"), () -> "2", "2"::equals, "2"::equals);
 
     public ForgeEntrypoint() {
         CHANNEL.registerMessage(0, AimMessage.class, AimMessage::write, AimMessage::read, ForgeEntrypoint::receive,
