@@ -102,8 +102,25 @@ public final class FloodLampBlock extends Block implements EntityBlock {
         /*net.minecraft.world.level.redstone.Orientation from, boolean moving) {
         *///?} else
         BlockPos from, boolean moving) {
-        if (!level.isClientSide() && level.hasNeighborSignal(pos) != state.getValue(LIT)) {
-            level.setBlock(pos, state.cycle(LIT), Block.UPDATE_ALL);
+        updatePower(level, pos, state);
+    }
+
+    /** Item data can restore a script input after the placement state has been chosen. */
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state,
+        net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        updatePower(level, pos, level.getBlockState(pos));
+    }
+
+    private static void updatePower(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide() || !(state.getBlock() instanceof FloodLampBlock)) {
+            return;
+        }
+        boolean on = level.hasNeighborSignal(pos)
+            || level.getBlockEntity(pos) instanceof LampEntity lamp && lamp.settings().power();
+        if (on != state.getValue(LIT)) {
+            level.setBlock(pos, state.setValue(LIT, on), Block.UPDATE_ALL);
         }
     }
 
@@ -138,11 +155,9 @@ public final class FloodLampBlock extends Block implements EntityBlock {
         } else {
             return false;
         }
-        if (!level.isClientSide() && player.mayBuild() && next != state) {
-            boolean changed = level.setBlock(pos, next, Block.UPDATE_ALL);
-            if (changed && dye != null && !player.isCreative()) {
-                stack.shrink(1);
-            }
+        if (!level.isClientSide() && player.mayBuild() && level.getBlockEntity(pos) instanceof LampEntity lamp
+            && LampControls.dye(lamp, next) && !player.isCreative()) {
+            stack.shrink(1);
         }
         return true;
     }

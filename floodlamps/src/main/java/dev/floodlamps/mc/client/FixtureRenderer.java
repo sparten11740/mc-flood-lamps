@@ -101,7 +101,7 @@ public final class FixtureRenderer implements
     @Override
     public void render(LampEntity lamp, float ticks, PoseStack stack, MultiBufferSource buffers,
         int light, int overlay) {
-        var state = lamp.getBlockState();
+        var state = lamp.displayState();
         pivot(stack, pose(lamp));
         models.renderSingleBlock(part(state, 1), stack, buffers, light, overlay);
         int brightness = state.getValue(FloodLampBlock.LIT) ? FULL : light;
@@ -120,7 +120,7 @@ public final class FixtureRenderer implements
     public void extractRenderState(LampEntity lamp, State state, float ticks, Vec3 eye,
         ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderer.super.extractRenderState(lamp, state, ticks, eye, overlay);
-        var block = lamp.getBlockState();
+        var block = lamp.displayState();
         state.pose = pose(lamp);
         state.brightness = block.getValue(FloodLampBlock.LIT) ? FULL : state.lightCoords;
     *///?}

@@ -1,6 +1,7 @@
 package dev.floodlamps.mc;
 
 import dev.floodlamps.Aim;
+import dev.floodlamps.LampSettings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -16,28 +17,44 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.world.level.storage.ValueOutput;
 *///?}
 
-/** Only server-approved angles go into the tag for chunk loads, late joiners and incremental updates. */
+/** Persist and synchronize the same settings for chunk loads, late joiners and incremental updates. */
 abstract class AimStorage extends BlockEntity {
-    private Aim saved;
+    private LampSettings saved;
 
     AimStorage(BlockPos pos, BlockState state) {
         super(LampEntity.type(), pos, state);
     }
 
     public final Aim aim() {
-        return saved == null ? Aim.original(getBlockState().getValue(FloodLampBlock.TILT)) : saved;
+        return settings().aim();
+    }
+
+    public final LampSettings settings() {
+        if (saved == null) {
+            saved = LampSettings.load(original(), false, LampSettings.DEFAULT);
+        }
+        return saved;
+    }
+
+    private Aim original() {
+        return Aim.original(getBlockState().getValue(FloodLampBlock.TILT));
     }
 
     public final boolean vertical() {
         return getBlockState().getValue(BlockStateProperties.FACING).getStepY() != 0;
     }
 
-    final void store(Aim aim) {
-        saved = aim.valid(vertical()) ? aim : null;
-        aimUpdated();
+    private void restore(Aim aim, boolean power, String tint) {
+        store(LampSettings.load(aim.valid(vertical()) ? aim : original(), power, tint));
     }
 
-    abstract void aimUpdated();
+    final void store(LampSettings value) {
+        boolean changed = saved == null || !saved.aim().equals(value.aim());
+        saved = value;
+        settingsUpdated(changed);
+    }
+
+    abstract void settingsUpdated(boolean aimChanged);
 
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
@@ -67,9 +84,11 @@ abstract class AimStorage extends BlockEntity {
         super.saveAdditional(tag);
     *///?}
         if (saved != null) {
-            tag.putFloat("Pan", saved.pan());
-            tag.putFloat("Tilt", saved.tilt());
-            tag.putFloat("Width", saved.width());
+            tag.putFloat("Pan", saved.aim().pan());
+            tag.putFloat("Tilt", saved.aim().tilt());
+            tag.putFloat("Width", saved.aim().width());
+            tag.putBoolean("ScriptPower", saved.power());
+            tag.putString("Tint", saved.tint());
         }
     }
 
@@ -77,7 +96,8 @@ abstract class AimStorage extends BlockEntity {
     //? if >=1.21.11 {
     /*protected void loadAdditional(ValueInput tag) {
         super.loadAdditional(tag);
-        store(new Aim(tag.getFloatOr("Pan", 0), tag.getFloatOr("Tilt", 0), tag.getFloatOr("Width", 0)));
+        restore(new Aim(tag.getFloatOr("Pan", 0), tag.getFloatOr("Tilt", 0), tag.getFloatOr("Width", 0)),
+            tag.getBooleanOr("ScriptPower", false), tag.getStringOr("Tint", ""));
     *///?} else {
     //? if >=1.21 {
     protected void loadAdditional(CompoundTag tag, Provider registries) {
@@ -86,7 +106,8 @@ abstract class AimStorage extends BlockEntity {
     /*public void load(CompoundTag tag) {
         super.load(tag);
     *///?}
-        store(new Aim(tag.getFloat("Pan"), tag.getFloat("Tilt"), tag.getFloat("Width")));
+        restore(new Aim(tag.getFloat("Pan"), tag.getFloat("Tilt"), tag.getFloat("Width")),
+            tag.getBoolean("ScriptPower"), tag.getString("Tint"));
     //?}
     }
 }

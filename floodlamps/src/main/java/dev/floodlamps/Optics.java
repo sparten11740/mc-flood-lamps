@@ -15,6 +15,10 @@ public record Optics(Vector lens, Vector axis, int color, Vector up, float width
         Map.entry("brown", 0xBD7045), Map.entry("green", 0x3AD44B),
         Map.entry("red", 0xFF382B), Map.entry("black", 0x45495E));
 
+    public static java.util.Set<String> colors() {
+        return COLORS.keySet();
+    }
+
     /** Position or direction in world coordinates, independent of the game and renderer. */
     public record Vector(double x, double y, double z) {
         Vector along(Vector direction, double distance) {

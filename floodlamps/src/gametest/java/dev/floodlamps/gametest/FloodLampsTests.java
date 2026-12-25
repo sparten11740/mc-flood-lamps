@@ -4,11 +4,13 @@ import dev.floodlamps.Aim;
 import dev.floodlamps.FloodLamps;
 import dev.floodlamps.mc.AimMessage;
 import dev.floodlamps.mc.FloodLampBlock;
+import dev.floodlamps.mc.LampControls;
 import dev.floodlamps.mc.LampEntity;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -129,10 +131,78 @@ public final class FloodLampsTests {
         if (new AimMessage(pos, Aim.original(2)).apply(player)) {
             throw new IllegalStateException("Remote edit accepted");
         }
+        player.setPos(pos.getX() + .5, pos.getY(), pos.getZ() + 1.5);
+        scripts(player, lamp, stack);
         lamp.awaitUpdate(Aim.original(1));
         world.removeBlock(pos, false);
         if (!lamp.isRemoved() || world.getBlockEntity(pos) != null || !lamp.displayAim().equals(requested)) {
             throw new IllegalStateException("Removed lamp still present");
+        }
+        reject(lamp, Map.of("power", true));
+    }
+
+    private static void reject(LampEntity lamp, Map<String, ?> fields) {
+        try {
+            LampControls.set(lamp, fields);
+            throw new IllegalStateException("Invalid script edit accepted");
+        } catch (IllegalArgumentException expected) {
+            // Expected server rejection.
+        }
+    }
+
+    private static void scripts(ServerPlayer player, LampEntity lamp, ItemStack stack) {
+        var pos = lamp.getBlockPos();
+        var world = lamp.getLevel();
+        var initial = LampControls.get(lamp);
+        var original = lamp.aim();
+        reject(lamp, Map.of("power", true, "color", "red", "pan", 90));
+        if (!initial.equals(LampControls.get(lamp))) {
+            throw new IllegalStateException("Invalid settings applied partially");
+        }
+        FloodLampBlock.adjust(ItemStack.EMPTY, lamp.getBlockState(), world, pos, player);
+        var actual = LampControls.set(lamp, Map.of("power", true, "color", "red", "pan", 30.5));
+        if (new AimMessage(pos, original).apply(player) || !Boolean.TRUE.equals(actual.get("lit"))
+            || !"cyan".equals(actual.get("dye")) || !"red".equals(actual.get("color"))
+            || lamp.aim().pan() != 30.5F || lamp.aim().tilt() != original.tilt()) {
+            throw new IllegalStateException("Scripted state was overwritten or incomplete");
+        }
+        var state = lamp.getBlockState();
+        //? if >=1.21 {
+        var access = world.registryAccess();
+        var copy = BlockEntity.loadStatic(pos, state, lamp.saveWithFullMetadata(access), access);
+        //?} else
+        /*var copy = BlockEntity.loadStatic(pos, state, lamp.saveWithFullMetadata());*/
+        if (!(copy instanceof LampEntity saved) || !saved.settings().equals(lamp.settings())) {
+            throw new IllegalStateException("Script settings lost on reload");
+        }
+        world.setBlockAndUpdate(pos, state.setValue(FloodLampBlock.LIT, false));
+        state.getBlock().setPlacedBy(world, pos, lamp.getBlockState(), player, ItemStack.EMPTY);
+        if (!lamp.getBlockState().getValue(FloodLampBlock.LIT)) {
+            throw new IllegalStateException("Copied power was not restored on placement");
+        }
+        lamp.awaitUpdate(original);
+        LampControls.set(lamp, Map.of("color", "blue"));
+        if (!lamp.displayAim().equals(original)) {
+            throw new IllegalStateException("A tint update canceled a pending aim");
+        }
+        int count = stack.getCount();
+        FloodLampBlock.adjust(stack, state, world, pos, player);
+        if (stack.getCount() != count || !LampControls.get(lamp).get("color").equals("cyan")) {
+            throw new IllegalStateException("Reapplying the base color should clear the tint for free");
+        }
+        world.setBlockAndUpdate(pos.below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        world.removeBlock(pos.below(), false);
+        if (!lamp.getBlockState().getValue(FloodLampBlock.LIT)) {
+            throw new IllegalStateException("Script power lost on a neighbor change");
+        }
+        world.setBlockAndUpdate(pos.below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        LampControls.set(lamp, Map.of("power", false, "pan", original.pan()));
+        if (!lamp.getBlockState().getValue(FloodLampBlock.LIT)) {
+            throw new IllegalStateException("Script release suppressed redstone");
+        }
+        world.removeBlock(pos.below(), false);
+        if (!initial.equals(LampControls.get(lamp))) {
+            throw new IllegalStateException("Script release did not restore manual controls");
         }
     }
 

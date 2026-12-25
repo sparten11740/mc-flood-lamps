@@ -63,10 +63,7 @@ public record AimMessage(BlockPos pos, Aim aim)
             || !world.mayInteract(player, pos)) {
             return false;
         }
-        lamp.store(aim);
-        lamp.setChanged();
-        var state = lamp.getBlockState();
-        world.sendBlockUpdated(pos, state, state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        LampControls.aim(lamp, aim);
         return true;
     }
 

@@ -55,6 +55,17 @@ public final class LampEntity extends AimStorage {
         }
     }
 
+    /** The renderer and beam share the filter. The block keeps the physical dye underneath it. */
+    public BlockState displayState() {
+        var state = getBlockState();
+        String tint = settings().tint();
+        if (dev.floodlamps.LampSettings.DEFAULT.equals(tint)) {
+            return state;
+        }
+        var color = FloodLampBlock.COLOR.getValue(tint).orElseThrow();
+        return state.setValue(FloodLampBlock.COLOR, color);
+    }
+
     public Aim displayAim() {
         if (preview != null) {
             return preview;
@@ -75,15 +86,17 @@ public final class LampEntity extends AimStorage {
     }
 
     @Override
-    void aimUpdated() {
-        pending = null;
-        pendingTicks = 0;
+    void settingsUpdated(boolean aimChanged) {
         last = null;
+        if (aimChanged) {
+            pending = null;
+            pendingTicks = 0;
+        }
     }
 
     void clientTick(Level world, BlockState state) {
         if (pending != null && --pendingTicks == 0) {
-            aimUpdated();
+            settingsUpdated(true);
         }
         if (factory == null || !state.getValue(FloodLampBlock.LIT) || isRemoved()) {
             release();
@@ -99,7 +112,7 @@ public final class LampEntity extends AimStorage {
         }
         if (last != state) {
             last = state;
-            optics = FloodLampBlock.optics(getBlockPos(), state, displayAim());
+            optics = FloodLampBlock.optics(getBlockPos(), displayState(), displayAim());
         }
         light.tick(optics);
     }
@@ -117,7 +130,7 @@ public final class LampEntity extends AimStorage {
     @Override
     public void setRemoved() {
         preview = null;
-        aimUpdated();
+        settingsUpdated(true);
         release();
         super.setRemoved();
     }
