@@ -15,8 +15,11 @@ import org.slf4j.LoggerFactory;
 
 /** The client previews an edit without changing the saved orientation or the power state. */
 public final class LampEntity extends AimStorage {
+    private static final int UPDATE_TIMEOUT = 40;
     private static volatile Consumer<LampEntity> editor;
     private Aim preview;
+    private Aim pending;
+    private int pendingTicks;
     private static Supplier<BlockEntityType<LampEntity>> registeredType;
     private static volatile Function<Level, LampEffect> factory;
     private LampEffect light;
@@ -47,26 +50,41 @@ public final class LampEntity extends AimStorage {
     }
 
     void openEditor() {
-        if (editor != null) {
+        if (editor != null && pending == null) {
             editor.accept(this);
         }
     }
 
     public Aim displayAim() {
-        return preview == null ? aim() : preview;
+        if (preview != null) {
+            return preview;
+        }
+        return pending == null ? aim() : pending;
     }
 
     public void preview(Aim value) {
         preview = value;
-        invalidateOptics();
+        last = null;
+    }
+
+    /** Keep the beam still after backing out until the server updates us or the request times out. */
+    public void awaitUpdate(Aim submitted) {
+        pending = submitted;
+        pendingTicks = UPDATE_TIMEOUT;
+        last = null;
     }
 
     @Override
-    void invalidateOptics() {
+    void aimUpdated() {
+        pending = null;
+        pendingTicks = 0;
         last = null;
     }
 
     void clientTick(Level world, BlockState state) {
+        if (pending != null && --pendingTicks == 0) {
+            aimUpdated();
+        }
         if (factory == null || !state.getValue(FloodLampBlock.LIT) || isRemoved()) {
             release();
             return;
@@ -98,6 +116,8 @@ public final class LampEntity extends AimStorage {
 
     @Override
     public void setRemoved() {
+        preview = null;
+        aimUpdated();
         release();
         super.setRemoved();
     }

@@ -16,7 +16,7 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.world.level.storage.ValueOutput;
 *///?}
 
-/** Save only confirmed angles. The same tag serves chunk loads, late joiners and incremental updates. */
+/** Only server-approved angles go into the tag for chunk loads, late joiners and incremental updates. */
 abstract class AimStorage extends BlockEntity {
     private Aim saved;
 
@@ -34,10 +34,10 @@ abstract class AimStorage extends BlockEntity {
 
     final void store(Aim aim) {
         saved = aim.valid(vertical()) ? aim : null;
-        invalidateOptics();
+        aimUpdated();
     }
 
-    abstract void invalidateOptics();
+    abstract void aimUpdated();
 
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {

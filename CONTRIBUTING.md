@@ -14,7 +14,9 @@ Keep `Aim`, `Optics`, `LampEffect` and the shared constants free of Minecraft, l
 
 The fixtures share a pivot, lens plane and palette. The generated multipart definition has three parts. The world holds the base (0). The client renderer rotates the head (1) and glass (2) about the pivot, applying full brightness only to powered glass. The legacy tilt state supplies the starting angle for lamps without a saved orientation.
 
-`mc/FloodLampBlock` opens a local preview on empty-hand interaction. The same interaction on the server authorizes a single edit of that block entity. Only confirmation sends the angles. `mc/AimMessage` checks reach, permission, bounds, original settings, expiry and lamp identity. `mc/AimStorage` shares saved data with chunk loads and block entity updates. Preview values stay local. Keep loader-specific packet and renderer registration in `platform/`, version-specific input and drawing in `mc/client/`, and camera and interaction logic in `client/`.
+`mc/FloodLampBlock` opens a local preview on empty-hand interaction. The same interaction on the server authorizes a single edit of that block entity. Escape sends one update if the player changed the aim or beam width. Interrupted edits send nothing. `mc/AimMessage` checks reach, permission, bounds, original settings, expiry and lamp identity. `mc/AimStorage` shares saved data with chunk loads and block entity updates. While waiting for the server, the local lamp holds the submitted pose for up to 40 client ticks. Only the server can change the stored pose.
+
+Keep loader-specific packet and renderer registration in `platform/`, version-specific input and drawing in `mc/client/`, and camera and interaction logic in `client/`.
 
 Use Conventional Commits and keep each change focused. Include tests and regenerated resources with the behavior they cover.
 
@@ -32,7 +34,9 @@ On the shared workstation, always run through the GPU queue. The harness writes 
 
 The harness uses Blockpilot in a fresh flat world. It checks local block light and, with Luminel, `/luminel owners`. Look at the screenshots for the cyan panel, red round lamp, overlap, pillar shadow and shaded housings. Repeat on older loaders and check for model warnings. One powered lamp should have one placed and drawn light after shadows settle. Look at the lit surface with the source behind you. Switch off, remove the lamp and leave the chunk. After returning, only powered fixtures should reappear.
 
-For multiplayer, use a separate muted client on another machine and a server with Flood Lamps and no Luminel. Join after placement and verify the same settings on both clients. Preview pan, tilt and beam width. Verify that only the editor sees the preview, Escape restores the original and confirming updates both clients. Reopen after confirmation and check the saved angles. Change dye from each side. Rejoin without Luminel on one client to compare the fallback. Change dimensions and check for stale lights. Verify a pillar blocks the beam, that a plain spot still works with a different supported renderer and that counts remain stable while fixtures overlap.
+For multiplayer, use a separate muted client on another machine and a server with Flood Lamps and no Luminel. Join after placement and verify the same settings on both clients. Preview pan, tilt and beam width. Verify that only the editor sees the preview. Right-click should leave Aim Mode open. Escape should restore the player camera and update both clients. Reopen and check the saved angles. Interrupt another edit by switching windows and check that the lamp retains the last saved aim.
+
+Change dye from each side. Rejoin without Luminel on one client to compare the fallback. Change dimensions and check for stale lights. Verify a pillar blocks the beam, that a plain spot still works with a different supported renderer and that counts remain stable while fixtures overlap.
 
 ## Release workflow
 

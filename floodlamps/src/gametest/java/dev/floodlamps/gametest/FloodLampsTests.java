@@ -85,9 +85,20 @@ public final class FloodLampsTests {
         if (invalid.apply(player) || command.apply(player) || !lamp.aim().equals(Aim.original(0))) {
             throw new IllegalStateException("Invalid edit or repeated edit accepted");
         }
+        lamp.preview(requested);
+        lamp.awaitUpdate(requested);
+        lamp.preview(null);
+        if (!lamp.displayAim().equals(requested) || !lamp.aim().equals(Aim.original(0))) {
+            throw new IllegalStateException("Leaving aim mode must hold the beam without changing stored data");
+        }
         FloodLampBlock.adjust(ItemStack.EMPTY, state, world, pos, player);
         if (!command.apply(player) || command.apply(player) || !lamp.aim().equals(requested)) {
             throw new IllegalStateException("Aim was not applied exactly once");
+        }
+        lamp.awaitUpdate(Aim.original(1));
+        FloodLampBlock.adjust(ItemStack.EMPTY, state, world, pos, player);
+        if (!command.apply(player) || !lamp.displayAim().equals(requested)) {
+            throw new IllegalStateException("Server update did not replace pending aim");
         }
         //? if >=1.21 {
         var access = world.registryAccess();
@@ -118,8 +129,9 @@ public final class FloodLampsTests {
         if (new AimMessage(pos, Aim.original(2)).apply(player)) {
             throw new IllegalStateException("Remote edit accepted");
         }
+        lamp.awaitUpdate(Aim.original(1));
         world.removeBlock(pos, false);
-        if (!lamp.isRemoved() || world.getBlockEntity(pos) != null) {
+        if (!lamp.isRemoved() || world.getBlockEntity(pos) != null || !lamp.displayAim().equals(requested)) {
             throw new IllegalStateException("Removed lamp still present");
         }
     }

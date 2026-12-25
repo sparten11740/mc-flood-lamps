@@ -14,10 +14,10 @@ Install Flood Lamps on the server and each client, plus Fabric API on Fabric. Cu
 1. Place it on a wall, floor or ceiling. It points out from the clicked face.
 2. Power it with redstone. The lens glows while the housing stays shaded. Try a white wall 8–12 blocks away at night.
 3. Right-click with an empty hand to enter **Aim Mode**. Move the mouse to pan and tilt. Scroll forward to narrow the beam or back to widen it. The wheel indicator and light circle show the direction and width.
-4. Right-click again to save, or press **Esc** to discard the preview. Moving out of reach, losing window focus or another player changing the aim also cancels it.
+4. Press **Esc** to return to your player. The lamp keeps its direction and beam width automatically. If you lose window focus, move out of reach or another player changes the aim first, the interrupted edit is discarded.
 5. Right-click with dye to recolor the lens and spot. White dye restores the warm white. A new color costs one dye in survival.
 
-The beam starts at 84° across and adjusts from 12° to 110°. Wall mounts pan and tilt up to 78° each way. Floor and ceiling mounts can swivel all the way around. Only the player aiming sees the preview. Saving updates the lamp for everyone.
+The beam starts at 84° across and adjusts from 12° to 110°. Wall mounts pan and tilt up to 78° each way. Floor and ceiling mounts can swivel all the way around. Only the player aiming sees the preview. Everyone sees the new settings when the player leaves Aim Mode with **Esc**.
 
 The camera looks out from the lens. On a wall with room behind the fixture, it looks over the lamp instead. Stand to one side when you start aiming so your character leaves the target in view.
 

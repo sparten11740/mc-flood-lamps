@@ -1,6 +1,6 @@
 {
   "message.floodlamps.aim": "Aim lamp",
-  "message.floodlamps.set": "Right-click set   Esc cancel",
+  "message.floodlamps.exit": "Esc  Done",
   "block.floodlamps.flood_lamp": "Flood Lamp",
   "item.floodlamps.flood_lamp": "Flood Lamp",
   "block.floodlamps.round_flood_lamp": "Round Flood Lamp",

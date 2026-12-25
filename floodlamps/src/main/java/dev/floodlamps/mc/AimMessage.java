@@ -13,7 +13,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 //?}
 
-/** One client request at confirmation. A successful interaction grants one edit on that exact lamp instance. */
+/** One request on leaving Aim Mode. A successful interaction grants one edit on that exact lamp instance. */
 public record AimMessage(BlockPos pos, Aim aim)
     //? if >=1.21
     implements CustomPacketPayload

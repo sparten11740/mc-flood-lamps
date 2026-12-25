@@ -4,8 +4,10 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-//? if >=1.21.11
-/*import net.minecraft.client.input.MouseButtonEvent;*/
+//? if >=1.21.11 {
+/*import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+*///?}
 //? if >=26.1 {
 /*import net.minecraft.client.gui.GuiGraphicsExtractor;
 *///?} else
@@ -55,8 +57,9 @@ public abstract class ControlScreen extends Screen {
 
     private void capture(boolean active) {
         var window = minecraft.getWindow();
-        double x = window.getScreenWidth() / 2.0;
-        double y = window.getScreenHeight() / 2.0;
+        // Match the integer center cached by MouseHandler.releaseMouse even on odd-sized windows.
+        int x = window.getScreenWidth() / 2;
+        int y = window.getScreenHeight() / 2;
         //? if >=26.3 {
         /*if (active) {
             InputConstants.grabMouse(window, x, y);
@@ -78,7 +81,9 @@ public abstract class ControlScreen extends Screen {
 
     @Override
     protected void init() {
-        capture(true);
+        if (!captured) {
+            capture(true);
+        }
     }
 
     @Override
@@ -91,7 +96,7 @@ public abstract class ControlScreen extends Screen {
 
     protected abstract void turn(double horizontal, double vertical);
     protected abstract void scroll(double distance);
-    protected abstract void confirm();
+    protected abstract void saveOnExit();
     protected abstract void drawControls();
 
     private void poll() {
@@ -119,17 +124,33 @@ public abstract class ControlScreen extends Screen {
         }
     }
 
+    // Other screens can also call onClose. Only backing out deliberately should submit an edit.
+    @Override
+    //? if >=1.21.11 {
+    /*public boolean keyPressed(KeyEvent event) {
+        if (!event.isEscape()) {
+            return super.keyPressed(event);
+        }
+    *///?} else {
+    public boolean keyPressed(int key, int scanCode, int modifiers) {
+        if (key != InputConstants.KEY_ESCAPE) {
+            return super.keyPressed(key, scanCode, modifiers);
+        }
+    //?}
+        if (captured) {
+            poll();
+            saveOnExit();
+            onClose();
+        }
+        return true;
+    }
+
     @Override
     //? if >=1.21.11 {
     /*public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
-        int button = event.button();
     *///?} else {
     public boolean mouseClicked(double x, double y, int button) {
     //?}
-        if (button == 1) {
-            poll();
-            confirm();
-        }
         return true;
     }
 

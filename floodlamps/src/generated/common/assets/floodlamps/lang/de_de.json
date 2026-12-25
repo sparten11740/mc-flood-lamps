@@ -1,6 +1,6 @@
 {
   "message.floodlamps.aim": "Lampe ausrichten",
-  "message.floodlamps.set": "Rechtsklick setzen   Esc zurück",
+  "message.floodlamps.exit": "Esc  Fertig",
   "block.floodlamps.flood_lamp": "Flutlicht",
   "item.floodlamps.flood_lamp": "Flutlicht",
   "block.floodlamps.round_flood_lamp": "Rundes Flutlicht",

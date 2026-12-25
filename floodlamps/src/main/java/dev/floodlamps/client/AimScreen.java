@@ -8,7 +8,7 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
-/** An edit is local until the second click. Closing for any other reason discards the preview. */
+/** Backing out keeps the current settings. Interrupted edits stay local and are discarded. */
 final class AimScreen extends ControlScreen {
     private final LampEntity lamp;
     private final Aim original;
@@ -73,11 +73,11 @@ final class AimScreen extends ControlScreen {
     }
 
     @Override
-    protected void confirm() {
+    protected void saveOnExit() {
         if (valid() && !current.equals(original)) {
             send.accept(new AimMessage(lamp.getBlockPos(), current));
+            lamp.awaitUpdate(current);
         }
-        onClose();
     }
 
     @Override
@@ -98,14 +98,14 @@ final class AimScreen extends ControlScreen {
         double elapsed = (now - entered) / 1e9;
         double hint = wheel == 0 && elapsed < 2 ? Math.sin(Math.PI * elapsed) : 0;
         double motion = wheel == 0 ? hint : direction * Math.max(0, 1 - (now - wheel) / 350e6);
-        var set = Component.translatable("message.floodlamps.set");
-        int span = 88 + font.width(set);
+        var exit = Component.translatable("message.floodlamps.exit");
+        int span = 88 + font.width(exit);
         int x = mid - span / 2;
         rect(x - 5, y - 4, span + 10, 25, 0xCC0E141B);
         drawWheel(x, y, motion);
         drawPool(x + 33, y + 8, hint);
         label(Component.literal(Math.round(current.width()) + "°"), x + 47, y + 4, 0xFFFFD98A);
-        label(set, x + 86, y + 4, 0xFFFFFFFF);
+        label(exit, x + 86, y + 4, 0xFFFFFFFF);
         rect(mid - 3, height / 2, 7, 1, 0x99000000);
         rect(mid, height / 2 - 3, 1, 7, 0x99000000);
     }

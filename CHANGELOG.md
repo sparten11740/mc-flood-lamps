@@ -6,4 +6,4 @@
 - Added optional Luminel surface lighting and local block light at the fixture.
 - Added a round flood lamp with a circular reflector and the same controls.
 - Made the powered glass glow independently of the housing on both lamps.
-- Added Aim Mode with continuous mouse aiming, wheel-controlled beam width and a live preview on both fixtures.
+- Added Aim Mode with continuous mouse aiming and wheel-controlled beam width on both fixtures. Pressing Esc to leave automatically saves the current settings.

@@ -132,7 +132,7 @@ for (const { id, prefix, housing, lens } of fixtures) {
 for (const lang of ["en_us", "de_de"]) {
   const labels = {
     "message.floodlamps.aim": lang === "en_us" ? "Aim lamp" : "Lampe ausrichten",
-    "message.floodlamps.set": lang === "en_us" ? "Right-click set   Esc cancel" : "Rechtsklick setzen   Esc zurück",
+    "message.floodlamps.exit": lang === "en_us" ? "Esc  Done" : "Esc  Fertig",
   };
   for (const fixture of fixtures) {
     for (const type of ["block", "item"]) labels[`${type}.${mod}.${fixture.id}`] = fixture[lang];
