@@ -259,11 +259,26 @@ public abstract class ControlScreen extends Screen {
     *///?} else {
     public void render(GuiGraphics graphics, int x, int y, float ticks) {
     //?}
+        //? if >=26.2 {
+        /*// The camera was extracted already but the renderer still needs this frame's spotlight.
+        // Sample before the next camera update so neither one leads the other.
+        if (captured) {
+            minecraft.schedule(this::pollNextFrame);
+        }
+        *///?} else
         poll();
         current = graphics;
         drawControls();
         current = null;
     }
+
+    //? if >=26.2 {
+    /*private void pollNextFrame() {
+        if (minecraft.gui.screen() == this) {
+            poll();
+        }
+    }
+    *///?}
 
     protected final void rect(int x, int y, int w, int h, int color) {
         current.fill(x, y, x + w, y + h, color);
