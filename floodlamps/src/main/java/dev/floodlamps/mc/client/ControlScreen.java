@@ -17,6 +17,7 @@ import net.minecraft.client.gui.GuiGraphics;
 public abstract class ControlScreen extends Screen {
     private boolean captured;
     private boolean backHeld;
+    private boolean hudWasHidden;
     //? if >=26.3 {
     /*private final java.nio.FloatBuffer dx = org.lwjgl.BufferUtils.createFloatBuffer(1);
     private final java.nio.FloatBuffer dy = org.lwjgl.BufferUtils.createFloatBuffer(1);
@@ -90,12 +91,29 @@ public abstract class ControlScreen extends Screen {
     @Override
     protected void init() {
         if (!captured && !browsing()) {
+            // Minecraft still draws the player's hands when our first-person camera is on the lamp.
+            hudWasHidden = hideHud(true);
             capture(true);
         }
     }
 
+    private boolean hideHud(boolean hidden) {
+        //? if >=26.2 {
+        /*var hud = minecraft.gui.hud;
+        boolean previous = hud.isHidden();
+        if (previous != hidden) {
+            hud.toggle();
+        }
+        *///?} else {
+        boolean previous = minecraft.options.hideGui;
+        minecraft.options.hideGui = hidden;
+        //?}
+        return previous;
+    }
+
     @Override
     public void removed() {
+        hideHud(hudWasHidden);
         if (captured) {
             capture(false);
         }
