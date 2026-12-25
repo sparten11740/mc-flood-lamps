@@ -1,15 +1,11 @@
 # Changelog
 
-## 0.1.0-alpha.1 (unreleased)
+## 1.0.0 (2026-12-25)
 
-- Added a mountable, redstone-controlled flood lamp with 16 dye colors.
-- Added optional Luminel surface lighting and local block light at the fixture.
-- Added a round flood lamp with a circular reflector and the same controls.
-- Made the powered glass glow independently of the housing on both lamps.
-- Added Aim Mode with continuous mouse aiming and wheel-controlled beam width on both fixtures. Pressing Esc to leave automatically saves the current settings.
-- Added a mask picker with live previews for Bat, Star and Heart on compatible Luminel 1.6 clients.
-- Narrowing a beam now concentrates the light. With Luminel 1.6 and shadows, a focused beam reaches up to 96 blocks.
-- Added crafting recipes for both lamps. Picking up a redstone lamp unlocks both recipes.
-- Enabled visible beams in the air with Luminel 1.6 and its Light Beams setting.
-- Kept the camera at the lens, hid hands during aiming and updated the light between ticks.
-- Added the bound Sneak key alongside Esc to go back in Masks or save and leave Aim Mode.
+Craft a rectangular or round flood lamp, mount it on a wall, floor or ceiling, and flip a lever. Pick up a redstone lamp to unlock both recipes.
+
+Right-click with an empty hand to aim. Move the mouse to turn the lamp and scroll to focus the beam. Right-click again to project a bat, star or heart. Press Esc or Sneak to save and exit Aim Mode. Use dye to change the color.
+
+With Luminel 1.6 and shadows enabled, a focused beam reaches up to 96 blocks. Turn on Light Beams in Luminel to see the beam in the air without a shader pack. Projected light doesn't prevent mobs from spawning.
+
+Install Flood Lamps on the server and each client. Clients need Luminel 1.6 for volumetric lighting and masks. Fabric also requires Fabric API. ComputerCraft and Blockpilot support is optional.
