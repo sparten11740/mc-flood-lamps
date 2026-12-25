@@ -1,6 +1,7 @@
 {
   "message.floodlamps.aim": "Aim lamp",
-  "message.floodlamps.exit": "Esc  Done",
+  "message.floodlamps.move": "Aim",
+  "message.floodlamps.exit": "Done",
   "block.floodlamps.flood_lamp": "Flood Lamp",
   "item.floodlamps.flood_lamp": "Flood Lamp",
   "block.floodlamps.round_flood_lamp": "Round Flood Lamp",
