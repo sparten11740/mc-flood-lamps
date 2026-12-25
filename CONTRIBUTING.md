@@ -10,11 +10,11 @@ Use Node 24 and the Gradle wrapper, which needs a JDK to start. Stonecutter chec
 
 ## Architecture
 
-Keep `Aim`, `Optics`, `LampEffect` and the shared constants free of Minecraft, loader and renderer types. Angles in `Aim` are degrees. Width spans the whole outer cone. `Optics` derives strength from width, including scripted changes. `client/Beam` converts width to half-angles and keeps one level-bound, ten-tick lease. Check the API version before loading `client/FarSpot`, `client/SpotStencil` or `client/LensFace`. Long reach and mask support are independent.
+Keep `Aim`, `Optics`, `LampEffect` and the shared constants free of Minecraft, loader and renderer types. Angles in `Aim` are degrees. Width spans the whole outer cone. `Optics` derives strength from width, including scripted changes. `client/Beam` converts width to half-angles and keeps one level-bound, ten-tick lease. Keep client-tick renewal independent of the immediate updates for a local preview. Check the API version before loading `client/AirBeam`, `client/FarSpot`, `client/SpotStencil` or `client/LensFace`. Beam visibility in air, long reach and mask support are independent.
 
 The fixtures share a pivot, lens plane and palette. The generated multipart definition has three parts. The world holds the base (0). The client renderer rotates the head (1) and glass (2) about the pivot, applying full brightness only to powered glass. The legacy tilt state supplies the starting angle for lamps without a saved orientation.
 
-`mc/FloodLampBlock` opens a local preview on empty-hand interaction. The same interaction on the server authorizes a single edit of that block entity. Escape in the picker restores the selection from before the hover. Escape in Aim Mode sends one update if the player changed the aim, beam width or mask. Interrupted edits send nothing. `mc/AimMessage` checks reach, permission, bounds, original settings, expiry and lamp identity. `mc/AimStorage` shares saved data with chunk loads and block entity updates. While waiting for the server, the local lamp holds the submitted pose for up to 40 client ticks. Only the server can change the stored pose.
+`mc/FloodLampBlock` opens a local preview on empty-hand interaction. The same interaction on the server authorizes a single edit of that block entity. Escape or the bound Sneak key in the picker restores the selection from before the hover. Either key in Aim Mode sends one update if the player changed the aim, beam width or mask. Interrupted edits send nothing. `mc/AimMessage` checks reach, permission, bounds, original settings, expiry and lamp identity. `mc/AimStorage` shares saved data with chunk loads and block entity updates. While waiting for the server, the local lamp holds the submitted pose for up to 40 client ticks. Only the server can change the stored pose.
 
 Keep loader-specific packet and renderer registration in `platform/`, version-specific input and drawing in `mc/client/`, and camera and interaction logic in `client/`.
 
@@ -41,6 +41,12 @@ Test with a matching client jar, then check both fallbacks.
 ```
 
 The harness uses Blockpilot in a fresh flat world. It checks local block light and, with Luminel, `/luminel owners`. Look at the screenshots for the cyan panel, red round lamp, overlap, pillar shadow and shaded housings. Repeat on older loaders and check for model warnings. One powered lamp should have one placed and drawn light after shadows settle. Look at the lit surface with the source behind you. Switch off, remove the lamp and leave the chunk. After returning, only powered fixtures should reappear.
+
+Check the Survival recipe book by collecting a redstone lamp and crafting each shape. The headless tests assemble both grids using the server's recipe manager. Keep the four formats in `tools/lamp_recipes.mjs` in sync with generated data.
+
+Test both fixtures with the HUD visible and hidden. Check that the player's hands stay out of Aim Mode and that the previous HUD state returns on save and interruption. Aim across a near edge and a distant wall. The viewpoint should stay at the lens and the beam should track the reticle between ticks. Hold Sneak while backing out of the picker to verify that repeat events never save. Test a remapped key and the default binding.
+
+Look at the lamp from the side in darkness with Light Beams enabled. Disable that setting and confirm the surface lighting, lens and mask remain. Repeat with a lever and check that switching off removes both the beam and lit patch.
 
 For long reach, place a white wall 48 blocks from a powered lamp. Check `/luminel lights` at 110°, 84°, 64° and 12°. The center should brighten as you narrow the beam. At 72 blocks a narrow beam should still reach the wall. Place a solid pillar between the lens and the wall, then walk past it to check its shadow. Switch off and check for residual light. Repeat with the older renderer to check the 32-block limit.
 
