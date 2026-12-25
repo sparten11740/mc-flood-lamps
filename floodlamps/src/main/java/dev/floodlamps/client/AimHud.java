@@ -64,8 +64,13 @@ abstract class AimHud extends ControlScreen {
             x = divider(x + slide - 17, y);
         }
         exitKey(x, y, DONE);
-        rect(mid - 3, height / 2, 7, 1, 0x99000000);
-        rect(mid, height / 2 - 3, 1, 7, 0x99000000);
+        reticle(mid + 1, height / 2 + 1, 0xB0000000);
+        reticle(mid, height / 2, 0xDCFFFFFF);
+    }
+
+    private void reticle(int x, int y, int color) {
+        rect(x - 3, y, 7, 1, color);
+        rect(x, y - 3, 1, 7, color);
     }
 
     protected final void panel(int x, int y, int w, int h) {
