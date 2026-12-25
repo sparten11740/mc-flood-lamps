@@ -7,6 +7,12 @@ import net.minecraft.client.Minecraft;
 
 /** Keep the optional API behind the loader check. Schematic previews never light the active world. */
 public final class LampClient {
+    private static boolean renderer;
+
+    static boolean supportsMasks() {
+        return renderer && Beam.supportsMasks();
+    }
+
     private LampClient() {
     }
 
@@ -20,7 +26,8 @@ public final class LampClient {
             }
         }
         LampEntity.installEditor(lamp -> AimScreen.open(lamp, send));
-        if (installed && Beam.available()) {
+        renderer = installed && Beam.available();
+        if (renderer) {
             LampEntity.install(world -> world == Minecraft.getInstance().level ? new Beam(world) : null);
         }
     }

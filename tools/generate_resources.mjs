@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Rebuild the fixture, matching lenses from the Java palette, plus the four data formats.
+import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { crc32, deflateSync, gzipSync } from "node:zlib";
@@ -129,6 +130,9 @@ for (const { id, prefix, housing, lens } of fixtures) {
   write(common, `blockstates/${id}.json`, { multipart });
   write(common, `models/item/${id}.json`, model([...mount(), ...housing(0), ...lens(0)], prefix + "white"));
 }
+execFileSync("java", ["-Djava.awt.headless=true", join(TREE, "../tools/Stencils.java"),
+  join(common, "textures/masks")]);
+
 for (const lang of ["en_us", "de_de"]) {
   const labels = {
     "message.floodlamps.aim": lang === "en_us" ? "Aim lamp" : "Lampe ausrichten",

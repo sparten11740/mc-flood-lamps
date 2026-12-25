@@ -100,6 +100,7 @@ function auditItem(jar, name, paths, loader, format) {
     forge: ["forge/ForgeEntrypoint", "forge/ForgeEntrypoint$Client", "forgelike/ForgeRegistration"],
   };
   const classes = ["FloodLamps", "LampEffect", "Optics", "Optics$Vector", "client/Beam", "client/LampClient",
+    "client/LensFace", "client/SpotStencil",
     "LampSettings", "Stencil", "mc/LampControls", "Aim", "mc/AimMessage", "mc/AimStorage",
     "client/LampCommands", "mc/client/ControlScreen", "client/AimScreen", "client/AimHud", "client/AimView",
     "mc/client/FixtureRenderer", "mc/FloodLampBlock", "mc/LampEntity", "mc/compat/LampPeripheral",
@@ -111,6 +112,9 @@ function auditItem(jar, name, paths, loader, format) {
   }
   const fixtures = ["flood_lamp", "round_flood_lamp"];
   const assets = ["icon.png", "textures/block/frame.png", "lang/en_us.json", "lang/de_de.json"];
+  for (const id of ["flight", "star", "heart"]) {
+    assets.push(`textures/masks/${id}.png`, `textures/lens_stencils/${id}.png`);
+  }
   const loot = [];
   for (const id of fixtures) {
     assets.push(`blockstates/${id}.json`, `models/item/${id}.json`);
