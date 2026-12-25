@@ -2,6 +2,20 @@
 
 The review build is `0.1.0-alpha.1`. The controls are provisional. This is a local engineering check. No publishing or release workflow ran.
 
+## Survival crafting and Aim Mode · 25 December
+
+Both recipe grids were assembled through the game's recipe manager on 19 server configurations. The 15 jars passed the metadata and contents audit, including each recipe and its recipe-book unlock. Each of four classpaths per target passed 20 unit tests, totaling 1,200 results. All 49 tooling tests passed. Regenerating the resources left the checkout clean. The full 1.6.0 registry checks and the compatibility checks for the earlier local 1.6 build passed on all 15 targets.
+
+These local checks used Stonecutter's source transformer, the matching cached Minecraft development classpaths and Java 17, 21 or 25. An isolated build harness compiled, remapped and packaged the jars. The Gradle release workflow was not run.
+
+A muted 1.21.1 NeoForge 21.1.248 client with Luminel 1.6.0 on NVIDIA OpenGL unlocked both recipes by picking up a redstone lamp in Survival. Both crafting-table layouts yielded one matching item and consumed the seven ingredients. A lever switched the round lamp and the panel. Cyan dye changed the light, and the saved star matched on the client and integrated server at 0° pan, 15° tilt and 42° width.
+
+The first motion probe compared the mathematical spotlight vector with Minecraft's lookup-table approximation of the camera direction. At 0.25° pan and 0.125° tilt, the approximation alone reproduced the measured difference of 0.0000874554 in vector length. That run stopped at the first comparison. The revised probe derives the reference axis from the actual camera yaw and pitch and checks the rendered camera on the following frame.
+
+A second muted run on the Mac used the same game, loader and Luminel versions. All 24 checks passed. Over 32 consecutive frames spanning 12 game ticks, the maximum difference between the aim and spotlight unit vectors was 3.0 × 10⁻¹⁶. The maximum difference between the expected and rendered camera directions was 2.4 × 10⁻⁷. The driver called the input handlers directly. This checks frame timing and direction. Physical mouse feel still needs a hands-on check.
+
+The panel hid the player's hand in Aim Mode and in the mask picker. Holding Shift backed out of the picker once. A fresh press saved one edit at 8° pan, 4° tilt and 24° width with no mask. The client and integrated server agreed, and the camera and hand returned. Esc on the round lamp restored the player's previously hidden HUD. Side views showed the beam disappear and return with the Light Beams setting while the wall stayed lit.
+
 ## Beam focus and reach · 25 December
 
 Local `main` includes the mask picker. The API and test kit are now 1.6.0. The optional runtime minimum in each loader’s metadata stayed unchanged. All 15 runtime jars used for the long-range checks matched the checksums accompanying Luminel’s 1.6.0 tag at `b7b2c2b5`.
