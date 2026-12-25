@@ -19,6 +19,9 @@ final class Beam implements LampEffect {
     }
 
     static boolean available() {
+        if (LuminelApi.atLeast(1, 6)) {
+            SpotStencil.preload();
+        }
         return LuminelApi.atLeast(1, 0);
     }
 

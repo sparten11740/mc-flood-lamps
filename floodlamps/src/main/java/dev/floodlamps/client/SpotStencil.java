@@ -1,6 +1,7 @@
 package dev.floodlamps.client;
 
 import dev.floodlamps.Optics;
+import dev.floodlamps.Stencil;
 import dev.luminel.api.LightGroup;
 import dev.luminel.api.LightState;
 import dev.luminel.api.LitDrawing;
@@ -13,6 +14,17 @@ import java.util.WeakHashMap;
 
 /** Resolve only on mask-capable API versions. Lens and spot share a slide, orientation and lifetime. */
 final class SpotStencil {
+    private static final Map<Stencil, SpotMask> MASKS = Map.of(
+        Stencil.BAT, base(Stencil.BAT), Stencil.STAR, base(Stencil.STAR), Stencil.HEART, base(Stencil.HEART));
+
+    private static SpotMask base(Stencil stencil) {
+        return SpotMask.of("floodlamps:textures/masks/" + stencil.id() + ".png").outside(1);
+    }
+
+    /** Initializing the class at client setup lets the renderer prepare the shader before the first hover. */
+    static void preload() {
+    }
+
     // All updates and rendering happen on the client thread. A face never holds its group or level alive.
     private static final Map<LightGroup, LensFace> faces = new WeakHashMap<>();
     private static LitDrawing drawing;
@@ -30,8 +42,7 @@ final class SpotStencil {
         var u = lamp.up();
         double ratio = Math.tan(Math.toRadians(18.435)) / Math.tan(Math.toRadians(42));
         float half = (float) Math.toDegrees(Math.atan(ratio * Math.tan(Math.toRadians(lamp.width() / 2))));
-        var mask = SpotMask.of("floodlamps:textures/masks/" + id + ".png")
-            .angle(half).outside(1).up(u.x(), u.y(), u.z());
+        var mask = MASKS.get(lamp.stencil()).angle(half).up(u.x(), u.y(), u.z());
         faces.put(group, LensFace.on(lamp, id));
         if (drawing == null) drawing = LuminelApi.drawAfterLights(SpotStencil::draw);
         return spot.mask(mask);
