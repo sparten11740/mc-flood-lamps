@@ -59,7 +59,9 @@ final class AimView {
         if (vertical == 0 && clear(center, offset)) {
             // Converge the reticle on the illuminated surface instead of aiming parallel to the lens.
             position = center.add(offset);
-            var ray = new ClipContext(center.add(forward.scale(.88)), center.add(forward.scale(32)),
+            // Sight to the longest possible throw so changing width never shifts the camera's aim.
+            Vec3 end = center.add(forward.scale(LampClient.sightRange() + .25));
+            var ray = new ClipContext(center.add(forward.scale(.88)), end,
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, game.player);
             Vec3 sight = game.level.clip(ray).getLocation().subtract(position);
             yaw = (float) Math.toDegrees(Math.atan2(-sight.x, sight.z));

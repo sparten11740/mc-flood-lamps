@@ -1,5 +1,6 @@
 package dev.floodlamps.client;
 
+import dev.floodlamps.Optics;
 import dev.floodlamps.mc.AimMessage;
 import dev.floodlamps.mc.LampEntity;
 import java.util.function.BooleanSupplier;
@@ -12,6 +13,10 @@ public final class LampClient {
 
     static boolean supportsMasks() {
         return renderer && Beam.supportsMasks();
+    }
+
+    static int sightRange() {
+        return renderer && Beam.supportsFarReach() ? Optics.FAR_REACH : Optics.STANDARD_REACH;
     }
 
     private LampClient() {
