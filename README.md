@@ -21,7 +21,19 @@ The beam starts at 84° across and adjusts from 12° to 110°. Wall mounts pan a
 
 The camera looks out from the lens. On a wall with room behind the fixture, it looks over the lamp instead. Stand to one side when you start aiming so your character leaves the target in view.
 
-With Luminel’s built-in renderer, one soft-edged spot lights surfaces up to 32 blocks away. Solid obstructions cast shadows. Shader packs can change the effect or omit shadows. Without the renderer, the powered fixture still emits ordinary level-8 block light. Only that local game light can affect light-dependent spawning. The projected area gives no spawn protection. There is no visible cone in air. The powered lens draws at full brightness. A halo depends on the renderer.
+## Focus the beam
+
+Scroll forward to concentrate the light on a distant target. Scroll back to cover more ground nearby. Brightness changes continuously, even after the beam reaches its maximum distance. Masks shrink and grow with the beam.
+
+| Beam width | Approximate reach with Luminel 1.6 and shadows |
+| --- | --- |
+| 12° to 64° | 96 blocks |
+| 84° (default) | 77.7 blocks |
+| 110° | 64.4 blocks |
+
+Light fades to zero at the listed distance. Aim well inside that limit for a bright spot. Solid obstructions cast shadows. Each lamp uses one spotlight. Several wide beams can exhaust the renderer’s shadow budget. If a lamp stays dark, try narrowing the beams or using fewer lights.
+
+Older Luminel versions, shader packs and clients with shadows disabled keep the 32-block range where supported. Without a renderer, the powered fixture still emits ordinary level-8 block light. Only that local game light can affect light-dependent spawning. The projected area gives no spawn protection. There is no visible cone in air. The powered lens draws at full brightness. A halo depends on the renderer.
 
 [Script either lamp](docs/scripting.md) with an attached CC computer or with Blockpilot in a local cheats-enabled world. Both integrations are optional. A single update can change pan, tilt, aperture, color and power.
 

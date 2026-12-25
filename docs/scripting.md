@@ -43,7 +43,7 @@ Each edit must include at least one setting. All supplied values are checked bef
 | --- | --- | --- |
 | `pan` | −78 to 78 on walls, −180 to 180 on floors and ceilings | Turn relative to the mount |
 | `tilt` | −78 to 78 | Tilt relative to the mount |
-| `aperture` | 12 to 110 | Full angle across the beam. Smaller angles narrow it |
+| `aperture` | 12 to 110 | Full angle in degrees. Smaller angles concentrate the light and can extend its reach |
 | `color` | Any of the 16 dye names, such as `light_blue`, or `default` | Tint the lens and beam, or restore the underlying dye |
 | `power` | `true` or `false` | Supply power or release the lamp to redstone |
 
