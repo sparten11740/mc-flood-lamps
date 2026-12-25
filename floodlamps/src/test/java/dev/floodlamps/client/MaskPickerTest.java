@@ -16,7 +16,10 @@ final class MaskPickerTest {
     @Test
     void previewRevertsInGapsAndDoesNotOverwriteTheSelection() {
         var menu = new MaskPicker(SAVED, 320, 240, 56);
+        assertNull(menu.choice(menu.x(1), menu.top));
         assertEquals(SAVED.withStencil(Stencil.BAT), menu.hover(menu.x(1), menu.top));
+        assertEquals(Stencil.BAT, menu.choice(menu.x(1), menu.top));
+        assertNull(menu.choice(menu.x(0), menu.top));
         assertNull(menu.hover(menu.x(1) + 1, menu.top));
         assertEquals(SAVED, menu.hover(menu.x(1) - 1, menu.top));
         assertNull(menu.hovered());

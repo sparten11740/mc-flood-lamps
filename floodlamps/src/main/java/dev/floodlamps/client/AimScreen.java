@@ -96,7 +96,7 @@ final class AimScreen extends AimHud {
 
     @Override
     protected boolean choose(double x, double y) {
-        var choice = picker.hit(x, y);
+        var choice = picker.choice(x, y);
         if (choice == null || !valid() || !LampClient.supportsMasks()) {
             return false;
         }

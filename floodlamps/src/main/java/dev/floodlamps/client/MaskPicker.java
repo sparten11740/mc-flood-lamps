@@ -40,6 +40,11 @@ final class MaskPicker {
         return null;
     }
 
+    /** Ignore a cached click position from before the game released the aiming cursor. */
+    Stencil choice(double x, double y) {
+        return hovered != null && hovered == hit(x, y) ? hovered : null;
+    }
+
     Stencil hovered() {
         return hovered;
     }
