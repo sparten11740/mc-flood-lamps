@@ -2,11 +2,37 @@
 
 The review build is `0.1.0-alpha.1`. The controls are provisional. This is a local engineering check. No publishing or release workflow ran.
 
+## Beam focus and reach · 25 December
+
+Local `main` includes the mask picker. The API and test kit are now 1.6.0. The optional runtime minimum in each loader’s metadata stayed unchanged. All 15 runtime jars used for the long-range checks matched the checksums accompanying Luminel’s 1.6.0 tag at `b7b2c2b5`.
+
+The isolated toolchain below built and audited all 15 jars. Nineteen JVM tests per target passed against each of four classpaths, for 1,140 results. The 1.0.0 API and 1.4.1 mod used the 1.0.0 test kit. The 1.6.0 API and 1.6.0 mod used the matching kit. All 45 tooling tests and all 19 headless configurations passed. A separate check on all 15 targets with an early local 1.6 binary missing `farReach` preserved the mask and 32-block beam.
+
+A separate probe paired every packaged jar with the matching 1.6.0 mod and exercised the real light registry without the test kit. A simulated camera saw a single cyan lamp, first plain and then masked. All 15 pairs reported the same distances and strengths. The strength column is Luminel’s `countsAs` setting. It scales that single light’s contribution before surface shading.
+
+| Full beam width | Effective reach in blocks | Strength |
+| --- | --- | --- |
+| 110° | 64.388 | 3.224 |
+| 84° | 77.736 | 5.000 |
+| 64° | 96 | 6.898 |
+| 32° | 96 | 10.898 |
+| 12° | 96 | 14.000 |
+
+Disabling shadows reduced the range to 32 blocks while keeping the mask. Disabling only masks left the narrow spot at 96. Simulating a shader pack reduced the range to 32. Restoring the original renderer settings brought back the masked 96-block beam. Clearing the lamp left no light.
+
+### In-game focus check
+
+The muted Minecraft 1.21.1 client on NeoForge 21.1.248 used Luminel 1.6.0 with its built-in renderer. The disposable driver called the normal Aim Mode input handlers and saved 2880 × 1800 screenshots. A round lamp faced a white concrete wall 48 blocks away at night. Turning the wheel changed the full width from 110° through 84°, 64° and 32° to 12°. The live reach readings matched the registry table. A bat projected at 12° also reported its mask shown.
+
+The mean screen brightness in a ring just outside the reticle rose through 55.5, 71.3, 109.9, 143.8 and 170.4 on a 0–255 scale. The ring spanned 2.1–2.8% of the image height from its center. The measurement used the displayed RGB values weighted by 0.2126, 0.7152 and 0.0722. These are screenshot comparisons for the same scene.
+
+At 72 blocks the focused lamp still lit the wall while the widest beam stopped short. Looking at the wall with the lamp behind the player, a stone pillar between the lamp and player cast a stripe of shadow. Removing it restored a byte-identical frame. Of 16 captures, 15 showed one light drawn and zero refused. Removing power left zero lights. At 12 blocks, the cyan panel had a bright, pale center and a cyan rim at minimum width. Both lamp shapes saved the 12° setting on the client and integrated server.
+
 ## Mask picker preview · 25 December
 
-The local `feature/mask-picker` branch adds a stencil to the saved lamp and the aim packet. Install the same preview on both ends. The standard branch retains its original packet and lighting API.
+These checks ran on `feature/mask-picker` before it merged into `main`. The selection is part of the saved lamp and the aim packet. Install the same Flood Lamps build on both ends.
 
-All 15 preview jars passed the audit using the isolated toolchain below. Sixteen JVM tests per target ran with each of the 1.0.0 API, 1.4.1 mod and local 1.6.0 RC2 mod on the classpath, for 720 results with the test kit. All 44 tooling tests passed. The two fixture tests passed in all 19 headless configurations without the renderer or scripting mods. The final layout and reticle changes affected only the client and layout tests.
+All 15 preview jars passed the audit using the isolated toolchain below. Sixteen JVM tests per target ran with each of the 1.0.0 API, 1.4.1 mod and local 1.6.0 RC2 mod on the classpath, for 720 results with the test kit. All 44 tooling tests passed. All 19 headless configurations passed without the renderer or scripting mods. The final layout and reticle changes affected only the client and layout tests.
 
 The muted Minecraft 1.21.1 client used NeoForge 21.1.248 and a round wall lamp. A disposable driver called the screen input handlers, counted outgoing edits and read back the lamp from the integrated server.
 
