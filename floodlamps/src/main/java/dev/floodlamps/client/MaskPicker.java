@@ -11,17 +11,21 @@ final class MaskPicker {
     static final int HEIGHT = 38;
     final int cell;
     final int span;
+    final int side;
     final int left;
     final int top;
     final Aim selected;
     private Stencil hovered;
 
-    MaskPicker(Aim selected, int screenWidth, int screenHeight, int labelWidth) {
+    MaskPicker(Aim selected, int screenWidth, int screenHeight, int labelWidth, int hintWidth) {
         this.selected = selected;
         cell = Math.min(Math.max(48, labelWidth + 10), (screenWidth - 28) / CHOICES.size());
         span = CHOICES.size() * (cell + GAP) - GAP;
         left = (screenWidth - span) / 2;
-        top = screenHeight - 80;
+        // Keep the projection clear at large GUI scales. Only wrap hints for narrow windows or long translations.
+        int margin = hintWidth + 10;
+        side = left >= margin + 7 ? margin : 0;
+        top = screenHeight - HEIGHT - 12 - (side == 0 ? 24 : 0);
     }
 
     int x(int index) {

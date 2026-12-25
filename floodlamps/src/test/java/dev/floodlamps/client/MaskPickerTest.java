@@ -15,7 +15,7 @@ final class MaskPickerTest {
 
     @Test
     void previewRevertsInGapsAndDoesNotOverwriteTheSelection() {
-        var menu = new MaskPicker(SAVED, 320, 240, 56);
+        var menu = new MaskPicker(SAVED, 320, 240, 56, 49);
         assertNull(menu.choice(menu.x(1), menu.top));
         assertEquals(SAVED.withStencil(Stencil.BAT), menu.hover(menu.x(1), menu.top));
         assertEquals(Stencil.BAT, menu.choice(menu.x(1), menu.top));
@@ -30,8 +30,9 @@ final class MaskPickerTest {
     @Test
     void translatedChoicesFitAndHaveSeparateClickTargets() {
         for (int width : new int[]{288, 320, 431, 960}) {
-            var menu = new MaskPicker(SAVED, width, 240, 56);
-            assertTrue(menu.left >= 7 && menu.left + menu.span + 7 <= width);
+            var menu = new MaskPicker(SAVED, width, 240, 56, 49);
+            assertTrue(menu.left >= menu.side + 7 && menu.left + menu.span + menu.side + 7 <= width);
+            assertEquals(width >= 431, menu.side > 0);
             for (int i = 0; i < MaskPicker.CHOICES.size(); i++) {
                 int x = menu.x(i);
                 assertEquals(MaskPicker.CHOICES.get(i), menu.hit(x + menu.cell - .1, menu.top + .1));
@@ -39,5 +40,13 @@ final class MaskPickerTest {
                 assertNull(menu.hit(x, menu.top + MaskPicker.HEIGHT));
             }
         }
+    }
+
+    @Test
+    void controlsLeaveTheCenterClearAtTheLargestGuiScale() {
+        var menu = new MaskPicker(SAVED, 320, 240, 26, 34);
+        assertTrue(menu.side >= 34);
+        assertTrue(menu.top - 6 >= 180);
+        assertTrue(menu.top + MaskPicker.HEIGHT < 240);
     }
 }

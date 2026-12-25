@@ -2,8 +2,8 @@ package dev.floodlamps.client;
 
 import dev.floodlamps.Aim;
 import dev.floodlamps.Stencil;
-import java.util.Map;
 import dev.floodlamps.mc.client.ControlScreen;
+import java.util.Map;
 import net.minecraft.network.chat.Component;
 
 /** Small pixel controls in GUI units. Key glyphs are independent of their translated captions. */
@@ -84,13 +84,17 @@ abstract class AimHud extends ControlScreen {
     }
 
     protected final void exitKey(int x, int y, Component caption) {
+        keycap(x, y);
+        label(caption, x + font.width(ESC) + 13, y + 4, INK);
+    }
+
+    private void keycap(int x, int y) {
         int w = font.width(ESC) + 8;
         rect(x + 1, y, w - 2, 16, INK);
         rect(x, y + 1, w, 14, INK);
         rect(x + 1, y + 1, w - 2, 12, DARK);
         rect(x + 1, y + 14, w - 2, 2, 0xFF90A2B3);
         label(ESC, x + 4, y + 3, 0xFFFFD98A);
-        label(caption, x + w + 5, y + 4, INK);
     }
 
     private void mouse(int x, int y) {
@@ -117,17 +121,26 @@ abstract class AimHud extends ControlScreen {
         for (var caption : NAMES.values()) {
             longest = Math.max(longest, font.width(caption));
         }
-        return new MaskPicker(current, width, height, longest);
+        int hint = Math.max(font.width(ESC) + 8, Math.max(font.width(SELECT), font.width(BACK)));
+        return new MaskPicker(current, width, height, longest, hint);
     }
 
     protected final void drawPicker(MaskPicker picker) {
         int left = picker.left;
         int top = picker.top;
-        panel(left - 7, top - 20, picker.span + 14, MaskPicker.HEIGHT + 50);
-        label(MASKS, left, top - 14, INK);
+        panel(left - picker.side - 7, top - 6, picker.span + 2 * picker.side + 14, height - top);
         for (int i = 0; i < MaskPicker.CHOICES.size(); i++) {
             Stencil item = MaskPicker.CHOICES.get(i);
             tile(picker, picker.x(i), item);
+        }
+        if (picker.side > 0) {
+            int select = left - picker.side / 2 - 3;
+            int back = left + picker.span + picker.side / 2 + 3;
+            button(select - 6, top + 4, false);
+            label(SELECT, select - font.width(SELECT) / 2, top + 24, INK);
+            keycap(back - (font.width(ESC) + 8) / 2, top + 5);
+            label(BACK, back - font.width(BACK) / 2, top + 24, INK);
+            return;
         }
         int y = top + MaskPicker.HEIGHT + 7;
         button(left, y, false);
