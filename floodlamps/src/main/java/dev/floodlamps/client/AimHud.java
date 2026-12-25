@@ -19,12 +19,23 @@ abstract class AimHud extends ControlScreen {
         Stencil.HEART, Component.translatable("message.floodlamps.heart"));
     private static final Component DONE = Component.translatable("message.floodlamps.exit");
     private static final Component ESC = Component.literal("Esc");
+    private Component exitKeys = ESC;
     protected static final int INK = 0xFFF3F7FA;
     protected static final int AMBER = 0xFFFFC661;
     private static final int DARK = 0xFF22303F;
     private final long entered = System.nanoTime();
     private long wheel;
     private double direction;
+
+    @Override
+    protected void init() {
+        super.init();
+        var sneak = minecraft.options.keyShift;
+        var keys = ESC.copy().append(" / ").append(sneak.getTranslatedKeyMessage());
+        var binding = sneak.saveString();
+        boolean reserved = binding.equals("key.mouse.left") || binding.equals("key.mouse.right");
+        exitKeys = sneak.isUnbound() || reserved || font.width(keys) > 85 ? ESC : keys;
+    }
 
     protected final void spin(double distance) {
         wheel = System.nanoTime();
@@ -85,21 +96,21 @@ abstract class AimHud extends ControlScreen {
     }
 
     protected final int exitWidth(Component caption) {
-        return font.width(ESC) + 13 + font.width(caption);
+        return font.width(exitKeys) + 13 + font.width(caption);
     }
 
     protected final void exitKey(int x, int y, Component caption) {
         keycap(x, y);
-        label(caption, x + font.width(ESC) + 13, y + 4, INK);
+        label(caption, x + font.width(exitKeys) + 13, y + 4, INK);
     }
 
     private void keycap(int x, int y) {
-        int w = font.width(ESC) + 8;
+        int w = font.width(exitKeys) + 8;
         rect(x + 1, y, w - 2, 16, INK);
         rect(x, y + 1, w, 14, INK);
         rect(x + 1, y + 1, w - 2, 12, DARK);
         rect(x + 1, y + 14, w - 2, 2, 0xFF90A2B3);
-        label(ESC, x + 4, y + 3, 0xFFFFD98A);
+        label(exitKeys, x + 4, y + 3, 0xFFFFD98A);
     }
 
     private void mouse(int x, int y) {
@@ -126,7 +137,7 @@ abstract class AimHud extends ControlScreen {
         for (var caption : NAMES.values()) {
             longest = Math.max(longest, font.width(caption));
         }
-        int hint = Math.max(font.width(ESC) + 8, Math.max(font.width(SELECT), font.width(BACK)));
+        int hint = Math.max(font.width(exitKeys) + 8, Math.max(font.width(SELECT), font.width(BACK)));
         return new MaskPicker(current, width, height, longest, hint);
     }
 
@@ -143,7 +154,7 @@ abstract class AimHud extends ControlScreen {
             int back = left + picker.span + picker.side / 2 + 3;
             button(select - 6, top + 4, false);
             label(SELECT, select - font.width(SELECT) / 2, top + 24, INK);
-            keycap(back - (font.width(ESC) + 8) / 2, top + 5);
+            keycap(back - (font.width(exitKeys) + 8) / 2, top + 5);
             label(BACK, back - font.width(BACK) / 2, top + 24, INK);
             return;
         }

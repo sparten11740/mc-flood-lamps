@@ -16,7 +16,7 @@ import net.minecraft.client.gui.GuiGraphics;
 /** Keep the game ticking while routing mouse gestures exclusively to the fixture. */
 public abstract class ControlScreen extends Screen {
     private boolean captured;
-    private boolean backHeld;
+    private int backHeld;
     private boolean hudWasHidden;
     //? if >=26.3 {
     /*private final java.nio.FloatBuffer dx = org.lwjgl.BufferUtils.createFloatBuffer(1);
@@ -168,42 +168,51 @@ public abstract class ControlScreen extends Screen {
     @Override
     //? if >=1.21.11 {
     /*public boolean keyPressed(KeyEvent event) {
-        if (!event.isEscape()) {
+        boolean escape = event.isEscape();
+        if (!escape && !minecraft.options.keyShift.matches(event)) {
             return super.keyPressed(event);
         }
     *///?} else {
     public boolean keyPressed(int key, int scanCode, int modifiers) {
-        if (key != InputConstants.KEY_ESCAPE) {
+        boolean escape = key == InputConstants.KEY_ESCAPE;
+        if (!escape && !minecraft.options.keyShift.matches(key, scanCode)) {
             return super.keyPressed(key, scanCode, modifiers);
         }
     //?}
-        if (backHeld) {
-            return true;
+        if (backHeld == 0) {
+            backHeld = escape ? 1 : 2;
+            back();
         }
+        return true;
+    }
+
+    private void back() {
         if (browsing()) {
-            backHeld = true;
             backToAim();
         } else if (captured) {
             poll();
             saveOnExit();
             onClose();
         }
-        return true;
     }
 
     @Override
     //? if >=1.21.11 {
     /*public boolean keyReleased(KeyEvent event) {
-        if (!event.isEscape()) {
+        boolean escape = event.isEscape();
+        if (!escape && !minecraft.options.keyShift.matches(event)) {
             return super.keyReleased(event);
         }
     *///?} else {
     public boolean keyReleased(int key, int scanCode, int modifiers) {
-        if (key != InputConstants.KEY_ESCAPE) {
+        boolean escape = key == InputConstants.KEY_ESCAPE;
+        if (!escape && !minecraft.options.keyShift.matches(key, scanCode)) {
             return super.keyReleased(key, scanCode, modifiers);
         }
     //?}
-        backHeld = false;
+        if (backHeld == (escape ? 1 : 2)) {
+            backHeld = 0;
+        }
         return true;
     }
 
@@ -218,11 +227,15 @@ public abstract class ControlScreen extends Screen {
     //? if >=1.21.11 {
     /*public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
         int button = event.button();
+        boolean sneak = minecraft.options.keyShift.matchesMouse(event);
         double x = event.x(), y = event.y();
     *///?} else {
     public boolean mouseClicked(double x, double y, int button) {
+        boolean sneak = minecraft.options.keyShift.matchesMouse(button);
     //?}
-        if (browsing()) {
+        if (sneak && button != InputConstants.MOUSE_BUTTON_LEFT && button != InputConstants.MOUSE_BUTTON_RIGHT) {
+            back();
+        } else if (browsing()) {
             if (button == InputConstants.MOUSE_BUTTON_LEFT && choose(x, y)) {
                 capture(true);
             }
