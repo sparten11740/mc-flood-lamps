@@ -74,8 +74,18 @@ public final class LampEntity extends AimStorage {
     }
 
     public void preview(Aim value) {
+        Aim previous = displayAim();
         preview = value;
+        if (previous.equals(displayAim())) {
+            return;
+        }
         last = null;
+        // Mouse input moves the camera between ticks. Submit the same pose before the next frame.
+        // Only the normal client tick can acquire a light or advance the server acknowledgement timer.
+        var state = getBlockState();
+        if (light != null && effectLevel == getLevel() && !isRemoved() && state.getValue(FloodLampBlock.LIT)) {
+            refresh(state);
+        }
     }
 
     /** Keep the beam still after backing out until the server updates us or the request times out. */
@@ -110,6 +120,10 @@ public final class LampEntity extends AimStorage {
             }
             effectLevel = world;
         }
+        refresh(state);
+    }
+
+    private void refresh(BlockState state) {
         if (last != state) {
             last = state;
             optics = FloodLampBlock.optics(getBlockPos(), displayState(), displayAim());
