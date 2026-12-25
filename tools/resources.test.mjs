@@ -65,6 +65,30 @@ for (const [id, prefix] of fixtures) {
 
 const formats = ["1.20.1", "1.21.1", "1.21.4", "26.1"];
 
+for (const format of formats) {
+  test(`both survival recipes unlock with a redstone lamp on ${format}`, () => {
+    const data = join(TREE, "src/generated", format, "data/floodlamps");
+    const oldest = format === "1.20.1";
+    const suffix = oldest ? "s" : "";
+    const ingredient = (item) => oldest || format === "1.21.1" ? { item } : item;
+    for (const [id] of fixtures) {
+      const file = (folder) => JSON.parse(readFileSync(join(data, folder, id + ".json"), "utf8"));
+      const recipe = file(`recipe${suffix}`);
+      assert.equal(recipe.type, "minecraft:crafting_shaped");
+      assert.deepEqual(recipe.pattern, id === "flood_lamp" ? ["GGG", "ILI", " I "] : [" G ", "GLG", "III"]);
+      assert.deepEqual(recipe.key, { G: ingredient("minecraft:glass_pane"), I: ingredient("minecraft:iron_ingot"),
+        L: ingredient("minecraft:redstone_lamp") });
+      const lamp = `floodlamps:${id}`;
+      assert.deepEqual(recipe.result, oldest ? { item: lamp } : { id: lamp, count: 1 });
+      const unlock = file(`advancement${suffix}/recipes/redstone`);
+      assert.deepEqual(unlock.rewards.recipes, [lamp]);
+      assert.equal(unlock.criteria.has_lamp.trigger, "minecraft:inventory_changed");
+      const input = unlock.criteria.has_lamp.conditions.items;
+      assert.deepEqual(input, [{ items: oldest ? ["minecraft:redstone_lamp"] : "minecraft:redstone_lamp" }]);
+    }
+  });
+}
+
 function blockModel(name, format = "common") {
   return JSON.parse(readFileSync(join(TREE, "src/generated", format,
     "assets/floodlamps/models/block", name + ".json"), "utf8"));

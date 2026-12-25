@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -39,7 +40,38 @@ public final class FloodLampsTests {
         helper.succeed();
     }
 
+    private static void craft(GameTestHelper helper, ServerPlayer player, String name) {
+        var world = helper.getLevel();
+        String grid = name.equals(FloodLamps.LAMP) ? "GGG" + "ILI" + " I " : " G " + "GLG" + "III";
+        var slots = grid.chars().mapToObj(cell -> switch (cell) {
+            case 'I' -> new ItemStack(Items.IRON_INGOT);
+            case 'L' -> new ItemStack(Items.REDSTONE_LAMP);
+            case 'G' -> new ItemStack(Items.GLASS_PANE);
+            default -> ItemStack.EMPTY;
+        }).toList();
+        var recipes = world.getServer().getRecipeManager();
+        //? if >=1.21 {
+        var input = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, slots);
+        var recipe = recipes.getRecipeFor(RecipeType.CRAFTING, input, world).orElseThrow().value();
+        //?} else {
+        /*var input = new net.minecraft.world.inventory.TransientCraftingContainer(player.inventoryMenu, 3, 3);
+        for (int i = 0; i < slots.size(); i++) {
+            input.setItem(i, slots.get(i));
+        }
+        var recipe = recipes.getRecipeFor(RecipeType.CRAFTING, input, world).orElseThrow();
+        *///?}
+        //? if >=26.1
+        /*var result = recipe.assemble(input);*/
+        //? if <26.1
+        var result = recipe.assemble(input, world.registryAccess());
+        var id = BuiltInRegistries.ITEM.getKey(result.getItem());
+        if (result.getCount() != 1 || !FloodLampBlock.id(name).equals(id)) {
+            throw new IllegalStateException("Expected one " + name + " from the crafting table, got " + result);
+        }
+    }
+
     private static void exercise(GameTestHelper helper, ServerPlayer player, String name) {
+        craft(helper, player, name);
         var world = helper.getLevel();
         var pos = helper.absolutePos(new BlockPos(2, 2, 2));
         //? if >=1.21.2 {

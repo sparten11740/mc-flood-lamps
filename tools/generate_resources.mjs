@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { crc32, deflateSync, gzipSync } from "node:zlib";
 import { fixtures, mount } from "./lamp_shapes.mjs";
+import { crafting } from "./lamp_recipes.mjs";
 import { TREE, treeProperties } from "./nodes.mjs";
 
 const { mod_id: mod } = treeProperties();
@@ -167,6 +168,9 @@ for (const [format, version] of Object.entries(formats)) {
   const out = join(root, "generated", format);
   const suffix = format === "1.20.1" ? "s" : "";
   for (const { id } of fixtures) {
+    const { recipe, unlock } = crafting(format, id, `${mod}:${id}`);
+    write(out, `data/${mod}/recipe${suffix}/${id}.json`, recipe);
+    write(out, `data/${mod}/advancement${suffix}/recipes/redstone/${id}.json`, unlock);
     write(out, `data/${mod}/loot_table${suffix}/blocks/${id}.json`, { type: "minecraft:block",
       pools: [{ rolls: 1, entries: [{ type: "minecraft:item", name: `${mod}:${id}` }] }] });
     if (format === "1.21.4" || format === "26.1") {

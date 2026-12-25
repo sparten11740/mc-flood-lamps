@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GGG",
+    "ILI",
+    " I "
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:redstone_lamp"
+  },
+  "result": {
+    "id": "floodlamps:flood_lamp",
+    "count": 1
+  }
+}

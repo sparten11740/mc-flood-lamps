@@ -115,14 +115,17 @@ function auditItem(jar, name, paths, loader, format) {
   for (const id of ["flight", "star", "heart"]) {
     assets.push(`textures/masks/${id}.png`, `textures/lens_stencils/${id}.png`);
   }
-  const loot = [];
+  const data = [];
+  const suffix = format === "1.20.1" ? "s" : "";
   for (const id of fixtures) {
     assets.push(`blockstates/${id}.json`, `models/item/${id}.json`);
     if (["1.21.4", "26.1"].includes(format)) assets.push(`items/${id}.json`);
-    loot.push(`data/floodlamps/loot_table${format === "1.20.1" ? "s" : ""}/blocks/${id}.json`);
+    data.push(`data/floodlamps/loot_table${suffix}/blocks/${id}.json`,
+      `data/floodlamps/recipe${suffix}/${id}.json`,
+      `data/floodlamps/advancement${suffix}/recipes/redstone/${id}.json`);
   }
   const required = [...classes.map((path) => `dev/floodlamps/${path}.class`),
-    ...assets.map((path) => `assets/floodlamps/${path}`), ...loot,
+    ...assets.map((path) => `assets/floodlamps/${path}`), ...data,
     "LICENSE-APACHE_floodlamps", "LICENSE-MIT_floodlamps"];
   required.filter((entry) => !paths.includes(entry)).forEach((entry) => fault(name, `missing ${entry}`));
   const used = new Set();
