@@ -160,6 +160,28 @@ final class BeamTest {
     }
 
     @Test
+    void togglingAirLeavesTheProjectionAndItsLeaseIntact() {
+        if (!LuminelApi.atLeast(1, 6)) {
+            return;
+        }
+        Beam lamp = new Beam(level);
+        var pose = Optics.aim(center, north, new Aim(14, 8, 24, Stencil.BAT), "cyan");
+        var renderer = TestLuminel.Status.ownRenderer();
+        for (boolean enabled : List.of(true, false, true)) {
+            engine.status(renderer.haze(enabled));
+            lamp.tick(pose);
+            var spot = onlySpot();
+            assertEquals(enabled ? .4F : 0F, spot.haze());
+            assertEquals(enabled ? 5F / 16 : 0F, spot.lens());
+            assertTrue(spot.mask().isPresent());
+            assertEquals(96, spot.reach());
+            assertEquals(0x17E4E9, spot.color());
+        }
+        lamp.clear();
+        assertTrue(engine.lights(owner).isEmpty());
+    }
+
+    @Test
     void wideSpotReplacesTheLocalGlow() {
         Beam lamp = beam("white");
         var spot = assertInstanceOf(SpotLight.class, engine.lights(owner).get(0));
