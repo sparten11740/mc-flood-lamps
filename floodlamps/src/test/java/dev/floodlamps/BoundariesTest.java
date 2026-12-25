@@ -31,6 +31,7 @@ final class BoundariesTest {
     private void check(String path, String code) {
         boolean beam = path.endsWith("/client/Beam.java");
         assertFalse(!beam && code.contains("dev.luminel."), path);
+        assertFalse(!path.endsWith("/mc/compat/LampPeripheral.java") && code.contains("dan200.computercraft."), path);
         if (path.contains("/platform/")) {
             return;
         }

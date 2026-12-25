@@ -36,7 +36,7 @@ const UNZIP_OUTPUT = 1 << 26;
 // What no jar may hold: the GameTests, which stay in development, Blockpilot, which only plays them, and Luminel's
 // classes, which Luminel's own jar brings.
 const NEVER = [/^dev\/floodlamps\/gametest\//, /FloodLampsGameTests/, /\/structures?\/empty\.nbt$/, /blockpilot/i,
-  /^dev\/luminel\//];
+  /^dan200\/computercraft\//, /\.jar$/i, /^dev\/luminel\//];
 
 const failures = [];
 
@@ -103,7 +103,7 @@ function auditItem(jar, name, paths, loader, format) {
   const classes = ["FloodLamps", "LampEffect", "Optics", "Optics$Vector", "client/Beam", "client/LampClient",
     "LampSettings", "mc/LampControls", "Aim", "mc/AimMessage", "mc/AimStorage",
     "mc/client/ControlScreen", "client/AimScreen", "client/AimView",
-    "mc/client/FixtureRenderer", "mc/FloodLampBlock", "mc/LampEntity",
+    "mc/client/FixtureRenderer", "mc/FloodLampBlock", "mc/LampEntity", "mc/compat/LampPeripheral",
     ...adapters[loader].map((path) => `platform/${path}`)];
   const sources = new Set(classes.map((path) => path.split("$")[0]));
   for (const path of paths) {
@@ -153,6 +153,7 @@ function auditIdentity(name, loader, text) {
   if (loader === "fabric") {
     const json = JSON.parse(text);
     if (json.id !== id || json.version !== version || json.name !== title || json.depends.luminel
+      || json.depends.computercraft || json.suggests?.computercraft !== "*"
       || !json.breaks?.luminel?.includes(">=2.0.0-")) fault(name, "wrong identity or optional dependency");
   } else {
     const mod = text.split("[[dependencies.")[0];
@@ -160,6 +161,10 @@ function auditIdentity(name, loader, text) {
     const flag = loader === "forge" ? "mandatory=false" : 'type="optional"';
     if (!mod.includes(`modId="${id}"`) || !mod.includes(`version="${version}"`) ||
       !mod.includes(`displayName="${title}"`)) fault(name, "wrong identity");
+    const computercraft = text.split("[[dependencies.").find((part) => part.includes('modId="computercraft"'));
+    if (!computercraft?.includes(flag) || !computercraft.includes('side="BOTH"')) {
+      fault(name, "check optional computercraft");
+    }
     if (!dependency?.includes(flag) || !dependency.includes('side="CLIENT"')) fault(name, "check optional Luminel");
   }
 }

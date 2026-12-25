@@ -38,6 +38,9 @@ public final class FabricEntrypoint implements ModInitializer {
         var type = FabricBlockEntityTypeBuilder.create(LampEntity::new, lamp, round).build();
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, FloodLampBlock.id(FloodLamps.LAMP), type);
         LampEntity.register("Fabric", () -> type);
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("computercraft")) {
+            dev.floodlamps.mc.compat.LampPeripheral.register();
+        }
     }
 
     private static FloodLampBlock register(String name) {

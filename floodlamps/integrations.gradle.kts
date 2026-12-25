@@ -1,4 +1,17 @@
-// Only the client needs the implementation. Keep the API out of the shipped jar.
+// Compile against the Java 17 generic peripheral API shared by all targets. No mapped game types cross it.
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven("https://api.modrinth.com/maven") { name = "Modrinth" }
+        }
+        filter { includeModule("maven.modrinth", "cc-tweaked") }
+    }
+}
+dependencies {
+    add("compileOnly", "maven.modrinth:cc-tweaked:Qm9iIIEY") { isTransitive = false }
+}
+
+// Only the client needs the renderer. Keep the API out of the shipped jar.
 val luminelVersion = parent!!.property("luminel_api_version").toString()
 dependencies {
     add("compileOnly", "dev.luminel:luminel-api:$luminelVersion")

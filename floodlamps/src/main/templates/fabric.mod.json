@@ -22,6 +22,7 @@
     "java": ">=${java_version}"
   },
   "suggests": {
+    "computercraft": "*",
     "luminel": ">=${luminel_min_version} <2.0.0-"
   },
   "breaks": {

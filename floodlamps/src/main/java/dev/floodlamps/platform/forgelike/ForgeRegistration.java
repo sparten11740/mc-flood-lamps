@@ -10,11 +10,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 //? if neoforge {
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 //?} else {
 /*import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 *///?}
@@ -38,6 +42,10 @@ public final class ForgeRegistration {
         blocks.register(bus);
         items.register(bus);
         entities.register(bus);
+        if (ModList.get().isLoaded("computercraft")) {
+            bus.addListener((FMLCommonSetupEvent event) ->
+                event.enqueueWork(dev.floodlamps.mc.compat.LampPeripheral::register));
+        }
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
                 event.accept(item.get());
