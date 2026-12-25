@@ -96,8 +96,10 @@ function auditIcon(name, loader, properties, text) {
 function auditItem(jar, name, paths, loader, format) {
   const adapters = {
     fabric: ["fabric/FabricEntrypoint", "fabric/client/FabricClientEntrypoint"],
-    neoforge: ["neoforge/NeoForgeEntrypoint", "neoforge/NeoForgeEntrypoint$Client", "forgelike/ForgeRegistration"],
-    forge: ["forge/ForgeEntrypoint", "forge/ForgeEntrypoint$Client", "forgelike/ForgeRegistration"],
+    neoforge: ["neoforge/NeoForgeEntrypoint", "neoforge/NeoForgeEntrypoint$Client", "forgelike/ForgeRegistration",
+      "forgelike/client/KeyModifiers"],
+    forge: ["forge/ForgeEntrypoint", "forge/ForgeEntrypoint$Client", "forgelike/ForgeRegistration",
+      "forgelike/client/KeyModifiers"],
   };
   const classes = ["FloodLamps", "LampEffect", "Optics", "Optics$Vector", "client/Beam", "client/LampClient",
     "client/MaskPicker", "client/LensFace", "client/SpotStencil", "client/FarSpot", "client/AirBeam",

@@ -16,7 +16,8 @@ import net.minecraft.client.gui.GuiGraphics;
 /** Keep the game ticking while routing mouse gestures exclusively to the fixture. */
 public abstract class ControlScreen extends Screen {
     private boolean captured;
-    private int backHeld;
+    private boolean backHeld;
+    private boolean heldEscape;
     private boolean hudWasHidden;
     //? if >=26.3 {
     /*private final java.nio.FloatBuffer dx = org.lwjgl.BufferUtils.createFloatBuffer(1);
@@ -164,6 +165,13 @@ public abstract class ControlScreen extends Screen {
         }
     }
 
+    private boolean sneakModifier() {
+        //? if forgelike {
+        return dev.floodlamps.platform.forgelike.client.KeyModifiers.active(minecraft.options.keyShift);
+        //?} else
+        /*return true;*/
+    }
+
     // Other screens can also call onClose. Only backing out deliberately should submit an edit.
     @Override
     //? if >=1.21.11 {
@@ -179,8 +187,9 @@ public abstract class ControlScreen extends Screen {
             return super.keyPressed(key, scanCode, modifiers);
         }
     //?}
-        if (backHeld == 0) {
-            backHeld = escape ? 1 : 2;
+        if (!backHeld && (escape || sneakModifier())) {
+            backHeld = true;
+            heldEscape = escape;
             back();
         }
         return true;
@@ -210,8 +219,8 @@ public abstract class ControlScreen extends Screen {
             return super.keyReleased(key, scanCode, modifiers);
         }
     //?}
-        if (backHeld == (escape ? 1 : 2)) {
-            backHeld = 0;
+        if (heldEscape == escape) {
+            backHeld = false;
         }
         return true;
     }
@@ -233,7 +242,8 @@ public abstract class ControlScreen extends Screen {
     public boolean mouseClicked(double x, double y, int button) {
         boolean sneak = minecraft.options.keyShift.matchesMouse(button);
     //?}
-        if (sneak && button != InputConstants.MOUSE_BUTTON_LEFT && button != InputConstants.MOUSE_BUTTON_RIGHT) {
+        boolean reserved = button == InputConstants.MOUSE_BUTTON_LEFT || button == InputConstants.MOUSE_BUTTON_RIGHT;
+        if (sneak && !reserved && sneakModifier()) {
             back();
         } else if (browsing()) {
             if (button == InputConstants.MOUSE_BUTTON_LEFT && choose(x, y)) {
