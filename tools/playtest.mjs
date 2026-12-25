@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { floodLampCounts } from "./owners.mjs";
@@ -22,11 +22,17 @@ const run = join(nodeDir(node), "run");
 const launcher = join(run, "blockpilot/blockpilot");
 const world = `floodlamps-test-${Date.now()}`;
 const mods = values.mods?.split(",").map((file) => resolve(file)) ?? [];
-const luminel = mods.some((file) => /^luminel-\d/i.test(basename(file)));
 const blockpilot = values["blockpilot-jar"];
 for (const jar of [...mods, ...(blockpilot ? [blockpilot] : [])]) {
   assert(jar.endsWith(".jar") && existsSync(jar), `Missing jar ${jar}`);
 }
+
+// Inspect the jar itself so a renamed renderer still gets its owner checks in a mixed test.
+const luminel = mods.some((file) => {
+  const listing = spawnSync("unzip", ["-Z1", file, "dev/luminel/api/LuminelApi.class"]);
+  assert(listing.status === 0 || listing.status === 11, `Could not inspect ${file}`);
+  return listing.status === 0;
+});
 
 function ready() {
   return existsSync(launcher) && spawnSync(launcher, ["--json", "status"], { timeout: 5000 }).status === 0;
