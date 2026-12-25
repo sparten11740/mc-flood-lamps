@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { floodLampCounts } from "./owners.mjs";
@@ -22,6 +22,7 @@ const run = join(nodeDir(node), "run");
 const launcher = join(run, "blockpilot/blockpilot");
 const world = `floodlamps-test-${Date.now()}`;
 const mods = values.mods?.split(",").map((file) => resolve(file)) ?? [];
+const luminel = mods.some((file) => /^luminel-\d/i.test(basename(file)));
 const blockpilot = values["blockpilot-jar"];
 for (const jar of [...mods, ...(blockpilot ? [blockpilot] : [])]) {
   assert(jar.endsWith(".jar") && existsSync(jar), `Missing jar ${jar}`);
@@ -52,11 +53,21 @@ function checkLight(count) {
 }
 
 function checkOwners(count) {
-  if (!mods.length) return;
+  if (!luminel) return;
   const since = play("messages limit=1").tick;
   play("cmd luminel owners; wait 5t");
   const messages = play(`messages since=${since}`);
   assert.deepEqual(floodLampCounts(messages.rows ?? []), [count, count], JSON.stringify(messages));
+}
+
+function scriptLamp() {
+  const pos = "0,-55,0";
+  play(`floodlamps:set ${pos} pan=14.5 tilt=-6 aperture=37 color=red power=true`);
+  play(`wait floodlamps:get ${pos} until lit==true timeout=3s`);
+  checkLight(1);
+  play(`floodlamps:set ${pos} pan=0 tilt=0 aperture=84 color=default power=false`);
+  play(`wait floodlamps:get ${pos} until lit==false timeout=3s`);
+  checkLight(0);
 }
 
 function set(x, z, block) {
@@ -95,6 +106,7 @@ try {
   picture("Cyan flood lamp, fixture behind player");
   set(0, -1, "air");
   checkLight(0);
+  scriptLamp();
   set(0, -1, "redstone_block");
   lamp(4, "red", "round_flood_lamp");
   checkLight(2);
@@ -125,7 +137,7 @@ try {
   set(0, 0, "air");
   checkLight(0);
   play(`leave; delete world ${world}`);
-  console.log(`Passed ${node} with${mods.length ? "" : "out"} Luminel`);
+  console.log(`Passed ${node} with${luminel ? "" : "out"} Luminel`);
 } finally {
   if (ready()) spawnSync(launcher, ["quit"], { timeout: 15000 });
   else if (client.exitCode === null) client.kill();

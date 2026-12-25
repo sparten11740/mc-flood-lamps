@@ -13,7 +13,9 @@ repositories {
     }
 }
 dependencies {
-    add("compileOnly", "dev.blockpilot:blockpilot-api:2.2.0")
+    val api = "dev.blockpilot:blockpilot-api:2.2.0"
+    add("compileOnly", api)
+    add("testImplementation", api)
 }
 
 // Blockpilot in development runs, for the smoke and play tests (tools/playtest.mjs): ./gradlew runClient
