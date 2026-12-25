@@ -28,6 +28,8 @@ The mean screen brightness in a ring just outside the reticle rose through 55.5,
 
 At 72 blocks the focused lamp still lit the wall while the widest beam stopped short. Looking at the wall with the lamp behind the player, a stone pillar between the lamp and player cast a stripe of shadow. Removing it restored a byte-identical frame. Of 16 captures, 15 showed one light drawn and zero refused. Removing power left zero lights. At 12 blocks, the cyan panel had a bright, pale center and a cyan rim at minimum width. Both lamp shapes saved the 12° setting on the client and integrated server.
 
+With Luminel 1.4.1 on the same client, the round lamp reported a 32-block reach and left the 48-block wall at the same ambient reading of 51.5 at all three tested widths. The first panel setup reused an existing redstone block, so the command produced no neighbor update and the lamp stayed off. A fresh run cycled the power and verified the panel was lit before measuring. At 12 blocks, narrowing the cyan beam from 84° to 12° raised the reading from 171.5 to 208.5. Both lamp shapes saved the final width and restored the player camera. The mask picker stayed hidden.
+
 ## Mask picker preview · 25 December
 
 These checks ran on `feature/mask-picker` before it merged into `main`. The selection is part of the saved lamp and the aim packet. Install the same Flood Lamps build on both ends.
