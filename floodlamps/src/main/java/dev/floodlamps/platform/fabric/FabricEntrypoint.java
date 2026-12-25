@@ -27,7 +27,8 @@ public final class FabricEntrypoint implements ModInitializer {
         net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(AimMessage.TYPE,
             (message, context) -> message.apply(context.player()));
         //?} else {
-        /*net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(FloodLampBlock.id("aim"),
+        /*net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+            FloodLampBlock.id(AimMessage.CHANNEL),
             (server, player, handler, buffer, sender) -> {
                 AimMessage message = AimMessage.read(buffer);
                 server.execute(() -> message.apply(player));

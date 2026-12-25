@@ -24,10 +24,11 @@ public record AimMessage(BlockPos pos, Aim aim)
     }
 
     private static final Map<ServerPlayer, Edit> EDITS = new WeakHashMap<>();
+    public static final String CHANNEL = "aim_v2";
     public static final int TIMEOUT = 20 * 180;
 
     //? if >=1.21 {
-    public static final Type<AimMessage> TYPE = new Type<>(FloodLampBlock.id("aim"));
+    public static final Type<AimMessage> TYPE = new Type<>(FloodLampBlock.id(AimMessage.CHANNEL));
     public static final StreamCodec<FriendlyByteBuf, AimMessage> CODEC =
         StreamCodec.ofMember(AimMessage::write, AimMessage::read);
 

@@ -21,7 +21,15 @@ public final class FabricClientEntrypoint implements ClientModInitializer {
             .register(LampEntity.type(), FixtureRenderer::new);
         //?}
         var loader = FabricLoader.getInstance();
-        LampClient.start(loader.isModLoaded("luminel"), loader.isModLoaded("blockpilot"), FabricClientEntrypoint::send);
+        LampClient.start(loader.isModLoaded("luminel"), loader.isModLoaded("blockpilot"),
+            FabricClientEntrypoint::send, FabricClientEntrypoint::canSend);
+    }
+
+    private static boolean canSend() {
+        //? if >=1.21 {
+        return ClientPlayNetworking.canSend(AimMessage.TYPE);
+        //?} else
+        /*return ClientPlayNetworking.canSend(dev.floodlamps.mc.FloodLampBlock.id(AimMessage.CHANNEL));*/
     }
 
     private static void send(AimMessage message) {
@@ -30,7 +38,7 @@ public final class FabricClientEntrypoint implements ClientModInitializer {
         //?} else {
         /*var buffer = net.fabricmc.fabric.api.networking.v1.PacketByteBufs.create();
         message.write(buffer);
-        ClientPlayNetworking.send(dev.floodlamps.mc.FloodLampBlock.id("aim"), buffer);
+        ClientPlayNetworking.send(dev.floodlamps.mc.FloodLampBlock.id(AimMessage.CHANNEL), buffer);
         *///?}
     }
 }

@@ -2,6 +2,7 @@ package dev.floodlamps.client;
 
 import dev.floodlamps.mc.AimMessage;
 import dev.floodlamps.mc.LampEntity;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 
@@ -17,6 +18,10 @@ public final class LampClient {
     }
 
     public static void start(boolean installed, boolean commands, Consumer<AimMessage> send) {
+        start(installed, commands, send, () -> true);
+    }
+
+    public static void start(boolean installed, boolean commands, Consumer<AimMessage> send, BooleanSupplier canSend) {
         if (commands) {
             try {
                 LampCommands.register();
@@ -25,7 +30,11 @@ public final class LampClient {
                     .warn("Skipping lamp commands on an incompatible scripting API", incompatible);
             }
         }
-        LampEntity.installEditor(lamp -> AimScreen.open(lamp, send));
+        LampEntity.installEditor(lamp -> {
+            if (canSend.getAsBoolean()) {
+                AimScreen.open(lamp, send);
+            }
+        });
         renderer = installed && Beam.available();
         if (renderer) {
             LampEntity.install(world -> world == Minecraft.getInstance().level ? new Beam(world) : null);
